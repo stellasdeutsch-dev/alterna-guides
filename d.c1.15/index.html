@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="alterna:topic" content="d.c1.15">
+<meta name="alterna:version" content="1">
+<meta name="alterna:lesson" content="1">
+<meta name="alterna:kind" content="day">
+<title>День 15. Структура аргумента · часть 1</title>
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/day.css">
+<link rel="stylesheet" href="../kit/v1/story.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
+</head>
+<body class="lx dy st" data-city="samsun" data-lessons="2" data-design="c1-turkish-sov">
+<!-- Собрано pnpm day:build из day.json. Руками не править. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span></span>
+  <div class="lx-app__t"><b>Alterna · C1 · день 15</b><small>Университет Ондокуз Майыс · <span lang="tr">Ondokuz Mayıs Üniversitesi</span></small></div>
+  <nav class="lx-lessons" aria-label="Части дня"><a href="index.html" aria-current="page">1</a><a href="lesson-2.html">2</a></nav>
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
+</header>
+<main>
+  <section data-section="intro" data-words="38" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><svg class="sv-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="c1-turkish-sov-heart" viewBox="0 0 100 92"><path d="M50 88C20 66 4 49 4 30 4 15 15 5 29 5c9 0 17 5 21 13 4-8 12-13 21-13 14 0 25 10 25 25 0 19-16 36-46 58z" fill="#FF7A45"/><path d="M50 88C20 66 4 49 4 30c0 21 22 40 46 50 24-10 46-29 46-50 0 19-16 36-46 58z" fill="#D9431A" opacity=".55"/><ellipse cx="27" cy="25" rx="11" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 27 25)"/></symbol>
+  <symbol id="c1-turkish-sov-coin" viewBox="0 0 100 100"><ellipse cx="54" cy="54" rx="40" ry="40" fill="#8E9EA6"/><ellipse cx="48" cy="48" rx="40" ry="40" fill="#D9E2E6"/><ellipse cx="48" cy="48" rx="31" ry="31" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><text x="48" y="61" text-anchor="middle" font-family="Oswald,Arial" font-weight="700" font-size="36" fill="#6E7F88">₺</text></symbol>
+  <symbol id="c1-turkish-sov-bubble" viewBox="0 0 120 92"><path d="M18 6h84c8 0 14 6 14 14v38c0 8-6 14-14 14H52L28 88l4-16H18C10 72 4 66 4 58V20C4 12 10 6 18 6z" fill="#F7743F"/><circle cx="38" cy="39" r="7" fill="#fff" opacity=".9"/><circle cx="60" cy="39" r="7" fill="#fff" opacity=".9"/><circle cx="82" cy="39" r="7" fill="#fff" opacity=".9"/><path d="M18 10h60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></symbol>
+  <symbol id="c1-turkish-sov-cloud" viewBox="0 0 140 80"><path d="M30 74c-14 0-24-9-24-21s10-21 23-21c3-15 16-26 32-26 14 0 26 9 30 21 2 0 4-1 6-1 15 0 27 11 27 24s-12 24-27 24z" fill="#F4FAFB"/></symbol>
+</svg>
+<div class="sv-obj sv-fl" style="width:110px;height:100px;right:-30px;top:-10px" data-depth="1.2"><svg><use href="#c1-turkish-sov-heart"/></svg></div>
+<div class="sv-obj sv-fl" style="width:84px;height:84px;left:-30px;bottom:-4px" data-depth=".8"><svg><use href="#c1-turkish-sov-coin"/></svg></div>
+<div class="sv-obj sv-fl" style="width:160px;height:90px;right:-50px;bottom:-30px;opacity:.95" data-depth=".5"><svg><use href="#c1-turkish-sov-cloud"/></svg></div>
+<div class="sv-obj sv-fl" style="width:70px;height:56px;left:30%;top:-24px" data-depth="1.5"><svg><use href="#c1-turkish-sov-bubble"/></svg></div>
+<div class="sv-sent-wrap">
+  <span class="sv-lt" style="left:-8px;top:-4px">ç</span><span class="sv-lt sv-or" style="right:18px;top:-10px">ş</span><span class="sv-lt" style="right:-8px;bottom:40px">ğ</span><span class="sv-lt sv-or" style="left:24px;bottom:-18px">ı</span><span class="sv-lt" style="left:46%;bottom:-22px">ö</span>
+  <div class="sv-sent">
+    <div class="sv-sent-h"><span class="sv-small">Argümanın sırası</span><span class="sv-lang">TR</span></div>
+    <div class="sv-chips">
+      <span class="sv-ch sv-s" data-r="b"><b>Bağlam</b><small>önce</small></span>
+      <span class="sv-ch sv-t" data-r="o"><b>Ödün</b><small>sonra</small></span>
+      <span class="sv-ch sv-v" data-r="t"><b>Tez</b><small>en son</small></span>
+    </div>
+    <div class="sv-sent-f"><span class="sv-small sv-cap">Türkçe: <b>B · Ö · T</b></span><span class="sv-say"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span></div>
+  </div>
+</div></div>
+      <p class="lx-tag">C1 · Самсун · день 15</p>
+      <h1>Структура аргумента</h1>
+      <p class="lx-hero__tr" lang="tr">Argümanın yapısı</p>
+      <p class="lx-hero__meta"><span class="lx-hero__pin"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>Университет Ондокуз Майыс</span> · часть 1 из 2</p>
+      <p class="lx-hero__intro st-hook">Зейнеп позвала тебя в дебатный клуб ОМЮ. Тема на доске, двадцать минут на подготовку, регламент на стене. Сегодня ты узнаешь, почему турецкий спор не начинается с главного.</p>
+      <p class="st-cast"><span>В истории:</span> <b lang="tr">Zeynep</b>, <b lang="tr">Kemal Hoca</b></p>
+      <ul class="lx-stats" data-ui>
+        <li><b>6</b><span>минут</span></li><li><b>4</b><span>глав</span></li><li><b>2</b><span>выборов</span></li><li><b>3</b><span>заданий</span></li>
+      </ul>
+  </section>
+
+  <nav class="st-toc" data-scrollbar aria-label="Разделы урока">
+    <ol class="st-toc__l">
+      <li><a href="#ch-1" data-toc="ch-1" aria-label="Глава 1: Тема на доске">1</a></li><li><a href="#ch-2" data-toc="ch-2" aria-label="Глава 2: Слишком быстро">2</a></li><li><a href="#ch-3" data-toc="ch-3" aria-label="Глава 3: Кемаль-ходжа и слово ki">3</a></li><li><a href="#ch-4" data-toc="ch-4" aria-label="Глава 4: Четыре части">4</a></li>
+      <li><a href="#p-ozet" data-toc="p-ozet">Итог</a></li><li><a href="#p-yasiz" data-toc="p-yasiz">А у тебя?</a></li><li><a href="#p-practice" data-toc="p-practice">Практика</a></li><li><a href="#p-check" data-toc="p-check">Тест</a></li>
+    </ol>
+    <span class="st-toc__bar" aria-hidden="true"></span>
+  </nav>
+
+  <section data-section="hikaye" data-words="443" id="p-hikaye" class="st-sec">
+      <div class="lx-ph st-head">
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M16 13h2" /> <path d="M16 9h2" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> <path d="M6 13h2" /> <path d="M6 9h2" /> </svg></span><span lang="tr">Hikâye</span></p>
+        <h2>История дня</h2>
+        <p class="lx-hint">Нажимай на турецкие слова: услышишь их и увидишь перевод. Когда герою нужно ответить, выбирай сам.</p>
+      </div>
+      <div class="st-chs">
+      <article class="st-ch" id="ch-1" style="--i:0">
+        <p class="st-ch__k"><span class="st-ch__n" data-ui>1</span><span class="st-ch__t">09:50 · OMÜ, Kurupelit</span></p>
+        <h3 class="st-ch__h">Тема на доске</h3>
+        <p class="st-p">Аудитория на третьем этаже, за окном кампус и серое небо. Зейнеп пишет маркером тему и ставит на стол таймер. На стене лист: <button type="button" class="st-w" data-say="tartışma kuralları" aria-expanded="false"><span lang="tr">tartışma kuralları</span><span class="st-w__ru">правила дебатов</span></button>, восемь пунктов.</p>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>Ze</span><div class="st-b__body"><span class="st-b__who" lang="tr">Zeynep</span><p class="st-b__tr" lang="tr" data-say="Konu şu: Atakum sahili hafta sonları araçlara kapatılmalı mı? Yirmi dakikanız var.">Konu şu: Atakum sahili hafta sonları araçlara kapatılmalı mı? Yirmi dakikanız var.</p><p class="st-b__ru">Тема такая: закрывать ли набережную Атакума для машин по выходным? У вас двадцать минут.</p></div></div>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>Ze</span><div class="st-b__body"><span class="st-b__who" lang="tr">Zeynep</span><p class="st-b__tr" lang="tr" data-say="Kural basit: önce bağlam, sonra karşı tarafa hak verin, en son tezinizi söyleyin.">Kural basit: önce bağlam, sonra karşı tarafa hak verin, en son tezinizi söyleyin.</p><p class="st-b__ru">Правило простое: сначала контекст, потом признайте правоту другой стороны, и только в конце тезис.</p></div></div>
+        <div class="st-note" role="note"><p class="st-note__h"><span class="st-note__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span><span>Тонкость: тезис идёт не первым</span></p><p>Русский спорщик часто начинает с главного. Турецкий абзац строится от общего к частному: <button type="button" class="st-w" data-say="bağlam" aria-expanded="false"><span lang="tr">bağlam</span><span class="st-w__ru">контекст</span></button>, потом <button type="button" class="st-w" data-say="ödün" aria-expanded="false"><span lang="tr">ödün</span><span class="st-w__ru">уступка</span></button>, потом <button type="button" class="st-w" data-say="tez" aria-expanded="false"><span lang="tr">tez</span><span class="st-w__ru">тезис</span></button>, <button type="button" class="st-w" data-say="gerekçe" aria-expanded="false"><span lang="tr">gerekçe</span><span class="st-w__ru">довод</span></button> и <button type="button" class="st-w" data-say="sonuç" aria-expanded="false"><span lang="tr">sonuç</span><span class="st-w__ru">вывод</span></button>. Слушатель сначала соглашается с рамкой, а потом слышит позицию.</p><ul class="st-note__ex"><li><b lang="tr" data-say="Önce bağlam, sonra tez.">Önce bağlam, sonra tez.</b><span>Сначала контекст, потом тезис.</span></li><li><b lang="tr" data-say="Karşı tarafa hak verin.">Karşı tarafa hak verin.</b><span>Признайте правоту другой стороны.</span></li></ul></div>
+        <div class="st-quirk" role="note"><p class="st-quirk__h"><span class="st-quirk__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></span><span>Кстати</span></p><p>Ondokuz Mayıs значит “девятнадцатое мая”. Университет назван в честь дня, когда в 1919 году Мустафа Кемаль высадился в Самсуне.</p></div>
+      </article>
+      <article class="st-ch" id="ch-2" style="--i:1">
+        <p class="st-ch__k"><span class="st-ch__n" data-ui>2</span><span class="st-ch__t">10:02 · Hazırlık</span></p>
+        <h3 class="st-ch__h">Слишком быстро</h3>
+        <p class="st-p">Ты пишешь быстро и уверенно. Через пять минут читаешь Зейнеп первую фразу. Она смотрит на таймер, потом на тебя, и поднимает руку.</p>
+        <div class="st-b st-b--me"><span class="st-b__ava" aria-hidden="true" data-ui>Se</span><div class="st-b__body"><span class="st-b__who" lang="tr">Sen</span><p class="st-b__tr" lang="tr" data-say="Sahil kapatılmalı, çünkü araba çok.">Sahil kapatılmalı, çünkü araba çok.</p><p class="st-b__ru">Набережную надо закрыть, потому что машин много.</p></div></div>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>Ze</span><div class="st-b__body"><span class="st-b__who" lang="tr">Zeynep</span><p class="st-b__tr" lang="tr" data-say="İtiraz ediyorum! Bu bir tez değil, bir slogan. Gerekçe nerede, bağlam nerede?">İtiraz ediyorum! Bu bir tez değil, bir slogan. Gerekçe nerede, bağlam nerede?</p><p class="st-b__ru">Возражаю! Это не тезис, а лозунг. Где довод, где контекст?</p></div></div>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>Ze</span><div class="st-b__body"><span class="st-b__who" lang="tr">Zeynep</span><p class="st-b__tr" lang="tr" data-say="Şöyle deneyin: Sahil hafta sonu kapatılmalı; zira kaldırımlar artık yürüyüşe yetmiyor.">Şöyle deneyin: Sahil hafta sonu kapatılmalı; zira kaldırımlar artık yürüyüşe yetmiyor.</p><p class="st-b__ru">Попробуйте так: набережную по выходным надо закрыть, ибо тротуаров для прогулок уже не хватает.</p></div></div>
+        <div class="st-note" role="note"><p class="st-note__h"><span class="st-note__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span><span>Тонкость: zira, а не только çünkü</span></p><p><button type="button" class="st-w" data-say="zira" aria-expanded="false"><span lang="tr">zira</span><span class="st-w__ru">ибо, так как</span></button> звучит книжно и стоит в начале второй части: сначала утверждение, потом <em>zira</em> и причина. В устной речи хватит <em>çünkü</em>, но в дебатах <em>zira</em> показывает, что довод продуман. <button type="button" class="st-w" data-say="aksi hâlde" aria-expanded="false"><span lang="tr">aksi hâlde</span><span class="st-w__ru">в противном случае</span></button> добавляет последствие.</p><ul class="st-note__ex"><li><b lang="tr" data-say="Sahil kapatılmalı; zira kaldırımlar yetmiyor.">Sahil kapatılmalı; zira kaldırımlar yetmiyor.</b><span>Набережную надо закрыть, ибо тротуаров не хватает.</span></li><li><b lang="tr" data-say="Önlem alınmalı, aksi hâlde kaza olur.">Önlem alınmalı, aksi hâlde kaza olur.</b><span>Нужно принять меры, иначе будет авария.</span></li></ul></div>
+        <div class="st-choice" data-choice="ch2-6">
+          <p class="st-choice__q"><span class="st-choice__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span>Зейнеп ждёт исправленную фразу с причиной. Что скажешь?</span></p>
+          <div class="st-choice__opts" data-ui><button type="button" class="st-opt" data-ok="true" data-then="Зейнеп кивает и что-то отмечает: “Gerekçe var, devam.” Утверждение, потом *zira* и причина: так строится довод." data-say="Sahil kapatılmalı; zira hafta sonu kaldırımlarda yürünmüyor."><b lang="tr">Sahil kapatılmalı; zira hafta sonu kaldırımlarda yürünmüyor.</b><span>Набережную надо закрыть, ибо по выходным по тротуарам невозможно пройти.</span></button><button type="button" class="st-opt" data-ok="false" data-then="Зейнеп морщится: “Zira neyin nedeni?” *Zira* не открывает фразу с нуля: перед ним должно стоять утверждение, которое оно объясняет." data-say="Zira sahil kapatılmalı, kaldırımlarda yürünmüyor."><b lang="tr">Zira sahil kapatılmalı, kaldırımlarda yürünmüyor.</b><span>Ибо набережную надо закрыть, по тротуарам не пройти.</span></button><button type="button" class="st-opt" data-ok="false" data-then="Зейнеп смеётся: “Zaten yürünmüyor ki!” *Aksi hâlde* вводит последствие отказа, а не нынешнюю причину. Логика сломалась." data-say="Sahil kapatılmalı, aksi hâlde kaldırımlarda yürünmüyor."><b lang="tr">Sahil kapatılmalı, aksi hâlde kaldırımlarda yürünmüyor.</b><span>Набережную надо закрыть, в противном случае по тротуарам не пройти.</span></button></div>
+          <p class="st-choice__then" aria-live="polite" hidden></p>
+        </div>
+      </article>
+      <article class="st-ch" id="ch-3" style="--i:2">
+        <p class="st-ch__k"><span class="st-ch__n" data-ui>3</span><span class="st-ch__t">10:10 · Kapı aralığı</span></p>
+        <h3 class="st-ch__h">Кемаль-ходжа и слово ki</h3>
+        <p class="st-p">В дверь заглядывает Кемаль-ходжа с термосом. Он слышал последний спор и не может не вмешаться. Этимология у него всегда с собой.</p>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>KH</span><div class="st-b__body"><span class="st-b__who" lang="tr">Kemal Hoca</span><p class="st-b__tr" lang="tr" data-say="Zira da ki de Farsçadan gelir. Ama ki'yi biz öyle sevdik ki, artık bizim oldu.">Zira da ki de Farsçadan gelir. Ama ki'yi biz öyle sevdik ki, artık bizim oldu.</p><p class="st-b__ru">И zira, и ki пришли из персидского. Но ki мы так полюбили, что оно стало нашим.</p></div></div>
+        <div class="st-note" role="note"><p class="st-note__h"><span class="st-note__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span><span>Тонкость: ki связывает две половины</span></p><p><em>Öyle sevdik ki…</em>: первая половина обещает, вторая раскрывает. <button type="button" class="st-w" data-say="öyle … ki" aria-expanded="false"><span lang="tr">öyle … ki</span><span class="st-w__ru">так…, что</span></button> даёт следствие, а <em>biliyoruz ki</em> или <em>şunu söyleyeyim ki</em> выдвигает мысль вперёд. В аргументе <em>ki</em> помогает подвести к тезису.</p><ul class="st-note__ex"><li><b lang="tr" data-say="Öyle kalabalık ki yürümek imkânsız.">Öyle kalabalık ki yürümek imkânsız.</b><span>Так людно, что пройти невозможно.</span></li><li><b lang="tr" data-say="Biliyoruz ki sahil herkesin.">Biliyoruz ki sahil herkesin.</b><span>Мы знаем, что набережная принадлежит всем.</span></li></ul></div>
+        <div class="st-choice" data-choice="ch3-4">
+          <p class="st-choice__q"><span class="st-choice__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span>Кемаль-ходжа просит фразу с ki для твоего контекста. Какая лучше?</span></p>
+          <div class="st-choice__opts" data-ui><button type="button" class="st-opt" data-ok="true" data-then="“Aferin”, говорит ходжа и уходит с термосом. *Öyle … ki* дал картинку и следствие сразу: идеальный контекст." data-say="Hafta sonu sahil öyle kalabalık ki çocuklar bisiklet süremiyor."><b lang="tr">Hafta sonu sahil öyle kalabalık ki çocuklar bisiklet süremiyor.</b><span>По выходным на набережной так людно, что дети не могут кататься на велосипеде.</span></button><button type="button" class="st-opt" data-ok="false" data-then="Ходжа поднимает бровь: “Öyle nereye kaçtı?” *Öyle* стоит перед признаком, который усиливает, а *ki* сразу за ним." data-say="Hafta sonu sahil kalabalık ki öyle çocuklar bisiklet süremiyor."><b lang="tr">Hafta sonu sahil kalabalık ki öyle çocuklar bisiklet süremiyor.</b><span>По выходным набережная людная, что так дети не могут кататься.</span></button><button type="button" class="st-opt" data-ok="false" data-then="“İki bağlaç, bir cümle. Fazla!” *Çünkü* и *ki* не ставят рядом: каждый уже связывает части сам." data-say="Hafta sonu sahil öyle kalabalık çünkü ki çocuklar bisiklet süremiyor."><b lang="tr">Hafta sonu sahil öyle kalabalık çünkü ki çocuklar bisiklet süremiyor.</b><span>По выходным на набережной так людно потому что что дети не катаются.</span></button></div>
+          <p class="st-choice__then" aria-live="polite" hidden></p>
+        </div>
+      </article>
+      <article class="st-ch" id="ch-4" style="--i:3">
+        <p class="st-ch__k"><span class="st-ch__n" data-ui>4</span><span class="st-ch__t">10:22 · Kürsü</span></p>
+        <h3 class="st-ch__h">Четыре части</h3>
+        <p class="st-p">Таймер пищит. Ты выходишь к кафедре с листом, где четыре строки. Зейнеп включает секундомер на телефоне: две минуты.</p>
+        <div class="st-b st-b--me"><span class="st-b__ava" aria-hidden="true" data-ui>Se</span><div class="st-b__body"><span class="st-b__who" lang="tr">Sen</span><p class="st-b__tr" lang="tr" data-say="Atakum sahili şehrin nefes aldığı yer. Araç sahiplerinin haklı olduğu noktalar da var, bunu kabul ediyorum.">Atakum sahili şehrin nefes aldığı yer. Araç sahiplerinin haklı olduğu noktalar da var, bunu kabul ediyorum.</p><p class="st-b__ru">Набережная Атакума: место, где город дышит. У автомобилистов тоже есть правота, я это признаю.</p></div></div>
+        <div class="st-b st-b--me"><span class="st-b__ava" aria-hidden="true" data-ui>Se</span><div class="st-b__body"><span class="st-b__who" lang="tr">Sen</span><p class="st-b__tr" lang="tr" data-say="Ancak sahil hafta sonları yayalara kalmalı; zira kaldırımlar yetmiyor. Açıkçası bu bir güvenlik meselesi.">Ancak sahil hafta sonları yayalara kalmalı; zira kaldırımlar yetmiyor. Açıkçası bu bir güvenlik meselesi.</p><p class="st-b__ru">Однако по выходным набережная должна остаться пешеходам, ибо тротуаров не хватает. Честно говоря, это вопрос безопасности.</p></div></div>
+        <div class="st-note" role="note"><p class="st-note__h"><span class="st-note__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg></span><span>Тонкость: açıkçası ставит точку</span></p><p><button type="button" class="st-w" data-say="açıkçası" aria-expanded="false"><span lang="tr">açıkçası</span><span class="st-w__ru">честно говоря</span></button> перед выводом звучит как “скажу прямо”. Так говорящий переходит от доводов к позиции. Не злоупотребляй: одно <em>açıkçası</em> на выступление звучит честно, три звучат как нервы.</p><ul class="st-note__ex"><li><b lang="tr" data-say="Açıkçası bu bir güvenlik meselesi.">Açıkçası bu bir güvenlik meselesi.</b><span>Честно говоря, это вопрос безопасности.</span></li><li><b lang="tr" data-say="Bunu kabul ediyorum.">Bunu kabul ediyorum.</b><span>Это я признаю.</span></li></ul></div>
+        <div class="st-b"><span class="st-b__ava" aria-hidden="true" data-ui>Ze</span><div class="st-b__body"><span class="st-b__who" lang="tr">Zeynep</span><p class="st-b__tr" lang="tr" data-say="Bağlam, ödün, tez, gerekçe, sonuç. Bir dakika kırk saniye. Fena değil!">Bağlam, ödün, tez, gerekçe, sonuç. Bir dakika kırk saniye. Fena değil!</p><p class="st-b__ru">Контекст, уступка, тезис, довод, вывод. Минута сорок. Неплохо!</p></div></div>
+      </article>
+      </div>
+      <p class="st-end">Ты садишься на место, и руки ещё дрожат. Но абзац держится: рамка, уступка, тезис с zira, вывод с açıkçası. Зейнеп пишет на доске: “Yarın ikinci tur. Sizi çürütecekler.”</p>
+  </section>
+
+  <section data-section="ozet" data-words="68" id="p-ozet" class="st-sec">
+      <div class="lx-ph">
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="tr">Özet</span></p>
+        <h2>Что ты унёс из истории</h2>
+        <p class="lx-hint">Я могу строить аргумент по принятой структуре: контекст, тезис, довод, вывод.</p>
+      </div>
+      <ol class="dy-goal">
+        <li class="dy-goal__i" style="--i:0"><span class="dy-goal__n" data-ui>1</span><span class="dy-goal__w"><b lang="tr" data-say="Önce bağlam, sonra tez.">Önce bağlam, sonra tez.</b><span>Сначала контекст, потом тезис.</span></span><button type="button" class="lx-say" data-say="Önce bağlam, sonra tez." aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+        <li class="dy-goal__i" style="--i:1"><span class="dy-goal__n" data-ui>2</span><span class="dy-goal__w"><b lang="tr" data-say="Sahil kapatılmalı; zira kaldırımlar yetmiyor.">Sahil kapatılmalı; zira kaldırımlar yetmiyor.</b><span>Набережную надо закрыть, ибо тротуаров не хватает.</span></span><button type="button" class="lx-say" data-say="Sahil kapatılmalı; zira kaldırımlar yetmiyor." aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+        <li class="dy-goal__i" style="--i:2"><span class="dy-goal__n" data-ui>3</span><span class="dy-goal__w"><b lang="tr" data-say="Önlem alınmalı, aksi hâlde kaza olur.">Önlem alınmalı, aksi hâlde kaza olur.</b><span>Нужно принять меры, иначе будет авария.</span></span><button type="button" class="lx-say" data-say="Önlem alınmalı, aksi hâlde kaza olur." aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+        <li class="dy-goal__i" style="--i:3"><span class="dy-goal__n" data-ui>4</span><span class="dy-goal__w"><b lang="tr" data-say="Öyle kalabalık ki yürümek imkânsız.">Öyle kalabalık ki yürümek imkânsız.</b><span>Так людно, что пройти невозможно.</span></span><button type="button" class="lx-say" data-say="Öyle kalabalık ki yürümek imkânsız." aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+        <li class="dy-goal__i" style="--i:4"><span class="dy-goal__n" data-ui>5</span><span class="dy-goal__w"><b lang="tr" data-say="Açıkçası bu bir güvenlik meselesi.">Açıkçası bu bir güvenlik meselesi.</b><span>Честно говоря, это вопрос безопасности.</span></span><button type="button" class="lx-say" data-say="Açıkçası bu bir güvenlik meselesi." aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+        <li class="dy-goal__i" style="--i:5"><span class="dy-goal__n" data-ui>6</span><span class="dy-goal__w"><b lang="tr" data-say="İtiraz ediyorum!">İtiraz ediyorum!</b><span>Возражаю!</span></span><button type="button" class="lx-say" data-say="İtiraz ediyorum!" aria-label="Послушать" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></li>
+      </ol>
+      <h3 class="st-sub">Слова истории</h3>
+      <ul class="st-words">
+        <li><b lang="tr" data-say="bağlam">bağlam</b><span>контекст</span></li>
+        <li><b lang="tr" data-say="tez">tez</b><span>тезис</span></li>
+        <li><b lang="tr" data-say="gerekçe">gerekçe</b><span>довод, обоснование</span></li>
+        <li><b lang="tr" data-say="ödün">ödün</b><span>уступка</span></li>
+        <li><b lang="tr" data-say="sonuç">sonuç</b><span>вывод</span></li>
+        <li><b lang="tr" data-say="zira">zira</b><span>ибо, так как</span></li>
+        <li><b lang="tr" data-say="aksi hâlde">aksi hâlde</b><span>в противном случае</span></li>
+        <li><b lang="tr" data-say="açıkçası">açıkçası</b><span>честно говоря</span></li>
+        <li><b lang="tr" data-say="itiraz etmek">itiraz etmek</b><span>возражать</span></li>
+        <li><b lang="tr" data-say="hak vermek">hak vermek</b><span>признать правоту</span></li>
+        <li><b lang="tr" data-say="kürsü">kürsü</b><span>кафедра, трибуна</span></li>
+        <li><b lang="tr" data-say="yaya">yaya</b><span>пешеход</span></li>
+        <li><b lang="tr" data-say="mesele">mesele</b><span>вопрос, проблема</span></li>
+      </ul>
+  </section>
+
+  <section data-section="yasiz" data-words="22" id="p-yasiz" class="st-sec">
+      <div class="lx-ph">
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><span lang="tr">Ya siz?</span></p>
+        <h2>А у тебя?</h2>
+        <p class="lx-hint">Теперь история про тебя. Ответь вслух, потом сравни с образцом.</p>
+      </div>
+      <div class="dy-you">
+        <p class="dy-you__q" lang="tr" data-say="Senin şehrinde hangi konu hep tartışılır?">Senin şehrinde hangi konu hep tartışılır?</p>
+        <p>Какую тему в твоём городе спорят всегда?</p>
+        <button type="button" class="lx-btn lx-btn--ghost dy-you__btn" data-reveal aria-expanded="false">Показать образец</button>
+        <p class="dy-you__model" lang="tr" data-say="Bizim şehirde otopark meselesi hep tartışılır. Merkez öyle kalabalık ki park yeri bulmak imkânsız. Açıkçası bence toplu taşıma güçlendirilmeli." hidden>Bizim şehirde otopark meselesi hep tartışılır. Merkez öyle kalabalık ki park yeri bulmak imkânsız. Açıkçası bence toplu taşıma güçlendirilmeli.</p>
+      </div>
+      
+      
+  </section>
+
+  <section data-section="practice" data-words="12" id="p-practice" class="st-sec">
+      <div class="lx-ph">
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="tr">Alıştırma</span></p>
+        <h2>Закрепим</h2>
+        <p class="lx-hint">Те же слова и формы, что были в истории, теперь сам.</p>
+      </div>
+      <div class="dy-task" data-kit="write"><p class="dy-rubric" lang="tr">Yazalım.</p><a-exercise ref="d.c1.15.ex1" data-free></a-exercise></div>
+      <div class="dy-task" data-kit="gap"><p class="dy-rubric" lang="tr">Boşlukları dolduralım.</p><a-exercise ref="d.c1.15.ex2"></a-exercise></div>
+      <div class="dy-task" data-kit="dinle"><p class="dy-rubric" lang="tr">Dinleyelim.</p><a-exercise ref="d.c1.15.ex3"></a-exercise></div>
+  </section>
+
+  <section data-section="check" data-words="13" id="p-check" class="st-sec">
+      <div class="lx-ph">
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="tr">Sınav</span></p>
+        <h2>Проверь себя</h2>
+        <p>Вопросы по фразам и словам истории. Нужно 80%, чтобы день засчитался.</p>
+      </div>
+      <a-quiz ref="d.c1.15.check1"></a-quiz>
+      <a class="lx-next" href="lesson-2.html">Часть 2 →</a>
+  </section>
+</main>
+
+<template data-achievement data-title="День 15 пройден" data-text="Структура аргумента. Я могу строить аргумент по принятой структуре: контекст, тезис, довод, вывод.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="12.5" font-weight="800" letter-spacing="2.6" fill="var(--lx-accent)"><textPath href="#lx-ring">SAMSUN · C1 · SAMSUN · C1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="38" font-weight="900" fill="var(--lx-accent)">15</text>
+    <text x="80" y="106" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="var(--lx-ink)">GÜN</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/day.js" defer></script>
+<script src="../kit/v1/story.js" defer></script>
+<script>
+/* c1-turkish-sov: анимации первого экрана сайта (GSAP): вход заголовка, рукописная строка с упругим масштабом,
+   летающие объекты и буквы, параллакс от курсора, фишки переставляются из русского порядка в турецкий. */
+(function () {
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  var G = window.gsap;
+  if (!G) return;
+  var touch = matchMedia('(hover: none)').matches;
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  G.from('.lx-hero h1', { yPercent: 40, rotation: -3, duration: 1, ease: 'back.out(1.8)', delay: .1 });
+  G.from('.lx-hero .lx-hero__tr', { scale: .4, rotation: -14, duration: 1.1, ease: 'elastic.out(1,.45)', delay: .45 });
+  $$('.lx-scene .sv-fl').forEach(function (o, i) {
+    G.to(o, { y: '+=' + (14 + i % 3 * 6), rotation: (i % 2 ? 8 : -8), duration: 2.6 + (i % 3) * .6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  });
+  $$('.lx-scene .sv-lt').forEach(function (l, i) {
+    G.to(l, { y: '+=' + (9 + i * 3), x: '+=' + (i % 2 ? 7 : -7), rotation: i % 2 ? 14 : -14, duration: 1.9 + i * .35, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  });
+  G.from('.lx-scene .sv-lt', { scale: .3, rotation: -90, duration: 1, ease: 'back.out(2.4)', stagger: .12, delay: .6 });
+  if (!touch) {
+    var objs = $$('.lx-scene .sv-obj').map(function (o) { return { qx: G.quickTo(o, 'x', { duration: 1, ease: 'power3' }), d: parseFloat(o.dataset.depth || .6) }; });
+    window.addEventListener('pointermove', function (e) { var nx = e.clientX / window.innerWidth - .5; objs.forEach(function (q) { q.qx(nx * -46 * q.d); }); }, { passive: true });
+  }
+  /* виджет: русская привычка “тезис сначала” → турецкий порядок “контекст, уступка, тезис” */
+  var box = document.querySelector('.lx-scene .sv-chips');
+  var lang = document.querySelector('.lx-scene .sv-lang');
+  var cap = document.querySelector('.lx-scene .sv-cap');
+  if (!box) return;
+  var chip = function (r) { return box.querySelector('[data-r="' + r + '"]'); };
+  var tr = true;
+  function flip() {
+    var kids = Array.prototype.slice.call(box.children);
+    var first = kids.map(function (k) { return k.getBoundingClientRect(); });
+    tr = !tr;
+    (tr ? ['b', 'o', 't'] : ['t', 'b', 'o']).forEach(function (r) { box.appendChild(chip(r)); });
+    kids.forEach(function (k, i) { var r = k.getBoundingClientRect(); G.from(k, { x: first[i].left - r.left, y: first[i].top - r.top, duration: .8, ease: 'back.out(1.6)' }); });
+    if (lang) lang.textContent = tr ? 'TR' : 'RU';
+    if (cap) cap.innerHTML = tr ? 'Türkçe: <b>B · Ö · T</b>' : 'Rusça: <b>T · B · Ö</b>';
+  }
+  setInterval(flip, 3200);
+})();
+</script>
+</body>
+</html>

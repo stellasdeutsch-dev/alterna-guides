@@ -1,0 +1,195 @@
+/* c1-alterna-turkce: дизайн сайта владельца “Турецкий работает как часы” (stellasdeutsch-dev.github.io/alterna-turkce).
+   Перенесено: первый экран с шёлковыми волнами, розовой самописной линией, стикерами-иконками и вращающимся значком
+   с текстом по кругу; Oswald для заголовков, Caveat для рукописных строк, Inter для текста; светло-тёплый фон #f4f2f0,
+   белые блоки .mech с радиусом 30px, кнопки-таблетки (тёмная и контурная), чип с разрядкой, розовые pill-номера глав
+   (.kicker i), варианты как в квизе сайта (.qopt). Правила владельца поверх сайта: без капса в заголовках, без хром-градиента
+   (сплошной графит и серый), без свечения кнопок, без тёмных секций (берём светлый вариант). */
+@font-face{font-family:'Inter C1';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter-cyrillic-400-700.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Inter C1';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter-latin-ext-400-700.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Inter C1';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/inter-latin-400-700.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+.lx[data-design="c1-alterna-turkce"] {
+  --at-bg: #f4f2f0; --at-bg2: #ffffff; --at-ink: #191919; --at-ink2: #4a4a4a; --at-mute: #6b6b6b; --at-line: #e6e2df;
+  --at-pink: #ed3482; --at-pink-d: #c81f68; --at-pink-xl: #ffd0e4; --at-pink-s: #fdeef5; --at-taupe: #7d6052;
+  --at-r: 22px; --at-r-lg: 30px; --at-sh: 0 18px 44px rgba(24, 20, 18, .09); --at-ease: cubic-bezier(.22, .9, .28, 1);
+  --at-disp: 'LX Oswald', Impact, sans-serif; --at-scr: 'LX Caveat', cursive; --at-body: 'Inter C1', -apple-system, 'Segoe UI', sans-serif;
+  --lx-paper: #f4f2f0; --lx-bg: #f4f2f0; --lx-surf: #ffffff; --lx-surf2: #f9f8f7; --lx-soft: #f4f0ee; --lx-ink: #191919; --lx-muted: #5e5e5e;
+  --lx-line: #e6e2df; --lx-accent: #c81f68; --lx-accent-2: #191919; --lx-on: #ffffff; --lx-r: 22px; --lx-shadow: 0 18px 44px rgba(24, 20, 18, .09);
+  --ak-font: var(--at-body); --ak-font-display: var(--at-disp);
+  --ak-bg: #ffffff; --ak-surface: #f4f2f0; --ak-line: #e6e2df; --ak-accent: #c81f68; --ak-accent-soft: #fdeef5; --ak-accent-ink: #ffffff;
+  --ak-ink: #191919; --ak-muted: #5e5e5e; --ak-radius: 22px; --ak-radius-sm: 15px;
+  --ak-good: #12693a; --ak-good-soft: #e9f7ee; --ak-bad: #a12626; --ak-bad-soft: #fdeeee;
+  background: #f4f2f0; color: #191919; font-family: var(--at-body); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+.lx[data-design="c1-alterna-turkce"] main { overflow-x: clip; }
+.lx[data-design="c1-alterna-turkce"] :is(h1, h2, h3) { text-transform: none; }
+
+/* шапка: белая полоса с тонкой линией, как прогресс-бар сайта */
+.lx[data-design="c1-alterna-turkce"] .lx-app { background: rgba(255, 255, 255, .94); border-bottom: 1px solid #e6e2df; box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .lx-app__logo { border-radius: 999px; background: #191919; color: #fff; }
+.lx[data-design="c1-alterna-turkce"] .lx-app__t b { font: 500 1.1em/1.1 var(--at-disp); letter-spacing: .02em; }
+.lx[data-design="c1-alterna-turkce"] .lx-lessons a { border-radius: 999px; }
+.lx[data-design="c1-alterna-turkce"] .lx-lessons a[aria-current] { background: #191919; color: #fff; }
+.lx[data-design="c1-alterna-turkce"] .lx-app__ring .lx-ring__bg { stroke: #ece7e3; }
+.lx[data-design="c1-alterna-turkce"] .lx-app__ring .lx-ring__fg { stroke: #ed3482; }
+
+/* первый экран: hero сайта во всю ширину, сцена лежит фоном под текстом */
+.lx[data-design="c1-alterna-turkce"] .lx-hero {
+  position: relative; isolation: isolate; max-width: none; margin: 0 -16px !important; overflow: hidden;
+  padding: clamp(56px, 9vw, 96px) max(20px, calc(50% - 540px)) clamp(170px, 20vw, 210px);
+  border-radius: 0; background: #f8f7f6; box-shadow: none; text-align: center;
+}
+.lx[data-design="c1-alterna-turkce"] .lx-hero > :not(.lx-scene) { position: relative; z-index: 2; margin-inline: auto; }
+.lx[data-design="c1-alterna-turkce"] .lx-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lx[data-design="c1-alterna-turkce"] .at-silk { position: absolute; inset: 0; opacity: .9; }
+.lx[data-design="c1-alterna-turkce"] .at-silk svg { width: 100%; height: 100%; display: block; }
+.lx[data-design="c1-alterna-turkce"] .at-squiggle { position: absolute; top: 22%; left: -8%; width: 120%; max-width: none; opacity: .9; }
+.lx[data-design="c1-alterna-turkce"] .at-stk { position: absolute; width: 44px; opacity: .95; }
+.lx[data-design="c1-alterna-turkce"] .at-stk--1 { top: 14%; left: 6%; }
+.lx[data-design="c1-alterna-turkce"] .at-stk--2 { top: 9%; right: 9%; width: 38px; }
+.lx[data-design="c1-alterna-turkce"] .at-stk--3 { bottom: 24%; left: 11%; width: 34px; }
+.lx[data-design="c1-alterna-turkce"] .at-stk--4 { bottom: 17%; right: 8%; width: 40px; }
+.lx[data-design="c1-alterna-turkce"] .at-stk--5 { top: 44%; right: 4%; width: 30px; }
+@media (min-width: 900px) {
+  .lx[data-design="c1-alterna-turkce"] .at-stk { width: 64px; }
+  .lx[data-design="c1-alterna-turkce"] .at-stk--1 { left: 9%; }
+  .lx[data-design="c1-alterna-turkce"] .at-stk--2 { right: 12%; width: 56px; }
+  .lx[data-design="c1-alterna-turkce"] .at-stk--3 { left: 16%; width: 50px; }
+  .lx[data-design="c1-alterna-turkce"] .at-stk--4 { right: 13%; width: 58px; }
+}
+.lx[data-design="c1-alterna-turkce"] .at-badge { position: absolute; left: 50%; bottom: 62px; width: 104px; height: 104px; margin-left: -52px; }
+.lx[data-design="c1-alterna-turkce"] .at-badge svg { width: 100%; height: 100%; display: block; }
+.lx[data-design="c1-alterna-turkce"] .at-badge__txt { font: 700 9.4px var(--at-body); letter-spacing: .16em; fill: #7d6052; }
+.lx[data-design="c1-alterna-turkce"] .at-badge__core { position: absolute; inset: 0; display: grid; place-items: center; font: 600 26px var(--at-disp); color: #c81f68; }
+.lx[data-design="c1-alterna-turkce"] .at-scrollhint { position: absolute; bottom: 14px; left: 50%; width: 24px; height: 38px; margin-left: -12px; border: 1.5px solid rgba(0, 0, 0, .2); border-radius: 14px; }
+.lx[data-design="c1-alterna-turkce"] .at-scrollhint span { position: absolute; top: 7px; left: 50%; width: 3px; height: 7px; margin-left: -1.5px; background: #ed3482; border-radius: 2px; }
+
+/* чип сайта, рукописная строка и большой заголовок Oswald */
+.lx[data-design="c1-alterna-turkce"] .lx-tag {
+  display: inline-block; margin: 0 auto 6px !important; padding: 7px 15px; border: 1px solid #e6e2df; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); color: #4a4a4a; font: 700 11px/1.4 var(--at-body); letter-spacing: .2em; text-transform: none;
+}
+.lx[data-design="c1-alterna-turkce"] h1 {
+  max-width: 15ch; margin: 18px auto 0; color: #191919; font: 600 clamp(40px, 10.5vw, 112px)/.95 var(--at-disp); letter-spacing: .005em;
+  text-shadow: 0 2px 1px rgba(0, 0, 0, .08); hyphens: manual;
+}
+.lx[data-design="c1-alterna-turkce"] .lx-hero__tr { margin: 14px auto 0 !important; color: #c81f68; font: 600 clamp(28px, 6.4vw, 46px)/1 var(--at-scr); rotate: -3deg; }
+.lx[data-design="c1-alterna-turkce"] .lx-hero__meta { justify-content: center; margin-top: 14px; color: #4a4a4a; font-size: 14px; font-weight: 600; }
+.lx[data-design="c1-alterna-turkce"] .lx-hero__pin { color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .st-hook { max-width: 46ch; margin-top: 18px; color: #4a4a4a; font-size: clamp(15px, 4vw, 18px); font-style: normal; line-height: 1.62; }
+.lx[data-design="c1-alterna-turkce"] .st-cast { color: #4a4a4a; }
+.lx[data-design="c1-alterna-turkce"] .st-cast b { color: #191919; }
+/* цифры урока: кнопки-таблетки hero (тёмная и контурные) */
+.lx[data-design="c1-alterna-turkce"] .lx-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin-top: 26px; }
+.lx[data-design="c1-alterna-turkce"] .lx-stats li { display: flex; align-items: baseline; gap: 6px; padding: 12px 22px; border: 1.5px solid rgba(25, 25, 25, .22); border-radius: 999px; background: rgba(255, 255, 255, .7); }
+.lx[data-design="c1-alterna-turkce"] .lx-stats li:first-child { border-color: #191919; background: #191919; box-shadow: 0 12px 28px rgba(0, 0, 0, .22); }
+.lx[data-design="c1-alterna-turkce"] .lx-stats li:first-child :is(b, span) { color: #ffffff; }
+.lx[data-design="c1-alterna-turkce"] .lx-stats b { color: #191919; font: 600 22px/1 var(--at-disp); }
+.lx[data-design="c1-alterna-turkce"] .lx-stats span { color: #191919; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+
+/* заголовки разделов: .h-sec сайта без капса, турецкий раздел рукописью Caveat */
+.lx[data-design="c1-alterna-turkce"] .lx-ph { background: none; box-shadow: none; padding-inline: 0; }
+.lx[data-design="c1-alterna-turkce"] .lx-kicker { color: #c81f68; font: 600 26px/1 var(--at-scr); letter-spacing: 0; text-transform: none; }
+.lx[data-design="c1-alterna-turkce"] .lx-kicker__ico { color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .lx-ph h2 { font: 500 clamp(30px, 7vw, 58px)/1.02 var(--at-disp); letter-spacing: .012em; }
+.lx[data-design="c1-alterna-turkce"] .lx-hint { color: #4a4a4a; }
+.lx[data-design="c1-alterna-turkce"] .st-sub { font: 500 clamp(22px, 5vw, 30px)/1.1 var(--at-disp); }
+
+/* главы: блоки .mech (белые, радиус 30) на тёплом фоне, номер главы: розовая таблетка .kicker i */
+.lx[data-design="c1-alterna-turkce"] .st-chs { gap: 26px; }
+.lx[data-design="c1-alterna-turkce"] .st-ch { padding: clamp(24px, 4.4vw, 40px) clamp(20px, 4.4vw, 44px); border: 1px solid #e6e2df; border-radius: 30px; background: #ffffff; box-shadow: var(--at-sh); }
+.lx[data-design="c1-alterna-turkce"] .st-ch::before { display: none; }
+.lx[data-design="c1-alterna-turkce"] .st-ch__k { color: #6b6b6b; font-size: 12px; font-weight: 600; letter-spacing: .2em; }
+.lx[data-design="c1-alterna-turkce"] .st-ch__n { width: auto; height: auto; padding: 4px 12px; border-radius: 999px; background: #c81f68; color: #fff; font-size: 12px; letter-spacing: .14em; }
+.lx[data-design="c1-alterna-turkce"] .st-ch__h { color: #191919; font: 500 clamp(26px, 6vw, 46px)/1.04 var(--at-disp); letter-spacing: .012em; }
+.lx[data-design="c1-alterna-turkce"] .st-p { font-size: clamp(15.5px, 4.2vw, 18px); line-height: 1.72; color: #191919; }
+.lx[data-design="c1-alterna-turkce"] .st-p em { font-style: normal; font-weight: 600; color: #c81f68; }
+
+/* турецкое слово в рассказе: розовое, как <b> в .story сайта */
+.lx[data-design="c1-alterna-turkce"] .st-w { background: #fdeef5; color: #b51b5e; border-radius: 8px; }
+.lx[data-design="c1-alterna-turkce"] .st-w > span[lang] { border-bottom-color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .st-w__ru { color: #4a4a4a; }
+
+/* реплики: белые и розово-светлые плашки с радиусом 22, аватар-круг как кнопки сайта */
+.lx[data-design="c1-alterna-turkce"] .st-b__ava { background: #f4f2f0; color: #191919; border: 1.5px solid rgba(25, 25, 25, .22); font-family: var(--at-disp); }
+.lx[data-design="c1-alterna-turkce"] .st-b--me .st-b__ava { background: #191919; color: #fff; border-color: #191919; }
+.lx[data-design="c1-alterna-turkce"] .st-b__body { border: 1px solid #e6e2df; border-radius: 6px 22px 22px 22px; background: #f9f8f7; box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .st-b--me .st-b__body { border-color: #ffd0e4; border-radius: 22px 6px 22px 22px; background: #fdeef5; }
+.lx[data-design="c1-alterna-turkce"] .st-b__who { color: #7d6052; font-size: 11px; letter-spacing: .2em; }
+.lx[data-design="c1-alterna-turkce"] .st-b__ru { color: #4a4a4a; }
+
+/* тонкость: блок механизма .mech с розовым лейблом-иконкой; кстати: .beat крупной строкой Oswald */
+.lx[data-design="c1-alterna-turkce"] .st-note { border: 1px solid #e6e2df; border-radius: 22px; background: #f4f2f0; }
+.lx[data-design="c1-alterna-turkce"] .st-note__h { color: #191919; font: 500 clamp(18px, 4.4vw, 24px)/1.15 var(--at-disp); letter-spacing: .01em; }
+.lx[data-design="c1-alterna-turkce"] .st-note__ico { color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .st-note em { font-style: normal; font-weight: 600; color: #b51b5e; }
+.lx[data-design="c1-alterna-turkce"] .st-note__ex li { border: 1px solid #e6e2df; border-radius: 15px; background: #ffffff; }
+.lx[data-design="c1-alterna-turkce"] .st-note__ex span { color: #4a4a4a; }
+.lx[data-design="c1-alterna-turkce"] .st-quirk { border: 0; border-radius: 22px; background: #fdeef5; }
+.lx[data-design="c1-alterna-turkce"] .st-quirk__h { color: #b51b5e; font: 600 24px/1 var(--at-scr); }
+.lx[data-design="c1-alterna-turkce"] .st-quirk__ico { color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .st-quirk .st-w { background: #ffffff; }
+
+/* выбор: коробка квиза сайта .qbox и варианты .qopt */
+.lx[data-design="c1-alterna-turkce"] .st-choice { padding: 24px 20px; border: 1px solid #e6e2df; border-radius: 30px; background: #f4f2f0; box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .st-choice__q { font: 500 clamp(18px, 4.6vw, 24px)/1.18 var(--at-disp); letter-spacing: .01em; }
+.lx[data-design="c1-alterna-turkce"] .st-choice__ico { color: #ed3482; }
+.lx[data-design="c1-alterna-turkce"] .st-opt { gap: 3px; padding: 15px 17px; border: 1.5px solid #e6e2df; border-radius: 15px; background: #ffffff; transition: border-color .25s var(--at-ease), transform .25s var(--at-ease), background-color .25s; }
+.lx[data-design="c1-alterna-turkce"] .st-opt span { color: #4a4a4a; }
+.lx[data-design="c1-alterna-turkce"] .st-opt:hover:not(:disabled) { border-color: #ed3482; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .lx[data-design="c1-alterna-turkce"] .st-opt:hover:not(:disabled) { transform: translateX(3px); } }
+.lx[data-design="c1-alterna-turkce"] .st-opt.is-ok { border-color: #7ecfa0; background: #e9f7ee; color: #12693a; }
+.lx[data-design="c1-alterna-turkce"] .st-opt.is-ok span { color: #1d5a37; }
+.lx[data-design="c1-alterna-turkce"] .st-opt.is-miss { border-color: #f2b4b4; background: #fdeeee; color: #a12626; opacity: 1; }
+.lx[data-design="c1-alterna-turkce"] .st-opt.is-miss span { color: #8a2a2a; }
+.lx[data-design="c1-alterna-turkce"] .st-choice__then { border: 1px solid #e6e2df; border-radius: 15px; background: #ffffff; color: #191919; }
+.lx[data-design="c1-alterna-turkce"] .st-choice__then.is-ok { border-color: #7ecfa0; box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .st-choice__then.is-miss { border-color: #f2b4b4; box-shadow: none; }
+
+/* финал главы: блок .final сайта, рукописный акцент */
+.lx[data-design="c1-alterna-turkce"] .st-end { max-width: 52ch; margin-top: 34px !important; color: #191919; font: 600 clamp(24px, 5.4vw, 32px)/1.25 var(--at-scr); font-style: normal; rotate: -1deg; }
+
+/* итог: фразы дня: карточки тарифа сайта, номера: розовые круги */
+.lx[data-design="c1-alterna-turkce"] .dy-goal { gap: 10px; }
+.lx[data-design="c1-alterna-turkce"] .dy-goal__i { border: 1px solid #e6e2df; border-radius: 22px; background: #ffffff; box-shadow: var(--at-sh); }
+.lx[data-design="c1-alterna-turkce"] .dy-goal__n { border-radius: 999px; background: #c81f68; color: #ffffff; font-family: var(--at-disp); }
+.lx[data-design="c1-alterna-turkce"] .lx-say { border-radius: 999px; background: #191919; color: #ffffff; }
+.lx[data-design="c1-alterna-turkce"] .st-words li { border: 1px solid #e6e2df; border-radius: 999px; background: #ffffff; box-shadow: none; padding: 10px 20px; }
+.lx[data-design="c1-alterna-turkce"] .st-words b { color: #191919; }
+.lx[data-design="c1-alterna-turkce"] .st-words span { color: #4a4a4a; }
+
+/* “а у тебя?”, кнопки: тёмная таблетка и контурная */
+.lx[data-design="c1-alterna-turkce"] :is(.dy-you, .dy-speak) { border: 1px solid #e6e2df; border-radius: 30px; background: #ffffff; box-shadow: var(--at-sh); }
+.lx[data-design="c1-alterna-turkce"] .dy-you__q { font: 500 clamp(22px, 5vw, 30px)/1.12 var(--at-disp); }
+.lx[data-design="c1-alterna-turkce"] .dy-you__model { border: 1px solid #ffd0e4; border-radius: 15px; background: #fdeef5; }
+.lx[data-design="c1-alterna-turkce"] .lx-btn { border-radius: 999px; background: #191919; color: #ffffff; font-weight: 600; letter-spacing: .04em; box-shadow: 0 12px 28px rgba(0, 0, 0, .22); transition: box-shadow .35s var(--at-ease), background-color .3s; }
+.lx[data-design="c1-alterna-turkce"] .lx-btn:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
+.lx[data-design="c1-alterna-turkce"] .lx-btn--ghost { background: transparent; color: #191919; border: 1.5px solid rgba(25, 25, 25, .22); box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .lx-btn--ghost:hover { background: rgba(25, 25, 25, .05); box-shadow: none; }
+.lx[data-design="c1-alterna-turkce"] .lx-next { border-radius: 999px; background: #191919; color: #ffffff; }
+
+/* практика и тест: коробка .qbox, рубрика рукописью */
+.lx[data-design="c1-alterna-turkce"] .dy-rubric { color: #c81f68; font: 600 26px/1.1 var(--at-scr); }
+.lx[data-design="c1-alterna-turkce"] .st-sec :is(a-exercise, a-quiz) { border: 1px solid #e6e2df; border-radius: 30px; box-shadow: var(--at-sh); }
+.lx[data-design="c1-alterna-turkce"] .dy-free__in { border-color: #e6e2df; border-radius: 15px; }
+
+/* оглавление: белая таблетка sticky-CTA сайта, текущий пункт: тёмная кнопка */
+.lx[data-design="c1-alterna-turkce"] .st-toc { border: 1px solid #e6e2df; background: rgba(255, 255, 255, .94); box-shadow: 0 18px 44px rgba(24, 20, 18, .14); }
+.lx[data-design="c1-alterna-turkce"] .st-toc__l a { color: #191919; }
+.lx[data-design="c1-alterna-turkce"] .st-toc__l a:hover { background: #f4f2f0; }
+.lx[data-design="c1-alterna-turkce"] .st-toc__l a.is-cur { background: #191919; color: #ffffff; }
+.lx[data-design="c1-alterna-turkce"] .st-toc__bar { background: #ed3482; opacity: .8; }
+
+/* движение сайта: линия рисуется сама, значок вращается, колёсико прокрутки, мягкий подъём заголовка */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="c1-alterna-turkce"] .at-squiggle path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: at-draw 2.4s var(--at-ease) .3s forwards; }
+  .lx[data-design="c1-alterna-turkce"] .at-badge svg { animation: at-spin 22s linear infinite; }
+  .lx[data-design="c1-alterna-turkce"] .at-scrollhint span { animation: at-sc 1.7s infinite; }
+  .lx[data-design="c1-alterna-turkce"] .at-stk { will-change: transform; }
+  .lx[data-design="c1-alterna-turkce"] h1 { animation: at-rise .9s var(--at-ease) both; }
+  .lx[data-design="c1-alterna-turkce"] .lx-hero__tr { animation: at-rise .9s var(--at-ease) .15s both; }
+}
+@keyframes at-draw { to { stroke-dashoffset: 0; } }
+@keyframes at-spin { to { transform: rotate(360deg); } }
+@keyframes at-sc { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 70% { opacity: 1; transform: translateY(13px); } 100% { opacity: 0; transform: translateY(15px); } }
+@keyframes at-rise { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }

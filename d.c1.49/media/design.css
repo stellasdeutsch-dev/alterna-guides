@@ -1,0 +1,226 @@
+/* c1-turkce-hal: оформление сайта “Восемь падежей турецкого языка” (stellasdeutsch-dev.github.io/turkce-hal) поверх разметки урока.
+   Белая страница, Playfair Display в заголовках и Inter в тексте, зелёный акцент, небесная полоса первого экрана со Стамбулом,
+   кораблик и чайки. Главы как блоки падежей (верхняя линия, круглый номер), тонкость как коробка правила, примеры как карточки
+   exline, “кстати” как кремовая карточка, выбор как тренажёр, итог как цитата с большой кавычкой, оглавление как белая таблетка.
+   Отступления от сайта по правилам владельца: без градиентов (кнопки и небо сплошным цветом), без зелёного свечения у кнопок,
+   без размытия под шапкой, зелёный текст темнее (#2E8552 и #27774A) ради контраста 4.5:1. */
+@font-face { font-family: 'C1 Hal Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'C1 Hal Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'C1 Hal Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.lx[data-design="c1-turkce-hal"] {
+  /* токены сайта */
+  --hal-green: #2E8552; --hal-green-d: #27774A; --hal-green-soft: #EDF7F1; --hal-green-line: #BFE3CD;
+  --hal-ink: #1C1D1B; --hal-ink-2: #55575A; --hal-ink-3: #6B6D70; --hal-ink-4: #B4B6B4;
+  --hal-cream: #F3F2ED; --hal-cream-2: #FAF9F6; --hal-line: #E5E4DE; --hal-line-2: #EFEEE9; --hal-sky: #EAF4F8;
+  --hal-r-xl: 32px; --hal-r-lg: 24px; --hal-r-md: 16px; --hal-r-sm: 12px;
+  --hal-sh-soft: 0 1px 2px rgba(28, 29, 27, .03), 0 8px 28px rgba(28, 29, 27, .055);
+  --hal-sh-lift: 0 2px 6px rgba(28, 29, 27, .05), 0 20px 50px rgba(28, 29, 27, .10);
+  --hal-serif: 'LX Playfair Display', Georgia, 'Times New Roman', serif;
+  --hal-sans: 'C1 Hal Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* kit */
+  --lx-bg: #ffffff; --lx-paper: #ffffff; --lx-surf: #ffffff; --lx-surf2: var(--hal-cream-2); --lx-soft: var(--hal-green-soft);
+  --lx-ink: var(--hal-ink); --lx-muted: var(--hal-ink-2); --lx-line: var(--hal-line);
+  --lx-accent: var(--hal-green); --lx-accent-2: var(--hal-green-d); --lx-on: #ffffff; --lx-tabs-bg: #ffffff; --lx-r: var(--hal-r-lg);
+  --lx-shadow: var(--hal-sh-soft);
+  --ak-font: var(--hal-sans); --ak-font-display: var(--hal-serif);
+  --ak-bg: #ffffff; --ak-surface: var(--hal-cream); --ak-line: var(--hal-line); --ak-accent: var(--hal-green); --ak-accent-soft: var(--hal-green-soft); --ak-accent-ink: #ffffff;
+  --ak-ink: var(--hal-ink); --ak-muted: var(--hal-ink-2); --ak-radius: var(--hal-r-md); --ak-radius-sm: var(--hal-r-sm);
+  --ak-good: #27774A; --ak-good-soft: #EDF7F1; --ak-bad: #B4532E; --ak-bad-soft: #FDF3EF;
+  background: #ffffff; color: var(--hal-ink);
+  font-family: var(--hal-sans); font-size: 16px; line-height: 1.62;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] { font-size: 16.5px; } }
+.lx[data-design="c1-turkce-hal"] main { overflow-x: clip; }
+.lx[data-design="c1-turkce-hal"] ::selection { background: #CFEBDA; color: var(--hal-ink); }
+.lx[data-design="c1-turkce-hal"] :is(h1, h2, h3, h4) { font-family: var(--hal-serif); font-weight: 400; letter-spacing: -.005em; line-height: 1.14; text-transform: none; }
+
+/* шапка: topbar сайта, бренд серифом зелёным */
+.lx[data-design="c1-turkce-hal"] .lx-app { background: #ffffff; border-bottom: 1px solid var(--hal-line-2); box-shadow: 0 4px 20px rgba(28, 29, 27, .04); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lx[data-design="c1-turkce-hal"] .lx-app__logo { border-radius: 50%; background: var(--hal-green-soft); color: var(--hal-green-d); box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .lx-app__t b { font: 500 19px/1.15 var(--hal-serif); color: var(--hal-green); letter-spacing: .01em; }
+.lx[data-design="c1-turkce-hal"] .lx-app__t small { color: var(--hal-ink-3); font-size: 11.5px; }
+.lx[data-design="c1-turkce-hal"] .lx-app__ring .lx-ring__bg { stroke: var(--hal-line); }
+.lx[data-design="c1-turkce-hal"] .lx-app__ring .lx-ring__fg { stroke: var(--hal-green); }
+
+/* первый экран: небесная полоса, слева текст (h1, черта с подзаголовком, мета), справа Стамбул; ниже цифры на белом */
+.lx[data-design="c1-turkce-hal"] .lx-hero {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 0;
+  margin-top: 0 !important; padding: 38px 4px 0; border-radius: 0; background: none; box-shadow: none;
+}
+.lx[data-design="c1-turkce-hal"] .lx-hero::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: var(--hal-sky); pointer-events: none; }
+.lx[data-design="c1-turkce-hal"] .lx-hero > * { margin-block: 0; }
+.lx[data-design="c1-turkce-hal"] .lx-hero h1 { order: 1; max-width: 15ch; color: var(--hal-ink); font-size: clamp(34px, 8.6vw, 64px); line-height: 1.06; hyphens: manual; overflow-wrap: break-word; }
+.lx[data-design="c1-turkce-hal"] .lx-hero__tr { order: 2; display: flex; align-items: center; gap: 14px; margin-top: 14px !important; color: var(--hal-ink-2); font: 400 clamp(15px, 3.8vw, 21px)/1.3 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .lx-hero__tr::before { content: ''; flex: 0 0 34px; height: 1px; background: var(--hal-green); opacity: .75; }
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] .lx-hero__tr::before { flex-basis: 52px; } }
+.lx[data-design="c1-turkce-hal"] .lx-hero__intro { order: 3; max-width: 34em; margin-top: 22px !important; color: var(--hal-ink-2); font-size: clamp(15px, 3.6vw, 17px); font-style: normal; line-height: 1.62; }
+.lx[data-design="c1-turkce-hal"] .st-cast { order: 4; margin-top: 12px !important; color: var(--hal-ink-2); font-size: 14px; }
+.lx[data-design="c1-turkce-hal"] .st-cast span { font-weight: 600; }
+.lx[data-design="c1-turkce-hal"] .st-cast b { display: inline-flex; padding: 3px 12px; border-radius: 999px; background: #ffffff; color: var(--hal-ink); font: 500 15px/1.4 var(--hal-serif); box-shadow: var(--hal-sh-soft); }
+/* hero-meta сайта: мелкая серая строка; тег уровня встаёт сюда же, под заголовок */
+.lx[data-design="c1-turkce-hal"] .lx-tag { order: 5; margin-top: 16px !important; padding: 0; border-radius: 0; background: none; color: var(--hal-ink-3); font-size: 12.5px; font-weight: 500; letter-spacing: .02em; text-transform: none; }
+.lx[data-design="c1-turkce-hal"] .lx-hero__meta { order: 6; display: flex; align-items: center; gap: 7px; margin-top: 4px !important; color: var(--hal-ink-3); font-size: 12.5px; font-weight: 500; }
+.lx[data-design="c1-turkce-hal"] .lx-hero__pin { color: var(--hal-green); }
+.lx[data-design="c1-turkce-hal"] .lx-hero__pin svg { width: 13px; height: 13px; }
+.lx[data-design="c1-turkce-hal"] .lx-scene { order: 7; position: relative; margin: 26px -20px 0; height: clamp(230px, 64vw, 300px); overflow: hidden; background: none; pointer-events: none; }
+.lx[data-design="c1-turkce-hal"] .lx-scene svg { display: block; width: 100%; height: 100%; }
+/* цифры: stats сайта на белом, тонкая зелёная линия слева у каждой цифры */
+.lx[data-design="c1-turkce-hal"] .lx-stats {
+  order: 8; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; margin: 0; padding: 44px 0 8px;
+  background: #ffffff; box-shadow: 0 0 0 100vmax #ffffff; clip-path: inset(0 -100vmax);
+}
+.lx[data-design="c1-turkce-hal"] .lx-stats li { padding: 0 0 0 16px; border-radius: 0; background: none; box-shadow: inset 1px 0 0 var(--hal-green-line); }
+.lx[data-design="c1-turkce-hal"] .lx-stats b { color: var(--hal-ink); font: 400 clamp(28px, 7vw, 40px)/1 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .lx-stats span { margin-top: 7px; color: var(--hal-ink-3); font-size: 12px; font-weight: 400; line-height: 1.4; }
+@media (min-width: 760px) { .lx[data-design="c1-turkce-hal"] .lx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; } }
+@media (min-width: 900px) {
+  .lx[data-design="c1-turkce-hal"] .lx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); column-gap: 30px; padding-top: 56px; }
+  .lx[data-design="c1-turkce-hal"] .lx-hero > :not(.lx-scene, .lx-stats) { grid-column: 1; }
+  .lx[data-design="c1-turkce-hal"] .lx-scene { grid-column: 2; grid-row: 1 / span 7; align-self: end; height: auto; aspect-ratio: 620 / 400; margin: 0; }
+  .lx[data-design="c1-turkce-hal"] .lx-hero__meta { padding-bottom: 56px; }
+  .lx[data-design="c1-turkce-hal"] .lx-stats { grid-column: 1 / -1; }
+}
+
+/* заголовки разделов: без карточки, как секции сайта */
+.lx[data-design="c1-turkce-hal"] .lx-ph { padding: 44px 0 0; border-radius: 0; background: none; box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .lx-kicker { color: var(--hal-green); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.lx[data-design="c1-turkce-hal"] .lx-ph h2 { font-size: clamp(27px, 6.6vw, 46px); line-height: 1.1; }
+.lx[data-design="c1-turkce-hal"] .lx-hint { color: var(--hal-ink-2); }
+.lx[data-design="c1-turkce-hal"] .st-sub { font: 400 clamp(21px, 4.6vw, 30px)/1.14 var(--hal-serif); }
+
+/* главы: блоки падежей сайта: верхняя линия, круглый номер в мятном круге, заголовок серифом */
+.lx[data-design="c1-turkce-hal"] .st-chs { gap: 0; }
+.lx[data-design="c1-turkce-hal"] .st-ch { padding: 44px 0; border-radius: 0; background: none; box-shadow: inset 0 1px 0 var(--hal-line-2); }
+.lx[data-design="c1-turkce-hal"] .st-ch::before { display: none; }
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] .st-ch { padding: 72px 0; } }
+.lx[data-design="c1-turkce-hal"] .st-ch > * { max-width: 760px; }
+.lx[data-design="c1-turkce-hal"] .st-ch__k { gap: 12px; margin-bottom: 18px !important; color: var(--hal-ink-3); font-size: 12px; font-weight: 500; letter-spacing: .12em; }
+.lx[data-design="c1-turkce-hal"] .st-ch__n { width: 34px; height: 34px; border-radius: 50%; background: var(--hal-green-soft); color: var(--hal-green-d); font: 400 16px/1 var(--hal-serif); letter-spacing: 0; }
+.lx[data-design="c1-turkce-hal"] .st-ch__h { margin-bottom: 18px; color: var(--hal-ink); font-size: clamp(27px, 6.6vw, 46px); line-height: 1.1; }
+.lx[data-design="c1-turkce-hal"] .st-p { max-width: 34em; color: var(--hal-ink); font-size: clamp(16px, 4.1vw, 17.5px); line-height: 1.66; }
+.lx[data-design="c1-turkce-hal"] .st-p em { font-family: var(--hal-serif); font-style: italic; }
+
+/* слова в рассказе: подсветка <u> из примеров сайта */
+.lx[data-design="c1-turkce-hal"] .st-w { padding: 1px 3px; border-radius: 5px; background: var(--hal-green-soft); color: var(--hal-green-d); font-weight: 500; }
+.lx[data-design="c1-turkce-hal"] .st-w > span[lang] { border-bottom: 1px dotted var(--hal-green); }
+.lx[data-design="c1-turkce-hal"] .st-w.is-open { background: #E2F1E8; }
+.lx[data-design="c1-turkce-hal"] .st-w__ru { color: var(--hal-ink-2); font-weight: 400; }
+.lx[data-design="c1-turkce-hal"] .st-w:focus-visible { outline-color: var(--hal-green); }
+
+/* реплики: белые карточки примеров (exline) с кнопкой-кружком; твои: мятные */
+.lx[data-design="c1-turkce-hal"] .st-b { gap: 12px; }
+.lx[data-design="c1-turkce-hal"] .st-b__ava { width: 34px; height: 34px; border: 1px solid var(--hal-line); background: #ffffff; color: var(--hal-green-d); font: 500 14px/1 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-b--me .st-b__ava { border-color: var(--hal-green); background: var(--hal-green); color: #ffffff; }
+.lx[data-design="c1-turkce-hal"] .st-b__body { padding: 14px 15px; border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+.lx[data-design="c1-turkce-hal"] .st-b__body:hover { border-color: var(--hal-green-line); box-shadow: 0 4px 16px rgba(66, 168, 107, .07); }
+.lx[data-design="c1-turkce-hal"] .st-b--me .st-b__body { border-color: var(--hal-green-line); background: var(--hal-green-soft); }
+.lx[data-design="c1-turkce-hal"] .st-b__who { color: var(--hal-ink-3); font-size: 11.5px; font-weight: 500; letter-spacing: .02em; }
+.lx[data-design="c1-turkce-hal"] .st-b--me .st-b__who { color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-b__tr { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.lx[data-design="c1-turkce-hal"] .st-b__ru { margin-top: 4px !important; color: var(--hal-ink-2); font-size: 13.5px; }
+
+/* тонкость: коробка правила (rulebox), примеры: карточки exline, разделитель как .note сайта */
+.lx[data-design="c1-turkce-hal"] .st-note { padding: 22px 18px; border: 1px solid var(--hal-line); border-radius: var(--hal-r-lg); background: var(--hal-cream-2); }
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] .st-note { padding: 28px 26px; } }
+.lx[data-design="c1-turkce-hal"] .st-note__h { margin-bottom: 10px !important; color: var(--hal-ink); font: 400 clamp(18px, 3.6vw, 22px)/1.25 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-note__ico { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--hal-green-soft); color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-note__ico svg { width: 17px; height: 17px; }
+.lx[data-design="c1-turkce-hal"] .st-note > p { color: var(--hal-ink-2); font-size: 15px; }
+.lx[data-design="c1-turkce-hal"] .st-note__ex { gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--hal-line); }
+.lx[data-design="c1-turkce-hal"] .st-note__ex li { display: grid; gap: 4px; padding: 14px 15px; border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; transition: border-color .2s, box-shadow .2s; }
+.lx[data-design="c1-turkce-hal"] .st-note__ex li:hover { border-color: var(--hal-green-line); box-shadow: 0 4px 16px rgba(66, 168, 107, .07); }
+.lx[data-design="c1-turkce-hal"] .st-note__ex b { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.lx[data-design="c1-turkce-hal"] .st-note__ex span { color: var(--hal-ink-2); font-size: 13.5px; }
+
+/* “кстати”: кремовая карточка сайта (card-cream) */
+.lx[data-design="c1-turkce-hal"] .st-quirk { padding: 30px 22px; border: 0; border-radius: var(--hal-r-xl); background: var(--hal-cream); color: var(--hal-ink-2); }
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] .st-quirk { padding: 36px 40px; } }
+.lx[data-design="c1-turkce-hal"] .st-quirk__h { color: var(--hal-ink); font: 400 clamp(18px, 3.6vw, 22px)/1.25 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-quirk__ico { color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-quirk .st-w { background: #ffffff; }
+
+/* выбор: тренажёр сайта (quiz): кремовая плашка, варианты qopt, верный зелёный, неверный персиковый */
+.lx[data-design="c1-turkce-hal"] .st-choice { padding: 26px 18px; border-radius: var(--hal-r-xl); background: var(--hal-cream); box-shadow: none; }
+@media (min-width: 768px) { .lx[data-design="c1-turkce-hal"] .st-choice { padding: 40px 36px; } }
+.lx[data-design="c1-turkce-hal"] .st-choice__q { color: var(--hal-ink); font: 400 clamp(20px, 5.4vw, 28px)/1.3 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-choice__ico { color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-choice__opts { gap: 9px; margin-top: 22px; }
+.lx[data-design="c1-turkce-hal"] .st-opt { padding: 14px 16px; border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; transition: border-color .2s, background-color .2s, transform .2s; }
+.lx[data-design="c1-turkce-hal"] .st-opt b { font-size: 16px; font-weight: 500; }
+.lx[data-design="c1-turkce-hal"] .st-opt span { color: var(--hal-ink-2); font-size: 13.5px; }
+.lx[data-design="c1-turkce-hal"] .st-opt:hover:not(:disabled) { border-color: var(--hal-green-line); }
+@media (prefers-reduced-motion: no-preference) { .lx[data-design="c1-turkce-hal"] .st-opt:hover:not(:disabled) { transform: translateX(3px); } }
+.lx[data-design="c1-turkce-hal"] .st-opt:focus-visible { outline-color: var(--hal-green); }
+.lx[data-design="c1-turkce-hal"] .st-opt.is-ok { border-color: var(--hal-green); background: var(--hal-green-soft); }
+.lx[data-design="c1-turkce-hal"] .st-opt.is-miss { border-color: #E6B9A6; background: #FDF3EF; opacity: 1; text-decoration: none; }
+.lx[data-design="c1-turkce-hal"] .st-opt.is-miss b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.lx[data-design="c1-turkce-hal"] .st-choice__then { margin-top: 16px !important; padding: 14px 16px; border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; color: var(--hal-ink-2); font-size: 14.5px; }
+.lx[data-design="c1-turkce-hal"] .st-choice__then.is-ok { border-color: var(--hal-green-line); box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .st-choice__then.is-miss { border-color: #E6B9A6; box-shadow: none; }
+
+/* финал: цитата сайта (quote) с большой мятной кавычкой и kick-строкой серифом */
+.lx[data-design="c1-turkce-hal"] .st-end { position: relative; max-width: 34em; margin: 36px 0 0 !important; padding: 44px 4px 0; color: var(--hal-ink); font: 400 clamp(19px, 4.8vw, 25px)/1.3 var(--hal-serif); font-style: normal; text-align: left; }
+.lx[data-design="c1-turkce-hal"] .st-end::before { content: '“'; position: absolute; top: -18px; left: -6px; color: var(--hal-green-line); font: 400 110px/1 var(--hal-serif); pointer-events: none; }
+
+/* итог дня: фразы: карточки feat сайта с серифной цифрой, слова: белые карточки shot */
+.lx[data-design="c1-turkce-hal"] .dy-goal { gap: 12px; }
+.lx[data-design="c1-turkce-hal"] .dy-goal__i { padding: 18px; border: 1px solid var(--hal-line-2); border-radius: var(--hal-r-md); background: #ffffff; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+.lx[data-design="c1-turkce-hal"] .dy-goal__i:hover { border-color: var(--hal-green-line); box-shadow: var(--hal-sh-soft); }
+.lx[data-design="c1-turkce-hal"] .dy-goal__n { background: none; color: var(--hal-green); font: 400 26px/1 var(--hal-serif); box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .lx-say { border: 1px solid var(--hal-line); border-radius: 50%; background: #ffffff; color: var(--hal-green); transition: background-color .2s, border-color .2s; }
+.lx[data-design="c1-turkce-hal"] .lx-say:hover { border-color: var(--hal-green-line); background: var(--hal-green-soft); }
+.lx[data-design="c1-turkce-hal"] .st-words { gap: 14px; }
+.lx[data-design="c1-turkce-hal"] .st-words li { padding: 12px 14px; border-radius: var(--hal-r-md); background: #ffffff; box-shadow: var(--hal-sh-soft); transition: transform .3s, box-shadow .3s; }
+.lx[data-design="c1-turkce-hal"] .st-words li:hover { box-shadow: var(--hal-sh-lift); }
+@media (prefers-reduced-motion: no-preference) { .lx[data-design="c1-turkce-hal"] .st-words li:hover { transform: translateY(-4px); } }
+.lx[data-design="c1-turkce-hal"] .st-words b { font: 400 17px/1.3 var(--hal-serif); color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-words span { color: var(--hal-ink-2); font-size: 13px; }
+.lx[data-design="c1-turkce-hal"] .dy-pairs__i { border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; }
+
+/* “а у тебя?”, культура, говорение: белая таблетка-карточка и кремовая плашка */
+.lx[data-design="c1-turkce-hal"] :is(.dy-you, .dy-speak) { padding: 30px 22px; border-radius: var(--hal-r-xl); background: var(--hal-cream); box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .dy-you__q { color: var(--hal-ink); font: 400 clamp(20px, 5.4vw, 28px)/1.3 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .dy-you__model { border: 1px solid var(--hal-line); border-left: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; }
+.lx[data-design="c1-turkce-hal"] .dy-culture { border-radius: var(--hal-r-lg); background: var(--hal-cream-2); box-shadow: inset 0 0 0 1px var(--hal-line); }
+
+/* кнопки: таблетка сайта (.btn), сплошной зелёный вместо градиента, без свечения */
+.lx[data-design="c1-turkce-hal"] .lx-btn { border-radius: 999px; background: var(--hal-green); color: #ffffff; font-weight: 600; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(28, 29, 27, .10); transition: transform .22s cubic-bezier(.2, .7, .3, 1), box-shadow .22s, background-color .22s; }
+.lx[data-design="c1-turkce-hal"] .lx-btn:hover { background: var(--hal-green-d); box-shadow: 0 10px 26px rgba(28, 29, 27, .14); }
+@media (prefers-reduced-motion: no-preference) { .lx[data-design="c1-turkce-hal"] .lx-btn:hover { transform: translateY(-2px); } }
+.lx[data-design="c1-turkce-hal"] .lx-btn--ghost { background: #ffffff; color: var(--hal-green-d); box-shadow: inset 0 0 0 1px var(--hal-green-line); }
+.lx[data-design="c1-turkce-hal"] .lx-btn--ghost:hover { background: var(--hal-green-soft); color: var(--hal-green-d); box-shadow: inset 0 0 0 1px var(--hal-green-line); }
+
+/* практика и тест: тренажёр на креме */
+.lx[data-design="c1-turkce-hal"] .dy-rubric { color: var(--hal-ink); font: 400 clamp(20px, 4.6vw, 26px)/1.25 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-sec :is(a-exercise, a-quiz) { border-radius: var(--hal-r-xl); box-shadow: none; }
+.lx[data-design="c1-turkce-hal"] .dy-free__in { border: 1px solid var(--hal-line); border-radius: var(--hal-r-sm); background: #ffffff; }
+.lx[data-design="c1-turkce-hal"] .dy-free__in:focus-visible { outline: 3px solid var(--hal-green-line); border-color: var(--hal-green); }
+
+/* оглавление: белая таблетка сайта (pillbar), текущий пункт: нажатый чип */
+.lx[data-design="c1-turkce-hal"] .st-toc { padding: 9px; background: #ffffff; box-shadow: var(--hal-sh-soft), 0 0 0 1px var(--hal-line-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lx[data-design="c1-turkce-hal"] .st-toc__l a { color: var(--hal-ink-2); font: 500 15px/1 var(--hal-serif); }
+.lx[data-design="c1-turkce-hal"] .st-toc__l a:hover { background: var(--hal-green-soft); color: var(--hal-green-d); }
+.lx[data-design="c1-turkce-hal"] .st-toc__l a.is-cur { background: var(--hal-green); color: #ffffff; }
+.lx[data-design="c1-turkce-hal"] .st-toc__bar { height: 3px; background: var(--hal-green); opacity: .7; }
+
+/* сцена: кораблик плывёт через пролив, чайки парят и машут крыльями (анимации сайта) */
+.lx[data-design="c1-turkce-hal"] .lx-scene :is(.hal-gull, .hal-wing) { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="c1-turkce-hal"] .hal-ferry { animation: hal-sail 30s linear infinite; }
+  .lx[data-design="c1-turkce-hal"] .hal-gull { animation: hal-fly var(--d, 8s) linear var(--dl, 0s) infinite; }
+  .lx[data-design="c1-turkce-hal"] .hal-wing { animation: hal-flap var(--w, 1.5s) ease-in-out infinite; }
+}
+@keyframes hal-sail { 0% { transform: translate(-80px, 302px); } 100% { transform: translate(660px, 302px); } }
+@keyframes hal-fly { 0% { transform: translate(0, 0); } 50% { transform: translate(26px, -13px); } 100% { transform: translate(0, 0); } }
+@keyframes hal-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.42); } }
+
+/* курсив как .em сайта: Playfair italic; кнопка следующей части: таблетка .btn */
+.lx[data-design="c1-turkce-hal"] main em { font-family: var(--hal-serif); font-style: italic; }
+.lx[data-design="c1-turkce-hal"] .st-note__h { font-size: clamp(19px, 3.6vw, 22px); }
+.lx[data-design="c1-turkce-hal"] .lx-next { border-radius: 999px; background: var(--hal-green); color: #ffffff; letter-spacing: .05em; box-shadow: 0 6px 18px rgba(28, 29, 27, .10); transition: background-color .22s, box-shadow .22s, transform .22s; }
+.lx[data-design="c1-turkce-hal"] .lx-next:hover { background: var(--hal-green-d); box-shadow: 0 10px 26px rgba(28, 29, 27, .14); }
+@media (prefers-reduced-motion: no-preference) { .lx[data-design="c1-turkce-hal"] .lx-next:hover { transform: translateY(-2px); } }
+@media (max-width: 420px) { .lx[data-design="c1-turkce-hal"] .lx-app__t b { font-size: 17px; } }

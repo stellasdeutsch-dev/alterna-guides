@@ -1,0 +1,177 @@
+/* c1-turkce-tapu: дизайн сайта владельца turkce-tapu (Tapu, ekspertiz, noter). Белый фон, Montserrat, зелёный #55BC4F и
+   голубой #2DAEEB, белая шапка с жёлтым шестиугольником “T”, первый экран в две колонки с изометрическим домом, плавающим
+   документом и ключом. Компоненты сайта: карточки .card с подъёмом при наведении, чат .msg, документ .doc с зелёной чертой
+   и пунктирными полями .fld, синяя плашка .warn, проверка .mc с вариантами .opt, строки .ex с кнопкой озвучки .say, мини-карточки
+   .minis. Поверх правил владельца: зелёный и синий для текста и белых надписей затемнены до контраста 4.5:1, иконки
+   без цветных квадратов, турецкое название раздела под заголовком. */
+.lx[data-design="c1-turkce-tapu"] {
+  --tp-pale: #F6F7F6; --tp-line: #E9EBE9; --tp-ink: #2B2D2B; --tp-mid: #5E625E; --tp-soft: #6B6F6B;
+  --tp-g: #55BC4F; --tp-g-t: #287A25; --tp-gp: #E8F6E6; --tp-b: #2DAEEB; --tp-b-t: #1179B8; --tp-bp: #E4F4FC; --tp-y: #F5C31E;
+  --tp-r: 18px; --tp-r2: 12px; --tp-sh: 0 8px 28px rgba(40, 50, 40, .08);
+  --tp-f: 'LX Montserrat', system-ui, sans-serif;
+  --lx-bg: #ffffff; --lx-paper: #ffffff; --lx-surf: #ffffff; --lx-surf2: var(--tp-pale); --lx-soft: var(--tp-gp);
+  --lx-ink: var(--tp-ink); --lx-muted: var(--tp-soft); --lx-line: var(--tp-line);
+  --lx-accent: var(--tp-g-t); --lx-accent-2: var(--tp-b-t); --lx-on: #ffffff; --lx-tabs-bg: #ffffff;
+  --lx-r: 18px; --lx-shadow: var(--tp-sh);
+  --ak-font: var(--tp-f); --ak-font-display: var(--tp-f);
+  --ak-bg: #ffffff; --ak-surface: var(--tp-pale); --ak-line: var(--tp-line); --ak-accent: var(--tp-g-t); --ak-accent-soft: var(--tp-gp); --ak-accent-ink: #ffffff;
+  --ak-ink: var(--tp-ink); --ak-muted: var(--tp-soft); --ak-radius: 18px; --ak-radius-sm: 10px;
+  --ak-good: var(--tp-g-t); --ak-good-soft: var(--tp-gp); --ak-bad: #B4231B; --ak-bad-soft: #FDE7E5;
+  background: #ffffff; color: var(--tp-ink); font: 400 16.5px/1.6 var(--tp-f); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+.lx[data-design="c1-turkce-tapu"] main { overflow-x: clip; }
+.lx[data-design="c1-turkce-tapu"] :is(h1, h2, h3, .st-ch__h) { text-transform: none; }
+
+/* шапка .top: белая, тонкая линия снизу, логотип: жёлтый шестиугольник с T */
+.lx[data-design="c1-turkce-tapu"] .lx-app { background: #ffffff; border-bottom: 1px solid var(--tp-line); box-shadow: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-app__logo { width: 36px; height: 36px; border-radius: 0; background: url(mark.svg) center / 36px 36px no-repeat; transition: opacity .2s; }
+.lx[data-design="c1-turkce-tapu"] .lx-app__logo svg { display: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-app:hover .lx-app__logo { opacity: .72; }
+.lx[data-design="c1-turkce-tapu"] .lx-app__t b { font-weight: 700; font-size: 14.5px; line-height: 1.15; }
+.lx[data-design="c1-turkce-tapu"] .lx-app__t small { color: var(--tp-soft); font-size: 12px; }
+.lx[data-design="c1-turkce-tapu"] .lx-lessons { background: #ffffff; box-shadow: inset 0 0 0 1px var(--tp-line); border-radius: 10px; }
+.lx[data-design="c1-turkce-tapu"] .lx-lessons a { border-radius: 8px; color: var(--tp-ink); font-weight: 600; transition: border-color .2s, color .2s, background-color .2s; }
+.lx[data-design="c1-turkce-tapu"] .lx-lessons a:hover { color: var(--tp-g-t); background: var(--tp-gp); }
+.lx[data-design="c1-turkce-tapu"] .lx-lessons a[aria-current] { background: var(--tp-g-t); color: #ffffff; box-shadow: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-app__ring .lx-ring__bg { stroke: var(--tp-pale); }
+.lx[data-design="c1-turkce-tapu"] .lx-app__ring .lx-ring__fg { stroke: var(--tp-g); }
+
+/* первый экран .hero / .h-grid: слева текст, справа изометрический дом */
+.lx[data-design="c1-turkce-tapu"] .lx-hero { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 26px !important; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-hero > * { margin-block: 0; }
+.lx[data-design="c1-turkce-tapu"] .lx-hero h1 { order: 1; font: 700 clamp(26px, 5.2vw, 44px)/1.3 var(--tp-f); color: var(--tp-ink); text-wrap: balance; hyphens: manual; }
+.lx[data-design="c1-turkce-tapu"] .lx-hero__tr { order: 2; justify-self: start; margin-top: 4px !important; padding: 0 .3em; border: 1px solid var(--tp-line); border-radius: 7px; background: #ffffff; box-shadow: 0 2px 10px rgba(40, 50, 40, .05); color: var(--tp-ink); font: 500 clamp(24px, 4.6vw, 40px)/1.3 var(--tp-f); }
+.lx[data-design="c1-turkce-tapu"] .lx-tag { order: 3; margin-top: 12px !important; padding: 0; border-radius: 0; background: none; color: var(--tp-soft); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-hero__meta { order: 4; margin-top: 4px !important; color: var(--tp-soft); font-size: 14px; font-weight: 500; }
+.lx[data-design="c1-turkce-tapu"] .lx-hero__pin { color: var(--tp-g-t); }
+.lx[data-design="c1-turkce-tapu"] .st-hook { order: 5; max-width: 34em; margin-top: 14px !important; color: var(--tp-mid); font: 400 clamp(17px, 1.9vw, 20px)/1.55 var(--tp-f); font-style: normal; text-wrap: pretty; }
+.lx[data-design="c1-turkce-tapu"] .st-cast { order: 6; margin-top: 10px !important; color: var(--tp-soft); font-size: 14px; }
+.lx[data-design="c1-turkce-tapu"] .st-cast b { color: var(--tp-ink); font-weight: 700; }
+/* цифры урока: мини-карточки .minis */
+.lx[data-design="c1-turkce-tapu"] .lx-stats { order: 7; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin-top: 20px !important; }
+.lx[data-design="c1-turkce-tapu"] .lx-stats li { padding: 12px 6px; border: 1px solid var(--tp-line); border-radius: 12px; background: #ffffff; box-shadow: var(--tp-sh); text-align: center; transition: translate .2s, border-color .2s; }
+.lx[data-design="c1-turkce-tapu"] .lx-stats li:hover { translate: 0 -3px; border-color: var(--tp-g); }
+.lx[data-design="c1-turkce-tapu"] .lx-stats b { color: var(--tp-g-t); font-size: clamp(20px, 4vw, 26px); font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .lx-stats span { color: var(--tp-soft); font-size: 12.5px; font-weight: 500; }
+.lx[data-design="c1-turkce-tapu"] .lx-scene { order: 8; position: relative; max-width: 520px; width: 100%; margin: 14px auto 0; }
+@media (min-width: 1000px) {
+  .lx[data-design="c1-turkce-tapu"] .lx-hero { grid-template-columns: 1.14fr .9fr; grid-template-rows: repeat(7, auto) 1fr; column-gap: 30px; align-items: start; margin-top: 44px !important; }
+  .lx[data-design="c1-turkce-tapu"] .lx-hero > :not(.lx-scene) { grid-column: 1; }
+  .lx[data-design="c1-turkce-tapu"] .lx-scene { grid-column: 2; grid-row: 1 / 9; align-self: center; max-width: none; margin: 0; }
+}
+.lx[data-design="c1-turkce-tapu"] .tp-art { position: relative; width: 100%; }
+.lx[data-design="c1-turkce-tapu"] .tp-main { display: block; width: 100%; height: auto; overflow: visible; }
+.lx[data-design="c1-turkce-tapu"] .tp-float { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="c1-turkce-tapu"] .tp-float { animation: tp-fl 4.5s ease-in-out infinite; }
+  .lx[data-design="c1-turkce-tapu"] .tp-d2 { animation-delay: -2.2s; }
+}
+@keyframes tp-fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* заголовки разделов: h2 сайта по центру, светлый вес; турецкое название: под заголовком */
+.lx[data-design="c1-turkce-tapu"] .lx-ph { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: clamp(40px, 7vw, 90px); padding: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+.lx[data-design="c1-turkce-tapu"] .lx-ph h2 { order: 1; margin: 0; font: 300 clamp(24px, 4.2vw, 38px)/1.3 var(--tp-f); color: var(--tp-ink); text-wrap: balance; }
+.lx[data-design="c1-turkce-tapu"] .lx-kicker { order: 2; margin: 0 !important; color: var(--tp-g-t); font-size: 14px; font-weight: 700; letter-spacing: .03em; }
+.lx[data-design="c1-turkce-tapu"] .lx-kicker__ico { display: none; }
+.lx[data-design="c1-turkce-tapu"] .lx-ph > p:not(.lx-kicker) { order: 3; max-width: 46em; color: var(--tp-mid); font-size: clamp(16px, 1.9vw, 19px); text-wrap: pretty; }
+.lx[data-design="c1-turkce-tapu"] .st-sub { font: 700 clamp(19px, 2.8vw, 26px)/1.34 var(--tp-f); text-align: center; }
+
+/* главы: карточки .card с подъёмом при наведении, номер: кружок .xc-n */
+.lx[data-design="c1-turkce-tapu"] .st-chs { gap: 14px; margin-top: 26px; }
+.lx[data-design="c1-turkce-tapu"] .st-ch { padding: clamp(18px, 2.6vw, 30px); border: 1px solid var(--tp-line); border-radius: 18px; background: #ffffff; box-shadow: var(--tp-sh); transition: translate .25s, border-color .25s; }
+.lx[data-design="c1-turkce-tapu"] .st-ch:hover { translate: 0 -4px; border-color: #cfe9cc; }
+.lx[data-design="c1-turkce-tapu"] .st-ch::before { content: none; }
+.lx[data-design="c1-turkce-tapu"] .st-ch__k { color: var(--tp-soft); font-size: 13.5px; font-weight: 600; letter-spacing: 0; }
+.lx[data-design="c1-turkce-tapu"] .st-ch__n { width: 38px; height: 38px; background: var(--tp-b-t); color: #ffffff; font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .st-ch__h { font: 700 clamp(19px, 2.8vw, 26px)/1.34 var(--tp-f); color: var(--tp-ink); }
+.lx[data-design="c1-turkce-tapu"] .st-p { color: var(--tp-mid); font-size: 16.5px; line-height: 1.6; text-wrap: pretty; }
+.lx[data-design="c1-turkce-tapu"] :is(.st-p, .st-note, .st-quirk, .st-choice__then) em { font-style: normal; font-weight: 700; color: var(--tp-ink); }
+
+/* слово в рассказе: как .hl сайта, белая плашка с тонкой рамкой */
+.lx[data-design="c1-turkce-tapu"] .st-w { padding: 0 .3em; border: 1px solid var(--tp-line); border-radius: 7px; background: #ffffff; color: var(--tp-ink); font-weight: 600; box-shadow: 0 2px 10px rgba(40, 50, 40, .05); transition: border-color .2s, background-color .2s; }
+.lx[data-design="c1-turkce-tapu"] .st-w:hover { border-color: var(--tp-g); }
+.lx[data-design="c1-turkce-tapu"] .st-w > span[lang] { border-bottom: 0; }
+.lx[data-design="c1-turkce-tapu"] .st-w.is-open { background: var(--tp-gp); border-color: #cfe9cc; }
+.lx[data-design="c1-turkce-tapu"] .st-w__ru { color: var(--tp-mid); }
+.lx[data-design="c1-turkce-tapu"] .st-w:focus-visible { outline: 3px solid var(--tp-g); }
+
+/* реплики: чат .chat / .msg, собеседник: белый пузырь, ты: бледно-зелёный, аватарки .ava */
+.lx[data-design="c1-turkce-tapu"] .st-b__ava { width: 40px; height: 40px; background: var(--tp-b-t); color: #ffffff; font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .st-b--me .st-b__ava { background: var(--tp-g-t); color: #ffffff; }
+.lx[data-design="c1-turkce-tapu"] .st-b__body { padding: 8px 12px; border-radius: 15px 15px 15px 4px; background: var(--tp-pale); box-shadow: 0 2px 8px rgba(40, 50, 40, .05); }
+.lx[data-design="c1-turkce-tapu"] .st-b--me .st-b__body { border-radius: 15px 15px 4px 15px; background: var(--tp-gp); }
+.lx[data-design="c1-turkce-tapu"] .st-b__who { color: var(--tp-ink); font-size: 13px; font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .st-b__tr { font-size: 16.5px; font-weight: 600; line-height: 1.3; }
+.lx[data-design="c1-turkce-tapu"] .st-b__ru { color: var(--tp-soft); font-size: 13.5px; line-height: 1.35; }
+.lx[data-design="c1-turkce-tapu"] .st-b--me .st-b__ru { color: #4f5a4e; }
+
+/* тонкость: документ .doc с зелёной чертой под заголовком, примеры: поля .fld с пунктиром */
+.lx[data-design="c1-turkce-tapu"] .st-note { padding: 20px 16px 14px; border: 1px solid var(--tp-line); border-radius: 14px; background: #ffffff; box-shadow: 0 14px 40px rgba(40, 50, 40, .12); }
+.lx[data-design="c1-turkce-tapu"] .st-note__h { padding-bottom: 9px; margin-bottom: 10px !important; border-bottom: 3px solid var(--tp-g); color: var(--tp-ink); font-size: 17px; font-weight: 800; line-height: 1.2; }
+.lx[data-design="c1-turkce-tapu"] .st-note__ico { color: var(--tp-g-t); }
+.lx[data-design="c1-turkce-tapu"] .st-note > p { color: var(--tp-mid); }
+.lx[data-design="c1-turkce-tapu"] .st-note__ex { gap: 0; }
+.lx[data-design="c1-turkce-tapu"] .st-note__ex li { padding: 8px 8px; border-radius: 5px; background: none; border-bottom: 1px dotted #cfd3cf; transition: background-color .15s; }
+.lx[data-design="c1-turkce-tapu"] .st-note__ex li:hover { background: var(--tp-gp); }
+.lx[data-design="c1-turkce-tapu"] .st-note__ex b { font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .st-note__ex span { color: var(--tp-soft); }
+
+/* “кстати”: голубая плашка .warn */
+.lx[data-design="c1-turkce-tapu"] .st-quirk { padding: 15px 16px; border: 0; border-radius: 12px; background: var(--tp-bp); color: var(--tp-ink); }
+.lx[data-design="c1-turkce-tapu"] .st-quirk__h { color: var(--tp-b-t); font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .st-quirk__ico { color: var(--tp-b-t); }
+
+/* выбор: блок проверки .mc и варианты .opt */
+.lx[data-design="c1-turkce-tapu"] .st-choice { padding: 18px; border-radius: 18px; background: var(--tp-pale); box-shadow: none; }
+.lx[data-design="c1-turkce-tapu"] .st-choice__q { font-weight: 600; line-height: 1.35; }
+.lx[data-design="c1-turkce-tapu"] .st-choice__ico { color: var(--tp-g-t); }
+.lx[data-design="c1-turkce-tapu"] .st-choice__opts { gap: 7px; }
+.lx[data-design="c1-turkce-tapu"] .st-opt { min-height: 50px; padding: 9px 14px; border: 1px solid var(--tp-line); border-radius: 10px; background: #ffffff; transition: border-color .2s, translate .2s, background-color .2s; }
+.lx[data-design="c1-turkce-tapu"] .st-opt b { font-weight: 600; line-height: 1.25; }
+.lx[data-design="c1-turkce-tapu"] .st-opt span { color: var(--tp-soft); }
+.lx[data-design="c1-turkce-tapu"] .st-opt:hover:not(:disabled) { border-color: var(--tp-g); translate: 3px 0; }
+.lx[data-design="c1-turkce-tapu"] .st-opt:focus-visible { outline: 3px solid var(--tp-g); }
+.lx[data-design="c1-turkce-tapu"] .st-opt.is-ok { border-color: var(--tp-g); background: var(--tp-gp); opacity: 1; }
+.lx[data-design="c1-turkce-tapu"] .st-opt.is-miss { border-color: #f3b4af; background: #FDE7E5; opacity: 1; text-decoration: none; }
+.lx[data-design="c1-turkce-tapu"] .st-choice__then, .lx[data-design="c1-turkce-tapu"] .st-choice__then.is-ok, .lx[data-design="c1-turkce-tapu"] .st-choice__then.is-miss { padding: 0 2px; border-radius: 0; background: none; box-shadow: none; color: var(--tp-mid); font-size: 15.5px; line-height: 1.45; }
+
+/* финал: крупный ведущий абзац .lead по центру */
+.lx[data-design="c1-turkce-tapu"] .st-end { max-width: 46em; margin-top: 30px !important; color: var(--tp-mid); font: 400 clamp(17px, 1.9vw, 20px)/1.55 var(--tp-f); font-style: normal; text-align: center; text-wrap: pretty; }
+
+/* итог: строки .ex с разделителями и круглой кнопкой .say */
+.lx[data-design="c1-turkce-tapu"] .dy-goal { gap: 0; padding: clamp(14px, 2.6vw, 24px); border: 1px solid var(--tp-line); border-radius: 18px; background: #ffffff; box-shadow: var(--tp-sh); }
+.lx[data-design="c1-turkce-tapu"] .dy-goal__i { padding: 12px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid var(--tp-line); }
+.lx[data-design="c1-turkce-tapu"] .dy-goal__i:first-child { border-top: 0; }
+.lx[data-design="c1-turkce-tapu"] .dy-goal__n { background: var(--tp-bp); color: var(--tp-b-t); font-weight: 700; }
+.lx[data-design="c1-turkce-tapu"] .dy-goal__w b { font-size: clamp(17px, 2vw, 20px); font-weight: 600; line-height: 1.3; }
+.lx[data-design="c1-turkce-tapu"] .dy-goal__w span { color: var(--tp-soft); font-size: 15px; }
+.lx[data-design="c1-turkce-tapu"] .lx-say { width: 42px; height: 42px; border-radius: 50%; background: var(--tp-gp); color: var(--tp-g-t); transition: background-color .2s, color .2s, scale .2s; }
+.lx[data-design="c1-turkce-tapu"] .lx-say:hover { background: var(--tp-g-t); color: #ffffff; scale: 1.07; }
+/* слова истории: строки таблицы .trow */
+.lx[data-design="c1-turkce-tapu"] .st-words { gap: 9px; }
+.lx[data-design="c1-turkce-tapu"] .st-words li { padding: 12px 14px; border: 1px solid var(--tp-line); border-radius: 12px; background: #ffffff; box-shadow: none; transition: border-color .2s, translate .2s; }
+.lx[data-design="c1-turkce-tapu"] .st-words li:hover { border-color: var(--tp-g); translate: 2px 0; }
+.lx[data-design="c1-turkce-tapu"] .st-words b { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.lx[data-design="c1-turkce-tapu"] .st-words span { color: var(--tp-soft); font-size: 14.5px; }
+
+/* “а у тебя?” и кнопки .btn сайта */
+.lx[data-design="c1-turkce-tapu"] :is(.dy-you, .dy-speak) { padding: clamp(18px, 2.6vw, 30px); border: 1px solid var(--tp-line); border-radius: 18px; background: #ffffff; box-shadow: var(--tp-sh); }
+.lx[data-design="c1-turkce-tapu"] .dy-you__q { font: 700 clamp(19px, 2.8vw, 26px)/1.34 var(--tp-f); }
+.lx[data-design="c1-turkce-tapu"] .dy-you__model { border-left: 0; border-radius: 12px; background: var(--tp-gp); }
+.lx[data-design="c1-turkce-tapu"] .lx-btn { min-height: 52px; padding: 0 26px; border-radius: 9px; background: var(--tp-g-t); color: #ffffff; font: 700 14px/1 var(--tp-f); letter-spacing: .03em; transition: background-color .2s, translate .2s, color .2s; }
+.lx[data-design="c1-turkce-tapu"] .lx-btn:hover { translate: 0 -3px; background: #1f6a1d; }
+.lx[data-design="c1-turkce-tapu"] .lx-btn--ghost { background: #ffffff; color: var(--tp-ink); box-shadow: inset 0 0 0 1px var(--tp-line); }
+.lx[data-design="c1-turkce-tapu"] .lx-btn--ghost:hover { background: #ffffff; color: var(--tp-g-t); box-shadow: inset 0 0 0 1px var(--tp-g); }
+
+/* практика и тест */
+.lx[data-design="c1-turkce-tapu"] .st-sec :is(a-exercise, a-quiz) { border: 1px solid var(--tp-line); border-radius: 18px; box-shadow: var(--tp-sh); }
+.lx[data-design="c1-turkce-tapu"] .dy-rubric { color: var(--tp-soft); font-size: 13.5px; font-weight: 600; }
+.lx[data-design="c1-turkce-tapu"] .dy-free__in { border: 1px solid var(--tp-line); border-radius: 10px; background: #ffffff; }
+
+/* оглавление: белая панель с тонкой рамкой, текущий пункт зелёный */
+.lx[data-design="c1-turkce-tapu"] .st-toc { border-radius: 14px; background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px var(--tp-line), var(--tp-sh); }
+.lx[data-design="c1-turkce-tapu"] .st-toc__l a { border-radius: 10px; color: var(--tp-ink); font-weight: 600; }
+.lx[data-design="c1-turkce-tapu"] .st-toc__l a:hover { background: var(--tp-gp); color: var(--tp-g-t); }
+.lx[data-design="c1-turkce-tapu"] .st-toc__l a.is-cur { background: var(--tp-g-t); color: #ffffff; }
+.lx[data-design="c1-turkce-tapu"] .st-toc__l a:focus-visible { outline-color: var(--tp-g); }
+.lx[data-design="c1-turkce-tapu"] .st-toc__bar { background: var(--tp-g); }

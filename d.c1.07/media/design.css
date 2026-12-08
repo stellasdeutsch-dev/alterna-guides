@@ -1,0 +1,236 @@
+/* c1-turkce-alfabe: дизайн сайта владельца turkce-alfabe ("Турецкий алфавит. Читаешь как видишь") перенесён на урок.
+   Сайт: серый фон #ECECEA, крупный заголовок Space Grotesk с синей второй строкой, справа две плитки-иконки со знаком Ç
+   (синяя и чёрная) с падением и покачиванием, ряд белых карточек цифр с номерами 01–04 и одной синей, плитки букв Ç Ş Ğ,
+   слайды истории с кавычкой и счётчиком, лаймовые плашки, чёрные кнопки-пилюли, чёрная кнопка звука с лаймовой иконкой.
+   Тёмная секция сайта заменена светлой парой (#F6F6F4 и белые карточки), градиенты плиток заменены их основным цветом,
+   цветная тень синей плитки заменена нейтральной, серый текст затемнён до #66665f (контраст 4.5:1). */
+@font-face { font-family: 'C1al Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/spacegrotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'C1al Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/spacegrotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'C1al Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/inter-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'C1al Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'C1al Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+.lx[data-design="c1-turkce-alfabe"] {
+  --bg: #ECECEA; --card: #F8F8F7; --white2: #F6F6F4; --ink: #0A0A0A; --ink2: #2B2B2B; --mute: #66665f; --line: #D3D3CE; --ring: #E2E2DD;
+  --blue: #2451DA; --blue2: #3D66EA; --navy: #0D1B52; --lime: #C9F05A; --lime2: #A8D13A; --lime-t: #F1FAD6; --on-blue: #E3E9FF;
+  --disp: 'C1al Space Grotesk', 'LX Manrope', system-ui, sans-serif; --body: 'C1al Inter', system-ui, sans-serif;
+  --lx-bg: var(--bg); --lx-paper: var(--bg); --lx-surf: #ffffff; --lx-surf2: var(--white2); --lx-soft: var(--white2);
+  --lx-ink: var(--ink); --lx-muted: var(--mute); --lx-line: var(--line);
+  --lx-accent: var(--blue); --lx-accent-2: var(--blue); --lx-on: #ffffff; --lx-tabs-bg: #ffffff;
+  --lx-r: 26px; --lx-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+  --ak-font: var(--body); --ak-font-display: var(--disp);
+  --ak-bg: #ffffff; --ak-surface: var(--white2); --ak-line: var(--line); --ak-accent: var(--ink);
+  --ak-accent-soft: var(--lime-t); --ak-accent-ink: #ffffff; --ak-ink: var(--ink); --ak-muted: var(--mute);
+  --ak-radius: 24px; --ak-radius-sm: 14px;
+  --ak-good: #2f6b10; --ak-good-soft: var(--lime-t); --ak-bad: #b33a1a; --ak-bad-soft: #fde7e0;
+  font: 400 16px/1.55 var(--body);
+  background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.lx[data-design="c1-turkce-alfabe"] main { overflow-x: clip; }
+.lx[data-design="c1-turkce-alfabe"] :is(h1, h2, h3) { font-family: var(--disp); font-weight: 600; letter-spacing: -.035em; text-transform: none; text-wrap: balance; }
+
+/* шапка: светлая полоса сайта с линией, знак как синяя плитка */
+.lx[data-design="c1-turkce-alfabe"] .lx-app { min-height: 60px; background: var(--white2); border-bottom: 1px solid #DCDCD8; box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-app__logo { width: 40px; height: 40px; border-radius: 24%; background: var(--blue); color: #ffffff; transition: background-color .2s, rotate .2s; }
+.lx[data-design="c1-turkce-alfabe"] .lx-app__logo:hover { background: var(--navy); rotate: -6deg; }
+.lx[data-design="c1-turkce-alfabe"] .lx-app__t b { font: 700 1.2em/1.1 var(--disp); letter-spacing: -.02em; }
+.lx[data-design="c1-turkce-alfabe"] .lx-app__ring .lx-ring__bg { stroke: #DCDCD8; }
+.lx[data-design="c1-turkce-alfabe"] .lx-app__ring .lx-ring__fg { stroke: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .lx-lessons { background: #ffffff; box-shadow: inset 0 0 0 1px #D6D6D1; }
+.lx[data-design="c1-turkce-alfabe"] .lx-lessons a { font-family: var(--disp); transition: background-color .2s, color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .lx-lessons a:hover { background: var(--lime-t); color: var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .lx-lessons a[aria-current] { background: var(--ink); color: #ffffff; box-shadow: none; }
+
+/* первый экран: слева огромный заголовок и лид, справа плитки-иконки, снизу ряд карточек с номерами */
+.lx[data-design="c1-turkce-alfabe"] .lx-hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: center;
+  margin: 0 auto !important; padding: clamp(40px, 7vw, 90px) 0 20px; border-radius: 0; background: none; box-shadow: none;
+}
+.lx[data-design="c1-turkce-alfabe"] .lx-hero > * { position: relative; z-index: 1; margin-block: 0; grid-column: 1; }
+.lx[data-design="c1-turkce-alfabe"] .lx-scene { order: 8; z-index: 0; height: auto; margin-top: 28px !important; overflow: visible; background: none; }
+.lx[data-design="c1-turkce-alfabe"] h1 { order: 1; font-size: clamp(40px, 10.6vw, 92px); line-height: .98; color: var(--ink); hyphens: manual; }
+.lx[data-design="c1-turkce-alfabe"] .lx-hero__tr { order: 2; margin-top: 4px !important; color: var(--blue); font: 600 clamp(40px, 10.6vw, 92px)/.98 var(--disp); letter-spacing: -.035em; }
+.lx[data-design="c1-turkce-alfabe"] .lx-hero__intro { order: 3; margin-top: 26px !important; max-width: 31em; color: var(--mute); font-size: 18px; font-style: normal; line-height: 1.55; }
+.lx[data-design="c1-turkce-alfabe"] .lx-hero__meta { order: 4; margin-top: 22px !important; color: var(--ink); font-weight: 600; }
+.lx[data-design="c1-turkce-alfabe"] .lx-hero__pin { color: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .lx-tag {
+  order: 5; justify-self: start; width: fit-content; margin-top: 14px !important; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+  border-radius: 99px; background: #ffffff; color: #111111; box-shadow: 0 4px 14px rgba(0, 0, 0, .08); font: 500 14px/1 var(--body); letter-spacing: 0; text-transform: none;
+}
+.lx[data-design="c1-turkce-alfabe"] .lx-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime2); flex: none; }
+.lx[data-design="c1-turkce-alfabe"] .st-cast { order: 6; margin-top: 16px !important; color: var(--mute); }
+.lx[data-design="c1-turkce-alfabe"] .st-cast b { color: var(--ink); font-weight: 600; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats { order: 9; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 44px !important; counter-reset: c1al; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li {
+  position: relative; counter-increment: c1al; display: flex; flex-direction: column-reverse; justify-content: space-between; gap: 16px;
+  min-height: 170px; padding: 22px 20px; border-radius: 24px; background: #ffffff; transition: translate .25s;
+}
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li:hover { translate: 0 -4px; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li::after { content: '0' counter(c1al); position: absolute; top: 22px; right: 20px; color: var(--mute); font: 500 13px/1 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats b { color: var(--ink); font: 500 clamp(56px, 8vw, 96px)/.9 var(--disp); letter-spacing: -.05em; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats span { color: var(--mute); font: 600 12px/1.2 var(--disp); letter-spacing: .06em; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li:nth-child(3) { background: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li:nth-child(3) b { color: #ffffff; }
+.lx[data-design="c1-turkce-alfabe"] .lx-stats li:nth-child(3) span, .lx[data-design="c1-turkce-alfabe"] .lx-stats li:nth-child(3)::after { color: var(--on-blue); }
+@media (min-width: 900px) {
+  .lx[data-design="c1-turkce-alfabe"] .lx-stats { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px !important; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-stats li { min-height: 230px; padding: 26px 28px; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-stats li::after { right: 28px; }
+}
+@media (min-width: 960px) {
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr auto; column-gap: 40px; }
+  .lx[data-design="c1-turkce-alfabe"] h1 { grid-row: 1; font-size: clamp(52px, 5.6vw, 84px); }
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero__tr { grid-row: 2; font-size: clamp(52px, 5.6vw, 84px); }
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero__intro { grid-row: 3; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero__meta { grid-row: 4; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-tag { grid-row: 5; }
+  .lx[data-design="c1-turkce-alfabe"] .st-cast { grid-row: 6; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-scene { grid-column: 2; grid-row: 1 / 8; align-self: center; margin-top: 0 !important; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-stats { grid-column: 1 / -1; grid-row: 8; }
+}
+
+/* плитки-иконки со знаком Ç: синяя и чёрная, буквы Ç Ş Ğ как плитки приложений */
+.lx[data-design="c1-turkce-alfabe"] .c1al-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-tiles { position: relative; width: 100%; max-width: 440px; height: 300px; margin: 0 auto; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-tile { position: absolute; display: grid; place-items: center; border-radius: 24%; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-tile svg { width: 60%; height: 60%; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-t1 { width: 62%; aspect-ratio: 1; right: 4%; top: 2%; background: var(--blue); color: #ffffff; rotate: 12deg; box-shadow: 0 50px 70px -32px rgba(10, 10, 10, .4); }
+.lx[data-design="c1-turkce-alfabe"] .c1al-t2 { width: 40%; aspect-ratio: 1; left: 6%; bottom: 2%; background: #161616; color: var(--blue2); --eye: #ffffff; rotate: -10deg; box-shadow: 0 40px 50px -24px rgba(0, 0, 0, .5); }
+.lx[data-design="c1-turkce-alfabe"] .c1al-apps { position: absolute; left: 4%; top: 6%; display: flex; gap: 8px; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-app { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; font: 700 23px/1 var(--disp); box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .5); }
+.lx[data-design="c1-turkce-alfabe"] .c1al-a1 { background: #111111; color: var(--lime); }
+.lx[data-design="c1-turkce-alfabe"] .c1al-a2 { background: var(--navy); color: #ffffff; }
+.lx[data-design="c1-turkce-alfabe"] .c1al-a3 { background: var(--blue); color: #ffffff; }
+@media (min-width: 960px) {
+  .lx[data-design="c1-turkce-alfabe"] .c1al-tiles { height: 440px; }
+  .lx[data-design="c1-turkce-alfabe"] .c1al-app { width: 58px; height: 58px; font-size: 28px; border-radius: 15px; }
+}
+
+/* секции: огромный h2 сайта, турецкое название раздела под ним с лаймовой точкой (без капса) */
+.lx[data-design="c1-turkce-alfabe"] .st-sec { padding-top: clamp(56px, 8vw, 110px); }
+.lx[data-design="c1-turkce-alfabe"] .lx-ph { display: flex; flex-direction: column; gap: 4px; padding: 0 0 12px; background: none; box-shadow: none; border-radius: 0; }
+.lx[data-design="c1-turkce-alfabe"] .lx-ph h2 { order: 1; margin: 0; font-size: clamp(36px, 7.4vw, 72px); line-height: 1; }
+.lx[data-design="c1-turkce-alfabe"] .lx-kicker { order: 2; display: flex; align-items: center; gap: 10px; margin: 14px 0 0 !important; color: var(--ink); font: 600 14px/1.2 var(--disp); letter-spacing: .04em; text-transform: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-kicker::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--lime2); flex: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-kicker__ico { display: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-hint { order: 3; margin-top: 12px !important; color: var(--mute); font-size: 17px; max-width: 31em; }
+
+/* главы: слайды истории сайта, белые карточки с радиусом 26, счётчик справа, синяя кавычка над заголовком */
+.lx[data-design="c1-turkce-alfabe"] .st-chs { gap: 20px; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch { padding: clamp(24px, 3.4vw, 38px) clamp(20px, 3.4vw, 38px); border-radius: 26px; background: #ffffff; box-shadow: none; transition: translate .25s, box-shadow .25s; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch:hover { translate: 0 -4px; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .25); }
+.lx[data-design="c1-turkce-alfabe"] .st-ch::before { content: none; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch__k { justify-content: space-between; color: var(--mute); font: 600 13px/1.2 var(--disp); letter-spacing: .06em; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch__n { order: 2; display: inline-flex; width: auto; height: auto; border-radius: 0; background: none; color: var(--mute); font: 500 13px/1 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-ch__n::before { content: '0'; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch__h { margin-top: 10px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; }
+.lx[data-design="c1-turkce-alfabe"] .st-ch__h::before { content: '\201C'; display: block; height: 30px; margin-bottom: 8px; color: var(--blue); font: 700 64px/.6 var(--disp); letter-spacing: 0; }
+.lx[data-design="c1-turkce-alfabe"] .st-p { font-size: 17px; line-height: 1.55; color: #111111; }
+.lx[data-design="c1-turkce-alfabe"] .st-p em { font-style: normal; font-weight: 600; color: var(--blue); }
+
+/* слово в рассказе: лаймовая плитка-ловушка .lt.trap */
+.lx[data-design="c1-turkce-alfabe"] .st-w { padding: 1px 6px; border-radius: 8px; background: var(--lime); color: var(--ink); font-weight: 600; transition: background-color .2s, color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .st-w > span[lang] { border-bottom-color: var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-w:hover, .lx[data-design="c1-turkce-alfabe"] .st-w.is-open { background: var(--ink); color: #ffffff; }
+.lx[data-design="c1-turkce-alfabe"] .st-w.is-open .st-w__ru { color: #dcdcd6; }
+
+/* реплики: серые плашки на белом, ты синей плиткой; аватар как кнопка звука сайта (чёрная с лаймом) */
+.lx[data-design="c1-turkce-alfabe"] .st-b__ava { width: 40px; height: 40px; background: var(--ink); color: var(--lime); font: 700 14px/1 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-b--me .st-b__ava { background: var(--lime); color: var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-b__body { padding: 12px 16px; border-radius: 20px; border-top-left-radius: 6px; background: var(--bg); box-shadow: none; transition: translate .2s; }
+.lx[data-design="c1-turkce-alfabe"] .st-b--me .st-b__body { border-radius: 20px; border-top-right-radius: 6px; background: var(--blue); color: #ffffff; }
+.lx[data-design="c1-turkce-alfabe"] .st-b__body:hover { translate: 0 -2px; }
+.lx[data-design="c1-turkce-alfabe"] .st-b__who { color: var(--mute); font: 600 12px/1.2 var(--disp); letter-spacing: .06em; }
+.lx[data-design="c1-turkce-alfabe"] .st-b--me .st-b__who, .lx[data-design="c1-turkce-alfabe"] .st-b--me .st-b__ru { color: var(--on-blue); }
+.lx[data-design="c1-turkce-alfabe"] .st-b__tr { font: 600 17px/1.35 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-b__ru { font-size: 14px; color: var(--mute); }
+
+/* тонкость: светлая карточка цифр .st с номером, примеры как белые плитки букв */
+.lx[data-design="c1-turkce-alfabe"] .st-note { padding: clamp(20px, 3vw, 28px); border-radius: 24px; background: var(--white2); box-shadow: inset 0 0 0 1px var(--ring); }
+.lx[data-design="c1-turkce-alfabe"] .st-note__h { color: var(--ink); font: 600 clamp(19px, 2vw, 24px)/1.2 var(--disp); letter-spacing: -.02em; }
+.lx[data-design="c1-turkce-alfabe"] .st-note__ico { color: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .st-note__ex li { padding: 10px 14px; border-radius: 16px; background: #ffffff; box-shadow: inset 0 0 0 1px var(--ring); transition: box-shadow .2s; }
+.lx[data-design="c1-turkce-alfabe"] .st-note__ex li:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-note__ex b { font: 600 17px/1.3 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-note__ex span { color: var(--mute); }
+
+/* “кстати”: лаймовая карточка .in.l, слегка повёрнута, как слайды сайта */
+.lx[data-design="c1-turkce-alfabe"] .st-quirk { padding: clamp(22px, 3vw, 28px) clamp(20px, 3vw, 26px); border: 0; border-radius: 28px; background: var(--lime); color: var(--ink); rotate: -.6deg; transition: rotate .25s; }
+.lx[data-design="c1-turkce-alfabe"] .st-quirk:hover { rotate: 0deg; }
+.lx[data-design="c1-turkce-alfabe"] .st-quirk__h, .lx[data-design="c1-turkce-alfabe"] .st-quirk__ico { color: var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-quirk__h { font: 600 15px/1.2 var(--disp); letter-spacing: .04em; }
+.lx[data-design="c1-turkce-alfabe"] .st-quirk p { font: 500 clamp(17px, 1.8vw, 20px)/1.4 var(--disp); letter-spacing: -.01em; }
+.lx[data-design="c1-turkce-alfabe"] .st-quirk em { font-style: normal; font-weight: 700; }
+
+/* выбор героя: фильтры-пилюли сайта .flt, верный ответ лаймовый, как выбранный пункт .vseg */
+.lx[data-design="c1-turkce-alfabe"] .st-choice { padding: clamp(18px, 3vw, 26px); border-radius: 24px; background: var(--white2); box-shadow: inset 0 0 0 1px var(--ring); }
+.lx[data-design="c1-turkce-alfabe"] .st-choice__q { font: 600 18px/1.3 var(--disp); letter-spacing: -.01em; }
+.lx[data-design="c1-turkce-alfabe"] .st-choice__ico { color: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .st-opt { padding: 12px 18px; border: 0; border-radius: 18px; background: #ffffff; box-shadow: inset 0 0 0 1px #DADAD5; transition: background-color .2s, box-shadow .2s, color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .st-opt b { font: 600 17px/1.3 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-opt:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-opt:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.lx[data-design="c1-turkce-alfabe"] .st-opt.is-ok { background: var(--lime); box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] .st-opt.is-ok span { color: #2c3510; }
+.lx[data-design="c1-turkce-alfabe"] .st-choice__then, .lx[data-design="c1-turkce-alfabe"] .st-choice__then.is-ok, .lx[data-design="c1-turkce-alfabe"] .st-choice__then.is-miss { border-radius: 16px; background: #ffffff; box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] .st-choice__then.is-ok { background: var(--lime-t); }
+
+/* финал: синий слайд сайта с панчлайном */
+.lx[data-design="c1-turkce-alfabe"] .st-end { max-width: 760px; margin-top: 28px !important; padding: 26px 24px; border-radius: 26px; background: var(--blue); color: #ffffff; font: 600 19px/1.4 var(--disp); font-style: normal; text-align: left; rotate: -.6deg; }
+.lx[data-design="c1-turkce-alfabe"] .st-end em { font-style: normal; color: var(--lime); }
+
+/* итог: фразы в белых карточках с плиткой номера, слова как плитки букв */
+.lx[data-design="c1-turkce-alfabe"] .dy-goal { gap: 10px; }
+.lx[data-design="c1-turkce-alfabe"] .dy-goal__i { padding: 14px 16px; border-radius: 24px; background: #ffffff; box-shadow: none; transition: translate .2s; }
+.lx[data-design="c1-turkce-alfabe"] .dy-goal__i:hover { translate: 0 -3px; }
+.lx[data-design="c1-turkce-alfabe"] .dy-goal__n { width: 44px; height: 44px; border-radius: 13px; background: var(--ink); color: var(--lime); font: 700 20px/1 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .dy-goal__w b { font: 600 18px/1.3 var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .st-sub { margin-top: 40px; font: 600 clamp(28px, 4vw, 44px)/1 var(--disp); letter-spacing: -.035em; }
+.lx[data-design="c1-turkce-alfabe"] .st-words li { padding: 14px 16px; border-radius: 16px; background: #ffffff; box-shadow: inset 0 0 0 1px var(--ring); transition: box-shadow .2s; }
+.lx[data-design="c1-turkce-alfabe"] .st-words li:hover { box-shadow: inset 0 0 0 3px var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-words b { font: 600 18px/1.2 var(--disp); }
+
+/* “а у тебя?”: синяя карточка .in.b, образец белой плашкой */
+.lx[data-design="c1-turkce-alfabe"] :is(.dy-you, .dy-speak) { padding: clamp(26px, 4vw, 40px); border-radius: 28px; background: var(--blue); color: #ffffff; box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] :is(.dy-you, .dy-speak) p { color: var(--on-blue); }
+.lx[data-design="c1-turkce-alfabe"] .dy-you__q { color: #ffffff !important; font: 600 clamp(24px, 3vw, 34px)/1.15 var(--disp); letter-spacing: -.02em; }
+.lx[data-design="c1-turkce-alfabe"] :is(.dy-you, .dy-speak) .lx-btn--ghost { background: none; color: #ffffff; box-shadow: inset 0 0 0 1.5px #ffffff; }
+.lx[data-design="c1-turkce-alfabe"] :is(.dy-you, .dy-speak) .lx-btn--ghost:hover:not(:disabled) { background: #ffffff; color: var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .dy-you__model { border-left: 0; border-radius: 18px; background: #ffffff; color: var(--ink) !important; }
+.lx[data-design="c1-turkce-alfabe"] :is(.dy-you, .dy-speak) .lx-switch { color: var(--on-blue); }
+
+/* кнопки: чёрные пилюли сайта, при наведении синие; круглая кнопка звука чёрная с лаймом */
+.lx[data-design="c1-turkce-alfabe"] .lx-btn { min-height: 54px; padding: 0 26px; border-radius: 99px; background: var(--ink); color: #ffffff; font: 600 16px/1 var(--body); transition: background-color .2s, color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .lx-btn:hover:not(:disabled) { background: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .lx-btn--ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.lx[data-design="c1-turkce-alfabe"] .lx-btn--ghost:hover:not(:disabled) { background: var(--ink); color: #ffffff; box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-say { width: 40px; height: 40px; background: var(--ink); color: var(--lime); transition: background-color .2s, scale .2s, color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .lx-say:hover { background: var(--blue); color: #ffffff; scale: 1.12; }
+.lx[data-design="c1-turkce-alfabe"] .lx-next { min-height: 54px; border-radius: 99px; background: var(--ink); color: #ffffff; transition: background-color .2s; }
+.lx[data-design="c1-turkce-alfabe"] .lx-next:hover { background: var(--blue); }
+.lx[data-design="c1-turkce-alfabe"] .dy-rubric { color: var(--ink); font: 600 14px/1.2 var(--disp); letter-spacing: .04em; }
+.lx[data-design="c1-turkce-alfabe"] .st-sec a-exercise, .lx[data-design="c1-turkce-alfabe"] .st-sec a-quiz { border-radius: 24px; box-shadow: none; }
+.lx[data-design="c1-turkce-alfabe"] .lx-steps li { background: #ffffff; font-family: var(--disp); }
+.lx[data-design="c1-turkce-alfabe"] .lx-res { border-radius: 24px; box-shadow: none; }
+
+/* оглавление: белая пилюля, текущий пункт как бегунок алфавита (лайм с чёрной обводкой) */
+.lx[data-design="c1-turkce-alfabe"] .st-toc { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px #D6D6D1, 0 12px 28px rgba(0, 0, 0, .12); }
+.lx[data-design="c1-turkce-alfabe"] .st-toc__l a { font-family: var(--disp); font-weight: 600; }
+.lx[data-design="c1-turkce-alfabe"] .st-toc__l a:hover { background: var(--lime-t); }
+.lx[data-design="c1-turkce-alfabe"] .st-toc__l a.is-cur { background: var(--lime); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.lx[data-design="c1-turkce-alfabe"] .st-toc__bar { background: var(--ink); opacity: 1; }
+
+/* движение сайта: заголовок поднимается, плитки падают и покачиваются; только без “уменьшить движение” */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero h1, .lx[data-design="c1-turkce-alfabe"] .lx-hero__tr { animation: c1al-hrise .9s cubic-bezier(.2, .9, .2, 1) both; }
+  .lx[data-design="c1-turkce-alfabe"] .lx-hero__tr { animation-delay: .16s; }
+  .lx[data-design="c1-turkce-alfabe"] .c1al-t1 { animation: c1al-tdrop 1s .2s cubic-bezier(.2, 1.5, .4, 1) both, c1al-tfloat 7s 1.4s ease-in-out infinite; }
+  .lx[data-design="c1-turkce-alfabe"] .c1al-t2 { animation: c1al-tdrop 1s .45s cubic-bezier(.2, 1.5, .4, 1) both, c1al-tfloat 6s 1.6s ease-in-out infinite reverse; }
+  @keyframes c1al-hrise { from { translate: 0 40%; rotate: 4deg; } to { translate: 0 0; rotate: 0deg; } }
+  @keyframes c1al-tdrop { from { translate: 0 -60px; scale: .6; } to { translate: 0 0; scale: 1; } }
+  @keyframes c1al-tfloat { 50% { translate: 0 -12px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx[data-design="c1-turkce-alfabe"] *, .lx[data-design="c1-turkce-alfabe"] *::before, .lx[data-design="c1-turkce-alfabe"] *::after { transition: none !important; animation: none !important; }
+}

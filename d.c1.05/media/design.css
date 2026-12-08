@@ -1,0 +1,228 @@
+/* c1-turkce-temel: дизайн сайта владельца turkce-temel (“Основы турецкого”) перенесён на урок как есть.
+   Сайт: бледное небо с облаками и птицами, по центру двухцветный заголовок Oswald (стальной и ледяной),
+   цифры Oswald по бокам, внизу силуэты Стамбула (шар, Галата, мечеть, Девичья башня, паром) в облачной линии,
+   плашка автора-пилюля, белые карточки с тонкой голубой рамкой (радиус 22), лаборатории .lab (радиус 30),
+   золотая кнопка с разрядкой, голубые круглые кнопки озвучки, золотой переключатель .tg, "панч" Oswald.
+   По правилам владельца: заголовки без капса, надпись над заголовком перенесена под него, градиенты неба,
+   силуэтов и кнопок заменены их основным сплошным цветом, размытие облаков убрано, ледяной и серый текст
+   затемнены до 4.5:1 (крупный ледяной до 3:1). */
+.lx[data-design="c1-turkce-temel"] {
+  --steel: #4C6A80; --steel-2: #3A5468; --steel-3: #2E4557;
+  --ice: #8FCCEF; --ice-2: #B9E0F7; --ice-soft: #E4F2FB; --ice-line: #D7EAF7; --ice-ink: #336f9a; --ice-big: #3a7fb0;
+  --gold: #F8D294; --gold-2: #EFB65F; --gold-ink: #6E5020;
+  --ink: #425260; --muted: #566a7d; --sky: #EEF6FD; --sky-2: #F7FBFE; --line: #E3EFF8;
+  --sh-sm: 0 6px 18px rgba(60, 100, 130, .07); --sh: 0 14px 40px rgba(60, 100, 130, .10); --sh-lg: 0 30px 74px rgba(60, 100, 130, .16);
+  --r: 22px; --r-lg: 30px;
+  --disp: 'LX Oswald', Impact, sans-serif; --body: 'LX Manrope', system-ui, sans-serif;
+  --lx-bg: #ffffff; --lx-paper: var(--sky-2); --lx-surf: #ffffff; --lx-surf2: var(--sky-2); --lx-soft: var(--ice-soft);
+  --lx-ink: var(--ink); --lx-muted: var(--muted); --lx-line: var(--line);
+  --lx-accent: var(--steel); --lx-accent-2: var(--ice-ink); --lx-on: #ffffff; --lx-tabs-bg: #ffffff;
+  --lx-r: var(--r); --lx-shadow: var(--sh-sm);
+  --ak-font: var(--body); --ak-font-display: var(--disp);
+  --ak-bg: #ffffff; --ak-surface: var(--sky-2); --ak-line: var(--line); --ak-accent: var(--steel);
+  --ak-accent-soft: var(--ice-soft); --ak-accent-ink: #ffffff; --ak-ink: var(--ink); --ak-muted: var(--muted);
+  --ak-radius: 18px; --ak-radius-sm: 12px;
+  --ak-good: #2f7350; --ak-good-soft: #EDF7F0; --ak-bad: #a6503f; --ak-bad-soft: #fbece8;
+  font: 400 17px/1.62 var(--body); background: #ffffff; color: var(--ink); -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.lx[data-design="c1-turkce-temel"] main { overflow-x: clip; }
+.lx[data-design="c1-turkce-temel"] :is(h1, h2, h3) { font-family: var(--disp); font-weight: 700; text-transform: none; color: var(--steel); letter-spacing: -.005em; }
+.lx[data-design="c1-turkce-temel"] b, .lx[data-design="c1-turkce-temel"] strong { color: var(--steel-2); }
+
+/* верхняя полоса: бренд Oswald сталь + лёд на небе */
+.lx[data-design="c1-turkce-temel"] .lx-app { background: var(--sky); border-bottom: 0; box-shadow: none; }
+.lx[data-design="c1-turkce-temel"] .lx-app__logo { border-radius: 50%; background: var(--ice); color: var(--steel-3); transition: transform .2s; }
+.lx[data-design="c1-turkce-temel"] .lx-app__logo:hover { transform: scale(1.09); }
+.lx[data-design="c1-turkce-temel"] .lx-app__t b { font-family: var(--disp); font-weight: 600; font-size: 19px; letter-spacing: .04em; color: var(--steel-2); }
+.lx[data-design="c1-turkce-temel"] .lx-app__t small { color: var(--muted); font-weight: 700; }
+.lx[data-design="c1-turkce-temel"] .lx-app__ring .lx-ring__bg { stroke: var(--ice-line); }
+.lx[data-design="c1-turkce-temel"] .lx-app__ring .lx-ring__fg { stroke: var(--gold-2); }
+.lx[data-design="c1-turkce-temel"] .lx-lessons { background: #ffffff; box-shadow: var(--sh-sm); }
+.lx[data-design="c1-turkce-temel"] .lx-lessons a { font-family: var(--disp); color: var(--muted); transition: color .2s, background-color .2s; }
+.lx[data-design="c1-turkce-temel"] .lx-lessons a:hover { color: var(--steel); background: var(--ice-soft); }
+.lx[data-design="c1-turkce-temel"] .lx-lessons a[aria-current] { background: var(--gold); color: var(--gold-ink); }
+
+/* первый экран: небо во всю ширину, облака и птицы сзади, заголовок по центру, внизу силуэты и пилюля */
+.lx[data-design="c1-turkce-temel"] .lx-hero {
+  position: relative; overflow: clip; display: flex; flex-direction: column; align-items: center; gap: 0;
+  margin: 0 calc(50% - 50vw) !important; max-width: none; padding: clamp(26px, 5vw, 56px) 20px 34px;
+  border-radius: 0; background: var(--sky); box-shadow: none; text-align: center;
+}
+.lx[data-design="c1-turkce-temel"] .lx-hero > * { position: relative; z-index: 1; margin-block: 0; }
+.lx[data-design="c1-turkce-temel"] .lx-scene { order: 7; position: static; z-index: 0; align-self: stretch; height: auto; margin-top: 26px !important; overflow: visible; background: none; }
+.lx[data-design="c1-turkce-temel"] .c1t-clouds { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lx[data-design="c1-turkce-temel"] .c1t-cl { position: absolute; border-radius: 50%; background: #ffffff; opacity: .85; }
+.lx[data-design="c1-turkce-temel"] .c1t-birds { position: absolute; inset: 0; width: 100%; height: 60%; }
+.lx[data-design="c1-turkce-temel"] .c1t-skyline { position: relative; z-index: 1; height: clamp(180px, 26vw, 300px); margin-inline: -20px; }
+.lx[data-design="c1-turkce-temel"] .c1t-skyline svg { position: absolute; bottom: 0; left: 50%; width: min(1360px, 132%); height: 100%; transform: translateX(-50%); }
+.lx[data-design="c1-turkce-temel"] h1 { order: 1; max-width: 16ch; color: var(--steel); font-size: clamp(42px, 8.4vw, 112px); line-height: .92; hyphens: manual; }
+.lx[data-design="c1-turkce-temel"] .lx-hero__tr { order: 2; margin-top: 6px !important; color: var(--ice-big); font: 700 clamp(36px, 7vw, 96px)/.92 var(--disp); letter-spacing: -.005em; }
+.lx[data-design="c1-turkce-temel"] .lx-hero__intro { order: 3; max-width: 52ch; margin-top: 26px !important; color: var(--muted); font-size: 17px; font-style: normal; line-height: 1.62; }
+.lx[data-design="c1-turkce-temel"] .lx-stats {
+  order: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(18px, 5vw, 64px); margin-top: 34px !important;
+}
+.lx[data-design="c1-turkce-temel"] .lx-stats li { min-width: 96px; padding: 0; border-radius: 0; background: none; text-align: center; }
+.lx[data-design="c1-turkce-temel"] .lx-stats b { display: block; color: var(--ice-big); font: 600 clamp(30px, 4vw, 42px)/1 var(--disp); }
+.lx[data-design="c1-turkce-temel"] .lx-stats span { display: block; margin-top: 6px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.lx[data-design="c1-turkce-temel"] .lx-hero__meta { order: 5; justify-content: center; margin-top: 30px !important; color: var(--steel-2); font-size: 13.5px; font-weight: 800; }
+.lx[data-design="c1-turkce-temel"] .lx-hero__pin { color: var(--ice-ink); }
+.lx[data-design="c1-turkce-temel"] .st-cast { order: 6; margin-top: 6px !important; color: var(--muted); font-size: 13.5px; }
+.lx[data-design="c1-turkce-temel"] .st-cast b { color: var(--steel-2); font-weight: 800; }
+.lx[data-design="c1-turkce-temel"] .lx-tag {
+  order: 8; z-index: 2; display: inline-flex; align-items: center; gap: 10px; margin-top: -24px !important; padding: 8px 20px 8px 9px;
+  border-radius: 999px; background: #ffffff; box-shadow: var(--sh); color: var(--steel-2); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none;
+}
+.lx[data-design="c1-turkce-temel"] .lx-tag::before { content: 'K'; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ice); color: var(--steel-3); font: 600 14px/1 var(--disp); }
+.lx[data-design="c1-turkce-temel"] .lx-stamp { display: none; }
+
+/* заголовки разделов: .sec-head по центру, h2 Oswald, под ним пилюля, серый лид */
+.lx[data-design="c1-turkce-temel"] .st-sec { padding-top: clamp(56px, 8vw, 86px); }
+.lx[data-design="c1-turkce-temel"] .lx-ph { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 0 18px; background: none; box-shadow: none; border-radius: 0; text-align: center; }
+.lx[data-design="c1-turkce-temel"] .lx-ph h2 { order: 1; margin: 0; font-size: clamp(32px, 5.6vw, 66px); line-height: .95; }
+.lx[data-design="c1-turkce-temel"] .lx-kicker {
+  order: 2; display: inline-flex; gap: 9px; margin: 16px 0 0 !important; padding: 8px 18px; border: 1px solid var(--ice-line); border-radius: 999px;
+  background: #ffffff; box-shadow: var(--sh-sm); color: var(--steel); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: none;
+}
+.lx[data-design="c1-turkce-temel"] .lx-kicker__ico { color: var(--ice-ink); }
+.lx[data-design="c1-turkce-temel"] .lx-kicker__ico svg { width: 16px; height: 16px; }
+.lx[data-design="c1-turkce-temel"] .lx-hint { order: 3; max-width: 60ch; margin-top: 14px !important; color: var(--muted); font-size: 16.5px; }
+
+/* главы: белые карточки сайта с тонкой голубой рамкой, подъём при наведении; номер как золотой значок */
+.lx[data-design="c1-turkce-temel"] .st-chs { gap: 20px; }
+.lx[data-design="c1-turkce-temel"] .st-ch {
+  padding: clamp(22px, 3.4vw, 34px); border: 1px solid var(--line); border-radius: var(--r); background: #ffffff; box-shadow: var(--sh-sm);
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1), box-shadow .3s, border-color .3s;
+}
+.lx[data-design="c1-turkce-temel"] .st-ch:hover { transform: translateY(-5px); box-shadow: var(--sh); border-color: var(--ice-line); }
+.lx[data-design="c1-turkce-temel"] .st-ch::before { content: none; }
+.lx[data-design="c1-turkce-temel"] .st-ch__k { gap: 12px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+.lx[data-design="c1-turkce-temel"] .st-ch__n { width: 38px; height: 38px; background: var(--gold); color: var(--gold-ink); font: 600 18px/1 var(--disp); box-shadow: 0 6px 14px rgba(224, 163, 64, .3); }
+.lx[data-design="c1-turkce-temel"] .st-ch__h { margin-top: 12px; font-size: clamp(24px, 3vw, 34px); line-height: 1; }
+.lx[data-design="c1-turkce-temel"] .st-p { color: #4E6072; font-size: 18px; line-height: 1.72; }
+.lx[data-design="c1-turkce-temel"] .st-p em { font-style: normal; font-family: var(--disp); font-weight: 600; color: var(--steel); letter-spacing: .01em; }
+
+/* слово в рассказе: турецкое .tr сайта, Oswald на ледяной подложке */
+.lx[data-design="c1-turkce-temel"] .st-w { padding: 0 .3em; border-radius: 8px; background: var(--ice-soft); color: var(--steel); font-family: var(--disp); font-weight: 600; letter-spacing: .01em; transition: background-color .2s; }
+.lx[data-design="c1-turkce-temel"] .st-w > span[lang] { border-bottom-color: var(--ice-big); }
+.lx[data-design="c1-turkce-temel"] .st-w:hover, .lx[data-design="c1-turkce-temel"] .st-w.is-open { background: var(--gold); color: var(--gold-ink); }
+.lx[data-design="c1-turkce-temel"] .st-w__ru { font-family: var(--body); }
+.lx[data-design="c1-turkce-temel"] .st-w.is-open .st-w__ru { color: var(--gold-ink); }
+
+/* реплики: белая с голубой рамкой и ледяная своя; аватар как голубая кнопка озвучки, свой золотой */
+.lx[data-design="c1-turkce-temel"] .st-b__ava { width: 40px; height: 40px; background: var(--ice); color: var(--steel-3); font-family: var(--disp); font-weight: 600; }
+.lx[data-design="c1-turkce-temel"] .st-b--me .st-b__ava { background: var(--gold); color: var(--gold-ink); }
+.lx[data-design="c1-turkce-temel"] .st-b__body { padding: 12px 16px; border: 1px solid var(--ice-line); border-radius: 18px; background: #ffffff; box-shadow: var(--sh-sm); transition: transform .2s, box-shadow .2s; }
+.lx[data-design="c1-turkce-temel"] .st-b__body:hover { transform: translateY(-2px); box-shadow: var(--sh); }
+.lx[data-design="c1-turkce-temel"] .st-b--me .st-b__body { border-color: transparent; background: var(--ice-soft); }
+.lx[data-design="c1-turkce-temel"] .st-b__who { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.lx[data-design="c1-turkce-temel"] .st-b__tr { color: var(--steel-2); font-size: 17px; font-weight: 700; }
+.lx[data-design="c1-turkce-temel"] .st-b__ru { font-size: 14.5px; }
+
+/* тонкость: лаборатория .lab сайта, примеры как табло .out */
+.lx[data-design="c1-turkce-temel"] .st-note { padding: clamp(20px, 3.2vw, 34px); border: 1px solid var(--line); border-radius: var(--r-lg); background: #ffffff; box-shadow: var(--sh); }
+.lx[data-design="c1-turkce-temel"] .st-note__h { color: var(--steel); font: 600 clamp(19px, 2.4vw, 23px)/1.15 var(--disp); letter-spacing: .01em; }
+.lx[data-design="c1-turkce-temel"] .st-note__ico { color: var(--gold-2); }
+.lx[data-design="c1-turkce-temel"] .st-note__ex { gap: 8px; margin-top: 16px; }
+.lx[data-design="c1-turkce-temel"] .st-note__ex li { padding: 14px 18px; border: 1px solid var(--ice-line); border-radius: 16px; background: var(--sky-2); transition: transform .2s; }
+.lx[data-design="c1-turkce-temel"] .st-note__ex li:hover { transform: translateY(-2px); }
+.lx[data-design="c1-turkce-temel"] .st-note__ex b { color: var(--steel); font: 500 19px/1.3 var(--disp); letter-spacing: .01em; }
+.lx[data-design="c1-turkce-temel"] .st-note__ex span { font-size: 14.5px; }
+
+/* "кстати": мягкая секция сайта, значок как золотой переключатель .tg */
+.lx[data-design="c1-turkce-temel"] .st-quirk { padding: clamp(18px, 3vw, 26px); border: 0; border-top: 1px solid var(--line); border-radius: var(--r); background: #F1F8FD; }
+.lx[data-design="c1-turkce-temel"] .st-quirk__h { gap: 14px; color: var(--steel-2); font-size: 16.5px; font-weight: 800; }
+.lx[data-design="c1-turkce-temel"] .st-quirk__ico { position: relative; flex: none; width: 56px; height: 32px; border-radius: 999px; background: var(--gold-2); box-shadow: 0 5px 14px rgba(224, 163, 64, .34); }
+.lx[data-design="c1-turkce-temel"] .st-quirk__ico svg { display: none; }
+.lx[data-design="c1-turkce-temel"] .st-quirk__ico::after { content: ''; position: absolute; right: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(110, 80, 32, .22); }
+.lx[data-design="c1-turkce-temel"] .st-quirk p:not(.st-quirk__h) { color: #4E6072; }
+
+/* выбор: варианты как карточки карты правил .mapc (подъём, голубая рамка), верный на ледяном */
+.lx[data-design="c1-turkce-temel"] .st-choice { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--ice-line); border-radius: var(--r-lg); background: var(--sky-2); box-shadow: none; }
+.lx[data-design="c1-turkce-temel"] .st-choice__q { color: var(--steel-2); font-size: 17px; }
+.lx[data-design="c1-turkce-temel"] .st-choice__ico { color: var(--ice-ink); }
+.lx[data-design="c1-turkce-temel"] .st-opt {
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: #ffffff; box-shadow: var(--sh-sm);
+  transition: transform .28s cubic-bezier(.2, .9, .3, 1), box-shadow .28s, border-color .28s;
+}
+.lx[data-design="c1-turkce-temel"] .st-opt b { color: var(--steel-2); }
+.lx[data-design="c1-turkce-temel"] .st-opt:hover:not(:disabled) { transform: translateY(-4px); box-shadow: var(--sh); border-color: var(--ice-2); }
+.lx[data-design="c1-turkce-temel"] .st-opt:focus-visible { outline-color: var(--ice-ink); }
+.lx[data-design="c1-turkce-temel"] .st-opt.is-ok { border-color: var(--ice-big); background: var(--ice-soft); }
+.lx[data-design="c1-turkce-temel"] .st-choice__then, .lx[data-design="c1-turkce-temel"] .st-choice__then.is-ok, .lx[data-design="c1-turkce-temel"] .st-choice__then.is-miss { border: 1px solid var(--line); border-radius: 16px; background: #ffffff; box-shadow: none; }
+.lx[data-design="c1-turkce-temel"] .st-choice__then.is-ok { border-color: var(--ice-line); background: var(--ice-soft); }
+
+/* финал: "панч" сайта, Oswald стальной с ледяным акцентом */
+.lx[data-design="c1-turkce-temel"] .st-end { max-width: 640px; margin-top: 34px !important; color: var(--steel); font: 600 clamp(22px, 3.2vw, 34px)/1.12 var(--disp); font-style: normal; letter-spacing: -.005em; }
+.lx[data-design="c1-turkce-temel"] .st-end em { font-style: normal; color: var(--ice-big); }
+
+/* итог: фразы как пункты .feat (номер Oswald), слова как карточки .mapc */
+.lx[data-design="c1-turkce-temel"] .dy-goal { gap: 10px; }
+.lx[data-design="c1-turkce-temel"] .dy-goal__i { padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px; background: #ffffff; box-shadow: var(--sh-sm); transition: transform .28s, box-shadow .28s, border-color .28s; }
+.lx[data-design="c1-turkce-temel"] .dy-goal__i:hover { transform: translateY(-4px); box-shadow: var(--sh); border-color: var(--ice-2); }
+.lx[data-design="c1-turkce-temel"] .dy-goal__n { width: auto; height: auto; border-radius: 0; background: none; color: var(--ice-big); font: 600 22px/1 var(--disp); }
+.lx[data-design="c1-turkce-temel"] .dy-goal__w b { color: var(--steel-2); font-size: 17px; }
+.lx[data-design="c1-turkce-temel"] .st-sub { margin-top: 38px; color: var(--steel); font: 700 clamp(26px, 4vw, 40px)/1 var(--disp); text-align: center; }
+.lx[data-design="c1-turkce-temel"] .st-words { gap: 12px; }
+.lx[data-design="c1-turkce-temel"] .st-words li { padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 18px; background: #ffffff; box-shadow: var(--sh-sm); transition: transform .28s, box-shadow .28s, border-color .28s; }
+.lx[data-design="c1-turkce-temel"] .st-words li:hover { transform: translateY(-6px); box-shadow: var(--sh); border-color: var(--ice-2); }
+.lx[data-design="c1-turkce-temel"] .st-words b { color: var(--steel); font: 700 19px/1.1 var(--disp); }
+.lx[data-design="c1-turkce-temel"] .st-words span { font-size: 13.5px; }
+
+/* "а у тебя?": лаборатория .lab, образец как табло без полоски */
+.lx[data-design="c1-turkce-temel"] :is(.dy-you, .dy-speak) { border: 1px solid var(--line); border-radius: var(--r-lg); background: #ffffff; box-shadow: var(--sh); }
+.lx[data-design="c1-turkce-temel"] .dy-you__q { color: var(--steel); font: 600 clamp(22px, 3vw, 30px)/1.15 var(--disp); }
+.lx[data-design="c1-turkce-temel"] .dy-you__model { border: 1px solid var(--ice-line); border-left: 1px solid var(--ice-line); border-radius: 16px; background: var(--sky-2); color: var(--steel-2); }
+.lx[data-design="c1-turkce-temel"] .dy-speak__h b { color: var(--steel); }
+
+/* кнопки: золотая кнопка сайта с разрядкой (сплошной цвет), голубая круглая кнопка озвучки */
+.lx[data-design="c1-turkce-temel"] .lx-btn {
+  min-height: 52px; padding: 0 30px; border-radius: 14px; background: var(--gold); color: var(--gold-ink);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 14px 32px rgba(224, 163, 64, .34); transition: transform .22s cubic-bezier(.2, .9, .3, 1), box-shadow .22s;
+}
+.lx[data-design="c1-turkce-temel"] .lx-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 22px 46px rgba(224, 163, 64, .44); }
+.lx[data-design="c1-turkce-temel"] .lx-btn--ghost { background: #F3F7FA; color: var(--muted); border: 1px solid var(--line); box-shadow: none; }
+.lx[data-design="c1-turkce-temel"] .lx-btn--ghost:hover:not(:disabled) { background: #EDF4F9; box-shadow: var(--sh-sm); }
+.lx[data-design="c1-turkce-temel"] .lx-say { width: 34px; height: 34px; background: var(--ice-big); color: #ffffff; box-shadow: 0 6px 15px rgba(107, 179, 223, .4); transition: transform .18s, background-color .18s; }
+.lx[data-design="c1-turkce-temel"] .lx-say:hover { transform: scale(1.09); background: var(--gold-2); color: var(--gold-ink); }
+.lx[data-design="c1-turkce-temel"] .lx-say__ico svg { width: 16px; height: 16px; }
+.lx[data-design="c1-turkce-temel"] .lx-next { border-radius: 14px; background: var(--gold); color: var(--gold-ink); font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; transition: transform .22s; }
+.lx[data-design="c1-turkce-temel"] .lx-next:hover { transform: translateY(-3px); }
+.lx[data-design="c1-turkce-temel"] .dy-rubric { color: var(--steel); font-family: var(--disp); font-weight: 600; font-size: 18px; letter-spacing: .01em; text-align: center; }
+.lx[data-design="c1-turkce-temel"] .st-sec a-exercise, .lx[data-design="c1-turkce-temel"] .st-sec a-quiz { border-radius: var(--r-lg); box-shadow: var(--sh); }
+.lx[data-design="c1-turkce-temel"] .lx-steps li { border: 1px solid var(--ice-line); background: #ffffff; }
+
+/* оглавление: белая пилюля .narr, текущая золотая */
+.lx[data-design="c1-turkce-temel"] .st-toc { border: 1px solid var(--ice-line); background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--sh); }
+.lx[data-design="c1-turkce-temel"] .st-toc__l a { color: var(--steel-2); font-weight: 800; font-size: 14px; transition: background-color .2s, color .2s; }
+.lx[data-design="c1-turkce-temel"] .st-toc__l a:hover { background: var(--ice-soft); }
+.lx[data-design="c1-turkce-temel"] .st-toc__l a.is-cur { background: var(--gold); color: var(--gold-ink); }
+.lx[data-design="c1-turkce-temel"] .st-toc__bar { background: var(--ice-big); opacity: 1; }
+
+/* движение сайта: появление .rv снизу, облака и птицы плывут, паром качается */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="c1-turkce-temel"] :is(h1, .lx-hero__tr, .lx-hero__intro, .lx-stats) { animation: c1t-rv .8s cubic-bezier(.2, .9, .3, 1) both; }
+  .lx[data-design="c1-turkce-temel"] .lx-hero__tr { animation-delay: .1s; }
+  .lx[data-design="c1-turkce-temel"] .lx-hero__intro { animation-delay: .2s; }
+  .lx[data-design="c1-turkce-temel"] .lx-stats { animation-delay: .3s; }
+  .lx[data-design="c1-turkce-temel"] .c1t-cl { animation: c1t-cloud 24s ease-in-out infinite alternate; }
+  .lx[data-design="c1-turkce-temel"] .c1t-cl:nth-child(2) { animation-duration: 30s; animation-direction: alternate-reverse; }
+  .lx[data-design="c1-turkce-temel"] .c1t-birds path { animation: c1t-bird 7s ease-in-out infinite alternate; }
+  .lx[data-design="c1-turkce-temel"] .c1t-birds .c1t-b2 { animation-duration: 9s; }
+  .lx[data-design="c1-turkce-temel"] .c1t-birds .c1t-b3 { animation-duration: 11s; }
+  .lx[data-design="c1-turkce-temel"] .c1t-ferry { animation: c1t-ferry 6s ease-in-out infinite alternate; transform-box: fill-box; }
+  @keyframes c1t-rv { from { opacity: 0; transform: translateY(32px); } }
+  @keyframes c1t-cloud { to { translate: 60px 0; } }
+  @keyframes c1t-bird { to { translate: 40px -14px; } }
+  @keyframes c1t-ferry { to { translate: -30px 0; } }
+}
+
+/* низ первого экрана белый, как облачная линия сайта; на телефоне цифры в один ряд */
+.lx[data-design="c1-turkce-temel"] .lx-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; z-index: 0; background: #ffffff; pointer-events: none; }
+@media (max-width: 560px) {
+  .lx[data-design="c1-turkce-temel"] .lx-stats { flex-wrap: nowrap; gap: 20px; }
+  .lx[data-design="c1-turkce-temel"] .lx-stats li { min-width: 0; flex: 0 1 auto; }
+  .lx[data-design="c1-turkce-temel"] .c1t-skyline { height: 150px; }
+  .lx[data-design="c1-turkce-temel"] .c1t-skyline svg { width: 190%; }
+}
