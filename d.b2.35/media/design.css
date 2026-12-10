@@ -1,0 +1,175 @@
+/* b2-turkce-simdiki-zaman: дизайн сайта “Настоящее время в турецком” (stellasdeutsch-dev.github.io/turkce-simdiki-zaman) на разметке урока.
+   С сайта: красная панель первого экрана с радиусом 38, верхняя строка с иконками в полупрозрачных квадратах, крупный
+   Montserrat Alternates 600 с плотным трекингом по центру, кнопка-кольцо и пилюли с контуром, самолёт, фура с надписью и
+   коробки на белой “земле”, тёплый бумажный фон, панели с радиусом 38, чат “входящее / исходящее” (белое и красное,
+   с острым нижним углом), пилюли-легенда, карточки с радиусом 26 и подъёмом при наведении, красные кнопки с радиусом 12.
+   Отличия по правилам владельца: тёмные панели сайта (#302F2B) заменены светлыми (белая и #EFEEEB из --pill сайта),
+   надпись на фуре “-arak” по теме урока вместо “-iyor”, красный для белого текста затемнён до --red3 сайта. */
+@font-face { font-family: 'SZ Alt'; font-weight: 600; font-display: swap; src: url('fonts/montserratalternates-cyrillic-600.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'SZ Alt'; font-weight: 600; font-display: swap; src: url('fonts/montserratalternates-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199; }
+
+.lx[data-design="b2-turkce-simdiki-zaman"] {
+  --sz-red: #c53e37; --sz-red-l: #db4c44; --sz-red-d: #a9332d; --sz-ink: #302f2b; --sz-ink3: #4a4842;
+  --sz-paper: #f4f3f0; --sz-pill: #efeeeb; --sz-pink: #ffe6e6; --sz-tan: #e2b491; --sz-tan2: #f2dac3; --sz-slate: #3f6079;
+  --sz-mute: #6a6862; --sz-line: #e4e2dd; --sz-v: #cc3c35; --sz-y: #94571f;
+  --sz-fh: 'SZ Alt', 'LX Montserrat', system-ui, sans-serif; --sz-f: 'LX Montserrat', system-ui, sans-serif;
+  --display: var(--sz-fh);
+  --lx-bg: var(--sz-paper); --lx-paper: #ffffff; --lx-surf: #ffffff; --lx-surf2: var(--sz-pill); --lx-soft: var(--sz-pill);
+  --lx-ink: var(--sz-ink); --lx-muted: var(--sz-mute); --lx-line: var(--sz-line);
+  --lx-accent: var(--sz-red); --lx-accent-2: var(--sz-slate); --lx-on: #ffffff; --lx-tabs-bg: #ffffff; --lx-r: 26px;
+  --lx-shadow: 0 8px 24px rgba(48, 47, 43, .08);
+  --ak-font: var(--sz-f); --ak-font-display: var(--sz-fh);
+  --ak-bg: #ffffff; --ak-surface: var(--sz-pill); --ak-line: var(--sz-line); --ak-accent: var(--sz-red); --ak-accent-soft: var(--sz-pink); --ak-accent-ink: #ffffff;
+  --ak-ink: var(--sz-ink); --ak-muted: var(--sz-mute); --ak-radius: 26px; --ak-radius-sm: 12px;
+  --ak-good: #2f7a4b; --ak-good-soft: #e5f3ea; --ak-bad: var(--sz-red); --ak-bad-soft: var(--sz-pink);
+  font-family: var(--sz-f);
+  font-weight: 500;
+  color: var(--sz-ink);
+  background: var(--sz-paper);
+  overflow-x: clip;
+}
+.lx[data-design="b2-turkce-simdiki-zaman"] main { overflow-x: clip; }
+
+/* шапка .top: белая плашка с радиусом 18 и мягкой тенью */
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-app { margin: 10px auto 0; width: min(100% - 20px, 1260px); border: 0; border-radius: 18px; background: #ffffff; box-shadow: 0 8px 24px rgba(48, 47, 43, .12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-app__logo { border-radius: 11px; background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-app__t b { font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-lessons a { border-radius: 12px; font-weight: 700; transition: background-color .2s, color .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-lessons a:hover { background: var(--sz-pink); color: var(--sz-red); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-lessons a[aria-current="page"] { background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-app__ring .lx-ring__bg { stroke: var(--sz-pink); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-app__ring .lx-ring__fg { stroke: var(--sz-red); }
+
+/* первый экран .panel.p-red.hero: текст по центру, внизу самолёт, фура и коробки на белой земле */
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 12px !important; padding: 20px 18px 0; border-radius: 38px; background: var(--sz-red); box-shadow: none; color: #ffffff; text-align: center; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero > * { margin-block: 0; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-tag { order: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; color: #ffffff; font-size: 13.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-tag::before { content: ''; width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h2V14H4zM10 20h2V9h-2zM16 20h2V4h-2z'/%3E%3C/svg%3E") center/17px no-repeat; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero h1 { order: 1; max-width: 16ch; margin-top: 34px !important; color: #ffffff; font: 600 clamp(44px, 9.4vw, 112px)/.98 var(--sz-fh); letter-spacing: -.035em; text-transform: none; hyphens: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero__tr { order: 2; margin-top: 14px !important; color: #ffe3df; font: 600 clamp(20px, 3vw, 32px)/1.1 var(--sz-fh); letter-spacing: -.02em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-hook { order: 3; max-width: 640px; margin-top: 18px !important; color: #ffffff; font: 600 clamp(17px, 2vw, 20px)/1.42 var(--sz-f); font-style: normal; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero__meta { order: 4; justify-content: center; margin-top: 18px !important; color: #ffffff; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hero__pin { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .16); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-cast { order: 5; margin-top: 10px !important; color: #ffe3df; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-cast b { color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-stats { order: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-stats li { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 99px; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-stats b { color: #ffffff; font: 700 15px/1 var(--sz-f); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-stats span { color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-scene { order: 7; align-self: stretch; position: relative; height: auto; min-height: 0; margin: 22px -18px 0; background: none; overflow: visible; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-scene { position: relative; height: clamp(170px, 30vw, 330px); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-scene img { position: absolute; height: auto; pointer-events: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-plane { left: 2%; top: 0; width: min(34%, 340px); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-truckw { position: absolute; right: 3%; bottom: 20px; z-index: 1; width: min(72%, 760px); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-truckw img { position: static; width: 100%; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-tag { position: absolute; left: 62%; top: 44%; translate: -50% -50%; color: var(--sz-red); font: 800 clamp(18px, 4.6vw, 48px)/1 var(--sz-f); letter-spacing: -.02em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-boxes { left: 1%; bottom: 16px; z-index: 2; width: min(30%, 300px); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .sz-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; border-radius: 34px 34px 0 0; background: #ffffff; }
+
+/* заголовки разделов: Alternates 600, метка раздела пилюлей .legend под заголовком */
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-ph { display: flex; flex-direction: column; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-ph h2 { order: -1; color: var(--sz-ink); font: 600 clamp(36px, 7vw, 72px)/1.02 var(--sz-fh); letter-spacing: -.03em; text-transform: none; hyphens: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; margin-top: 14px !important; padding: 0 15px; border-radius: 99px; background: var(--sz-pill); color: var(--sz-ink); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-hint { color: var(--sz-mute); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-sub { color: var(--sz-ink); font: 600 clamp(26px, 4vw, 40px)/1.08 var(--sz-fh); letter-spacing: -.02em; }
+
+/* главы: белые панели .panel.p-white с радиусом 38, номер главы пилюлей “01” */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-chs { gap: 12px; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-ch { padding: clamp(24px, 5vw, 56px) clamp(18px, 5vw, 56px); border: 0; border-radius: 38px; background: #ffffff; box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-ch::before { display: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-ch__k { gap: 10px; color: var(--sz-mute); font-size: 13.5px; font-weight: 600; letter-spacing: 0; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-ch__n { width: 30px; height: 30px; border-radius: 50%; background: var(--sz-pill); color: var(--sz-ink); font: 700 12px/30px var(--sz-f); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-ch__h { color: var(--sz-ink); font: 600 clamp(28px, 4.4vw, 48px)/1.06 var(--sz-fh); letter-spacing: -.02em; hyphens: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-p { color: var(--sz-ink); font-size: 16.5px; line-height: 1.55; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-p em { color: var(--sz-v); font-style: normal; font-weight: 700; }
+
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-w { border-radius: 6px; background: var(--sz-pink); color: var(--sz-ink); font-weight: 700; transition: background-color .2s, color .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-w > span[lang] { border-bottom: 0; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-w:hover, .lx[data-design="b2-turkce-simdiki-zaman"] .st-w.is-open { background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-w.is-open .st-w__ru { color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-w__ru { color: var(--sz-mute); }
+
+/* реплики: чат .msg, входящее на сером --pill, исходящее красное, острый нижний угол */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b__ava { border-radius: 12px; background: var(--sz-pink); color: var(--sz-red); font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b--me .st-b__ava { background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b__body { border: 0; border-radius: 20px; border-bottom-left-radius: 6px; background: var(--sz-pill); box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b--me .st-b__body { border-radius: 20px; border-bottom-right-radius: 6px; background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b__who { color: var(--sz-mute); font-size: 12.5px; font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b--me .st-b__who, .lx[data-design="b2-turkce-simdiki-zaman"] .st-b--me .st-b__ru { color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b__tr { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-b__ru { color: var(--sz-mute); font-size: 14px; font-weight: 500; }
+
+/* тонкость: карточка .card на тёплом бежевом (--tan2), примеры белыми строками */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note { border: 0; border-radius: 26px; background: #f8eadc; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note__h { color: var(--sz-y); font: 600 20px/1.15 var(--sz-fh); letter-spacing: -.01em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note__ico { color: var(--sz-y); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note__ex li { border: 0; border-radius: 16px; background: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note__ex b { color: var(--sz-ink); font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-note__ex span { color: var(--sz-mute); }
+
+/* кстати: голубовато-серая карточка (--slate), как подписи .e сайта */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-quirk { border: 0; border-radius: 26px; background: #e6edf2; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-quirk__h { color: var(--sz-slate); font: 600 20px/1.15 var(--sz-fh); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-quirk__ico { color: var(--sz-slate); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-quirk .st-w { background: #ffffff; }
+
+/* выбор: пилюли-кнопки сайта, при наведении красные */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice { border: 0; border-radius: 26px; background: var(--sz-pill); box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice__q { color: var(--sz-ink); font: 600 clamp(20px, 2.6vw, 26px)/1.15 var(--sz-fh); letter-spacing: -.02em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice__ico { color: var(--sz-red); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-opt { border: 0; border-radius: 20px; background: #ffffff; transition: background-color .2s, color .2s, scale .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-opt b { font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-opt:hover:not(:disabled) { background: var(--sz-pink); scale: 1.01; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-opt.is-ok { background: #e5f3ea; box-shadow: inset 0 0 0 1.5px #8cc4a0; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-opt.is-miss { background: var(--sz-pink); box-shadow: inset 0 0 0 1.5px #eba9a4; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice__then { border: 0; border-radius: 20px; background: #ffffff; color: var(--sz-ink); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice__then.is-ok { box-shadow: inset 0 0 0 1.5px #8cc4a0; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-choice__then.is-miss { box-shadow: inset 0 0 0 1.5px #eba9a4; }
+
+/* финал: строка .punch */
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-end { color: var(--sz-ink); font: 600 clamp(26px, 4vw, 44px)/1.08 var(--sz-fh); font-style: normal; letter-spacing: -.02em; }
+
+/* итог: карточки .card.white с подъёмом */
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-goal { gap: 12px; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-goal__i { border: 0; border-radius: 26px; background: #ffffff; box-shadow: none; transition: translate .25s, background-color .25s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-goal__i:hover { translate: 0 -4px; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-goal__n { border-radius: 50%; background: var(--sz-pill); color: var(--sz-ink); font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-say { border-radius: 12px; background: var(--sz-pink); color: var(--sz-red); transition: background-color .2s, color .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-say:hover { background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-words li { border: 0; border-radius: 20px; background: #ffffff; box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-words b { color: var(--sz-ink); font-weight: 700; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-words span { color: var(--sz-mute); }
+
+.lx[data-design="b2-turkce-simdiki-zaman"] :is(.dy-you, .dy-speak) { border: 0; border-radius: 38px; background: #ffffff; box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-you__q { color: var(--sz-ink); font: 600 clamp(26px, 4vw, 40px)/1.08 var(--sz-fh); letter-spacing: -.02em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-you__model { border: 0; border-radius: 20px; background: var(--sz-pill); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-culture { border: 0; border-radius: 20px; background: #f8eadc; }
+
+/* кнопки .btn: красные с радиусом 12, вторая с контуром .btn.line */
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-btn { border: 0; border-radius: 12px; background: var(--sz-red); color: #ffffff; font-weight: 700; box-shadow: none; transition: background-color .2s, scale .2s, color .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-btn:hover { background: var(--sz-red-d); scale: 1.03; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-btn--ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sz-line); color: var(--sz-ink); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .lx-btn--ghost:hover { background: var(--sz-pill); }
+
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-rubric { color: var(--sz-ink); font: 600 clamp(24px, 3.4vw, 36px)/1.08 var(--sz-fh); letter-spacing: -.02em; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-sec :is(a-exercise, a-quiz) { border: 0; border-radius: 26px; box-shadow: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .dy-free__in { border: 1.5px solid var(--sz-line); border-radius: 12px; background: #ffffff; }
+
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-toc { border: 0; background: #ffffff; box-shadow: 0 8px 24px rgba(48, 47, 43, .12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-toc__l a { border-radius: 99px; color: var(--sz-ink); font-weight: 700; transition: background-color .2s, color .2s; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-toc__l a:hover { background: var(--sz-pink); color: var(--sz-red); }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-toc__l a.is-cur { background: var(--sz-red); color: #ffffff; }
+.lx[data-design="b2-turkce-simdiki-zaman"] .st-toc__bar { background: var(--sz-red-l); }
+
+/* движение сайта: фура заезжает (drive), самолёт прилетает и покачивается (fly, bob) */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="b2-turkce-simdiki-zaman"] .sz-truckw { animation: sz-drive 1.3s cubic-bezier(.2, .8, .2, 1) both; }
+  .lx[data-design="b2-turkce-simdiki-zaman"] .sz-plane { animation: sz-fly 2s cubic-bezier(.2, .8, .2, 1) both, sz-bob 5s ease-in-out 2s infinite alternate; }
+}
+@keyframes sz-drive { from { translate: 360px 0; } to { translate: 0 0; } }
+@keyframes sz-fly { from { translate: -380px 70px; } to { translate: 0 0; } }
+@keyframes sz-bob { from { translate: 0 0; } to { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lx[data-design="b2-turkce-simdiki-zaman"] :is(.st-opt, .lx-btn, .dy-goal__i, .lx-say) { transition: none; }
+  .lx[data-design="b2-turkce-simdiki-zaman"] :is(.st-opt:hover, .lx-btn:hover, .dy-goal__i:hover) { scale: none; translate: none; }
+}

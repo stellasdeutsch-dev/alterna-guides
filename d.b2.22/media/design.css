@@ -1,0 +1,205 @@
+/* b2-turkce-yol-tarifi: дизайн сайта владельца “Спросить дорогу по-турецки” (stellasdeutsch-dev.github.io/turkce-yol-tarifi)
+   на разметке урока. Перенесено: белая база, заголовок Montserrat светлого начертания с разрядкой, левая колонка текста
+   и карточка-карта справа (сетка кварталов, белые улицы, золотой маршрут, точка старта, булавка, парк и пруд), белые
+   всплывающие карточки-подсказки на карте с подписью и серой строкой, пункты с кружками (.ticks), жёлтая кнопка
+   с радиусом 12px и тёмно-коричневым текстом, две ленты под первым экраном: повёрнутая жёлтая со словами Playfair
+   Display и серая строка Montserrat, белые карточки .tip с крупным бледным номером Playfair, шестиугольный логотип.
+   Шрифты Montserrat и Playfair Display из набора платформы. Отступления: капс и разрядка у h1 и лент сняты; градиенты
+   кнопки, ленты и булавки заменены сплошными цветами, блик и свечение кнопки убраны; размытые пятна фона (.mist)
+   убраны; надпись с чертой над заголовком перенесена под него; карта Антальи заменена картой Кызылая. */
+
+.lx[data-design="b2-turkce-yol-tarifi"] {
+  --yt-gold: #f3c552; --yt-gold-l: #fbe7a8; --yt-gold-d: #8a5f12; --yt-brown: #43361c; --yt-route: #e0a936;
+  --yt-ink: #373c45; --yt-ink2: #5b616c; --yt-muted: #6f7681; --yt-line: #e7eaf0; --yt-sky: #e8eefc; --yt-lav: #eeeafc; --yt-mint: #eaf4ec; --yt-bg: #f7f8fb;
+  --yt-sans: 'LX Montserrat', Montserrat, -apple-system, 'Segoe UI', sans-serif; --yt-serif: 'LX Playfair Display', 'Playfair Display', Georgia, serif;
+  --yt-sh: 0 24px 48px -30px rgba(38, 56, 110, .4);
+  --lx-bg: #ffffff; --lx-paper: #ffffff; --lx-surf: #ffffff; --lx-surf2: var(--yt-bg); --lx-soft: #fdf3d6;
+  --lx-ink: var(--yt-ink); --lx-muted: var(--yt-muted); --lx-line: var(--yt-line);
+  --lx-accent: var(--yt-gold-d); --lx-accent-2: var(--yt-gold); --lx-on: var(--yt-brown); --lx-tabs-bg: #ffffff; --lx-r: 18px; --lx-shadow: var(--yt-sh);
+  --display: var(--yt-sans);
+  --ak-font: var(--yt-sans); --ak-font-display: var(--yt-sans);
+  --ak-bg: #ffffff; --ak-surface: var(--yt-bg); --ak-line: var(--yt-line); --ak-accent: var(--yt-gold-d); --ak-accent-soft: #fdf3d6; --ak-accent-ink: #ffffff;
+  --ak-ink: var(--yt-ink); --ak-muted: var(--yt-muted); --ak-radius: 18px; --ak-radius-sm: 12px;
+  background: #ffffff; color: var(--yt-ink); font: 400 16px/1.65 var(--yt-sans); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+.lx[data-design="b2-turkce-yol-tarifi"] main { overflow-x: clip; }
+
+/* шапка: .hdr сайта, шестиугольный логотип */
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app { background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--yt-line); box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app__logo { border-radius: 0; background: var(--yt-ink); color: #ffffff; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app__t b { font-weight: 600; letter-spacing: .03em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app__t small { color: var(--yt-muted); letter-spacing: .02em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-lessons a { border: 1px solid var(--yt-line); border-radius: 12px; background: #ffffff; color: var(--yt-ink); font-weight: 600; transition: background-color .22s, border-color .22s; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-lessons a:hover { border-color: var(--yt-route); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-lessons a[aria-current="page"] { border-color: var(--yt-gold); background: var(--yt-gold); color: var(--yt-brown); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app__ring .lx-ring__bg { stroke: var(--yt-line); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-app__ring .lx-ring__fg { stroke: var(--yt-route); }
+
+/* первый экран: .hero сайта, текст слева, карта справа */
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-hero { position: relative; display: flex; flex-direction: column; margin: 0 auto !important; padding: 40px 20px 0; border-radius: 0; background: #ffffff; box-shadow: none; overflow: hidden; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-scene, .lx[data-design="b2-turkce-yol-tarifi"] .yt-art { display: contents; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-hero h1 { order: 1; margin: 0; color: var(--yt-ink); font: 300 clamp(32px, 5.4vw, 58px)/1.1 var(--yt-sans); letter-spacing: .01em; text-transform: none; text-wrap: balance; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-hero__tr { order: 2; margin: 10px 0 0 !important; color: var(--yt-gold-d); font: italic 500 clamp(20px, 2.6vw, 28px)/1.2 var(--yt-serif); letter-spacing: 0; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-tag { order: 3; display: flex; align-items: center; gap: 10px; margin: 16px 0 0 !important; padding: 0; background: none; color: var(--yt-muted); font: 500 13px/1.2 var(--yt-sans); letter-spacing: .05em; text-transform: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-tag::before { content: ''; flex: none; width: 26px; height: 1.5px; background: var(--yt-ink2); opacity: .6; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-hero__meta { order: 4; margin-top: 8px !important; color: var(--yt-ink2); font-size: 13.5px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-hero__pin { color: var(--yt-gold-d); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-hook { order: 5; max-width: 560px; margin: 18px 0 0 !important; color: var(--yt-ink2); font-size: 15.5px; font-style: normal; line-height: 1.65; letter-spacing: .01em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-cast { order: 6; margin-top: 8px !important; color: var(--yt-muted); font-size: 13.5px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-cast b { color: var(--yt-ink); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-stats { order: 7; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; max-width: 480px; margin: 22px 0 0; padding: 0; background: none; box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-stats li { display: flex; align-items: baseline; gap: 6px; padding: 0 0 0 18px; position: relative; border: 0; background: none; box-shadow: none; text-align: left; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-stats li::before { content: ''; position: absolute; left: 0; top: .42em; width: 9px; height: 9px; border: 1.3px solid var(--yt-ink2); border-radius: 50%; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-stats b { color: var(--yt-ink); font: 600 15px/1.3 var(--yt-sans); letter-spacing: 0; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-stats span { color: var(--yt-ink2); font-size: 13.5px; letter-spacing: .02em; text-transform: none; }
+
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-vis { order: 8; position: relative; width: 100%; max-width: 440px; margin: 34px auto 0; padding: 18px 8px 22px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-map { overflow: hidden; border: 1px solid var(--yt-line); border-radius: 26px; background: #f6f8fc; box-shadow: 0 40px 80px -44px rgba(38, 56, 110, .45); transform: rotate(-2deg); }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-map svg { display: block; width: 100%; height: auto; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-route { fill: none; stroke: var(--yt-route); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-chip { position: absolute; z-index: 2; padding: 9px 13px; border-radius: 12px; background: #ffffff; box-shadow: 0 14px 30px -16px rgba(38, 56, 110, .45); color: var(--yt-ink); font: 600 12.5px/1.3 var(--yt-sans); white-space: nowrap; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-chip small { display: block; color: var(--yt-muted); font-size: 11px; font-weight: 500; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-chip--1 { left: 0; top: 0; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-chip--2 { right: 0; top: 46%; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-chip--3 { left: 8%; bottom: 0; }
+
+/* ленты: повёрнутая жёлтая со словами Playfair и серая строка Montserrat */
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-ribbons { order: 20; position: relative; height: 150px; margin: 22px -20px 0; overflow: hidden; pointer-events: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb { position: absolute; left: -5%; width: 110%; overflow: hidden; white-space: nowrap; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb--1 { top: 46px; padding: 13px 0; background: var(--yt-gold); transform: rotate(-3deg); z-index: 2; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb--2 { top: 22px; padding: 12px 0; border-top: 1px solid var(--yt-line); border-bottom: 1px solid var(--yt-line); background: #ffffff; transform: rotate(2deg); }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb-t { display: inline-flex; align-items: center; gap: 24px; padding-left: 24px; color: var(--yt-brown); font: 500 clamp(19px, 2.4vw, 26px)/1.2 var(--yt-serif); }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb-t i { font-style: normal; font-size: .8em; opacity: .6; }
+.lx[data-design="b2-turkce-yol-tarifi"] .yt-rb--2 .yt-rb-t { color: var(--yt-ink2); font: 300 15px/1.2 var(--yt-sans); letter-spacing: .1em; }
+
+@media (min-width: 900px) {
+  .lx[data-design="b2-turkce-yol-tarifi"] .lx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 56px; align-content: start; max-width: 1180px; padding: 64px 40px 0; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .lx-hero > :not(.lx-scene) { grid-column: 1; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-vis { grid-column: 2; grid-row: 1 / span 8; align-self: center; max-width: none; margin: 0; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-ribbons { grid-column: 1 / -1; grid-row: 20; margin: 30px -40px 0; }
+}
+
+/* заголовки разделов */
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-ph { display: flex; flex-direction: column; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-ph h2 { order: 1; margin: 0; color: var(--yt-ink); font: 300 clamp(28px, 4vw, 44px)/1.12 var(--yt-sans); letter-spacing: .01em; text-transform: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-kicker { order: 2; display: flex; align-items: center; gap: 10px; margin: 10px 0 0 !important; padding: 0; background: none; color: var(--yt-gold-d); font: italic 500 17px/1.2 var(--yt-serif); letter-spacing: 0; text-transform: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-kicker__ico { color: var(--yt-gold-d); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-ph .lx-hint { order: 3; max-width: 680px; margin-top: 10px; color: var(--yt-ink2); font-size: 15.5px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-sub { color: var(--yt-ink); font: 300 clamp(24px, 3.4vw, 34px)/1.15 var(--yt-sans); letter-spacing: .01em; }
+
+/* главы: белые карточки .tip с бледным номером Playfair */
+.lx[data-design="b2-turkce-yol-tarifi"] .st-chs { gap: 20px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-ch { position: relative; padding: 28px 22px; border: 1px solid var(--yt-line); border-radius: 18px; background: #ffffff; box-shadow: var(--yt-sh); }
+@media (min-width: 760px) { .lx[data-design="b2-turkce-yol-tarifi"] .st-ch { padding: 40px 44px; } }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-ch::before { display: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-ch__k { align-items: center; gap: 12px; color: var(--yt-muted); font: 500 13px/1.2 var(--yt-sans); letter-spacing: .05em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-ch__n { display: inline-flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 44px; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #c9ced8; font: 500 52px/1 var(--yt-serif); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-ch__h { color: var(--yt-ink); font: 400 clamp(24px, 3.4vw, 34px)/1.15 var(--yt-sans); letter-spacing: .005em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-p { color: var(--yt-ink2); font-size: clamp(16px, 1.5vw, 17.5px); line-height: 1.7; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-p em { color: var(--yt-gold-d); font-family: var(--yt-serif); font-style: italic; }
+
+.lx[data-design="b2-turkce-yol-tarifi"] .st-w { border-radius: 6px; background: #fdf3d6; color: var(--yt-ink); font-weight: 600; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-w > span[lang] { border-bottom-color: var(--yt-route); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-w:hover { background: var(--yt-gold-l); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-w.is-open { background: var(--yt-gold-l); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-w__ru { color: var(--yt-ink2); }
+
+/* реплики: белые подсказки с карты */
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b__ava { background: var(--yt-ink); color: #ffffff; font-size: 13px; font-weight: 600; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); border-radius: 0; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b--me .st-b__ava { background: var(--yt-gold); color: var(--yt-brown); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b__body { padding: 12px 15px; border: 1px solid var(--yt-line); border-radius: 12px; background: #ffffff; box-shadow: 0 14px 30px -20px rgba(38, 56, 110, .4); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b--me .st-b__body { border-color: #f1dfa6; background: #fdf6e1; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b__who { color: var(--yt-muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b__tr { color: var(--yt-ink); font-size: 15px; font-weight: 600; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-b__ru { color: var(--yt-muted); font-size: 13px; }
+
+/* тонкость: небесная карточка (--sky сайта) */
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note { padding: 22px 24px; border: 0; border-radius: 18px; background: var(--yt-sky); box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note__h { color: #2f4a7a; font: italic 500 19px/1.2 var(--yt-serif); letter-spacing: 0; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note__ico { color: #2f4a7a; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note p { color: var(--yt-ink2); font-size: 15.5px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note__ex li { border-radius: 12px; background: #ffffff; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note__ex b { color: var(--yt-ink); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-note__ex span { color: var(--yt-muted); }
+
+/* кстати: мятная карточка (--mint сайта) */
+.lx[data-design="b2-turkce-yol-tarifi"] .st-quirk { padding: 18px 22px; border: 0; border-radius: 18px; background: var(--yt-mint); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-quirk__h { color: #355c3c; font: italic 500 18px/1.2 var(--yt-serif); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-quirk__ico { color: #355c3c; }
+
+/* выбор: лавандовая карточка (--lav сайта), варианты белые, верный жёлтый */
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice { padding: 24px; border: 0; border-radius: 18px; background: var(--yt-lav); box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice__q { color: var(--yt-ink); font: 400 clamp(19px, 2.4vw, 24px)/1.25 var(--yt-sans); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice__ico { color: var(--yt-gold-d); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt { border: 1px solid transparent; border-radius: 12px; background: #ffffff; transition: transform .22s cubic-bezier(.2, .7, .2, 1), border-color .22s, background-color .22s; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt b { color: var(--yt-ink); font-weight: 600; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt span { color: var(--yt-muted); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--yt-route); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt:focus-visible { outline: 3px solid var(--yt-route); outline-offset: 3px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt.is-ok { border-color: var(--yt-gold); background: var(--yt-gold); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt.is-ok b, .lx[data-design="b2-turkce-yol-tarifi"] .st-opt.is-ok span { color: var(--yt-brown); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-opt.is-miss { opacity: .7; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice__then { border-radius: 12px; background: #ffffff; color: var(--yt-ink); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice__then.is-ok { background: #e6f3e8; color: #24562d; box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-choice__then.is-miss { background: #fbe9e4; color: #8a2f1d; box-shadow: none; }
+
+.lx[data-design="b2-turkce-yol-tarifi"] .st-end { max-width: 700px; color: var(--yt-ink); font: italic 500 clamp(20px, 2.6vw, 27px)/1.35 var(--yt-serif); letter-spacing: 0; }
+
+/* итог */
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-goal { gap: 10px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-goal__i { padding: 14px 16px; border: 1px solid var(--yt-line); border-radius: 12px; background: #ffffff; box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-goal__n { border-radius: 50%; background: #fdf3d6; color: var(--yt-gold-d); font: 500 16px/1 var(--yt-serif); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-goal__w b { color: var(--yt-ink); font-size: 15px; font-weight: 600; }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-goal__w span { color: var(--yt-muted); font-size: 13px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-say { border: 1px solid var(--yt-line); border-radius: 50%; background: #ffffff; color: var(--yt-gold-d); }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-say:hover { background: #fdf3d6; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-words li { padding: 12px 14px; border: 1px solid var(--yt-line); border-radius: 12px; background: #ffffff; box-shadow: none; transition: transform .22s cubic-bezier(.2, .7, .2, 1), border-color .22s; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-words li:hover { transform: translateY(-2px); border-color: var(--yt-route); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-words b { color: var(--yt-ink); font-size: 15px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-words span { color: var(--yt-muted); font-size: 13px; }
+
+.lx[data-design="b2-turkce-yol-tarifi"] :is(.dy-you, .dy-speak) { padding: 26px; border: 1px solid var(--yt-line); border-radius: 18px; background: #ffffff; box-shadow: var(--yt-sh); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-you__q { color: var(--yt-ink); font: 400 clamp(21px, 2.8vw, 28px)/1.2 var(--yt-sans); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-you__model { border: 0; border-radius: 12px; background: var(--yt-bg); color: var(--yt-ink); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-speak__h { color: var(--yt-ink); font-weight: 400; }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-speak__ico svg { color: var(--yt-gold-d); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-culture { border-radius: 18px; background: var(--yt-sky); }
+
+/* кнопки: жёлтая .btn сайта сплошным цветом */
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-btn { border: 0; border-radius: 12px; background: var(--yt-gold); color: var(--yt-brown); font: 600 14px/1 var(--yt-sans); letter-spacing: .06em; box-shadow: 0 16px 28px -18px rgba(184, 131, 30, .7); transition: transform .22s cubic-bezier(.2, .7, .2, 1), background-color .22s; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-btn:hover { transform: translateY(-2px); background: #efb93a; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-btn:focus-visible { outline: 3px solid var(--yt-route); outline-offset: 3px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-btn--ghost { border: 1px solid var(--yt-line); background: #ffffff; color: var(--yt-ink); box-shadow: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .lx-btn--ghost:hover { border-color: var(--yt-route); background: #ffffff; }
+
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-rubric { color: var(--yt-ink); font: 400 24px/1.2 var(--yt-sans); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-sec :is(a-exercise, a-quiz) { border-radius: 18px; box-shadow: var(--yt-sh); }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-free__in { border: 1px solid var(--yt-line); border-radius: 12px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .dy-free__in:focus-visible { border-color: var(--yt-route); }
+
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc { border: 1px solid var(--yt-line); background: rgba(255, 255, 255, .97); box-shadow: 0 14px 34px -20px rgba(38, 56, 110, .45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc__l a { color: var(--yt-ink2); font-size: 13.5px; font-weight: 600; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc__l a:hover { background: var(--yt-bg); color: var(--yt-ink); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc__l a.is-cur { background: var(--yt-gold); color: var(--yt-brown); }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc__l a:focus-visible { outline: 3px solid var(--yt-route); outline-offset: 2px; }
+.lx[data-design="b2-turkce-yol-tarifi"] .st-toc__bar { height: 3px; background: var(--yt-route); opacity: 1; }
+
+/* движение сайта: маршрут рисуется, булавка падает, подсказки плавают, ленты бегут */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: yt-draw 3.2s .6s cubic-bezier(.6, .1, .3, 1) forwards; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-pin { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; animation: yt-drop .7s 3.6s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-chip { animation: yt-float 6s ease-in-out infinite; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-chip--2 { animation-delay: -2s; } .lx[data-design="b2-turkce-yol-tarifi"] .yt-chip--3 { animation-delay: -4s; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-rb-t { animation: yt-mq 34s linear infinite; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .yt-rb--2 .yt-rb-t { animation-direction: reverse; animation-duration: 42s; }
+  .lx[data-design="b2-turkce-yol-tarifi"] .lx-hero h1 { animation: yt-track 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes yt-draw { to { stroke-dashoffset: 0; } }
+@keyframes yt-drop { from { transform: translateY(-24px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes yt-float { 50% { transform: translateY(-6px); } }
+@keyframes yt-mq { to { transform: translateX(-50%); } }
+@keyframes yt-track { from { letter-spacing: .12em; opacity: 0; } to { letter-spacing: .01em; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lx[data-design="b2-turkce-yol-tarifi"] :is(.st-opt, .lx-btn, .st-words li, .lx-lessons a) { transition: none; }
+  .lx[data-design="b2-turkce-yol-tarifi"] :is(.lx-btn, .st-opt, .st-words li):hover { transform: none; }
+}
