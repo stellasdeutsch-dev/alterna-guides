@@ -446,7 +446,8 @@ const TYPES = {
       ready: () => pairs.size === item.pairs.length,
       check: () => {
         let all = true;
-        L.forEach((b, i) => { const ok = pairs.get(i) === i; all &&= ok; b.classList.add(ok ? 'is-right' : 'is-wrong'); });
+        /* по тексту, а не по номеру: две одинаковые карточки подходят обе */
+        L.forEach((b, i) => { const ok = item.pairs[pairs.get(i)]?.right === item.pairs[i].right; all &&= ok; b.classList.add(ok ? 'is-right' : 'is-wrong'); });
         return { correct: all, answer: Object.fromEntries([...pairs].map(([k, v]) => [item.pairs[k].left, item.pairs[v].right])), right: item.pairs.map((p) => `${p.left} → ${p.right}`).join(', ') };
       },
       solve: () => { item.pairs.forEach((_, i) => pairs.set(i, i)); paint(); },
@@ -617,10 +618,12 @@ class AExercise extends HTMLElement {
         correct: res.correct, answer: res.answer, timeMs: Math.round(performance.now() - this.itemStarted), attempt: this.attempt,
       });
       this.feedback.className = `ak-feedback ${res.correct ? 'is-right' : 'is-wrong'}`;
-      this.feedback.replaceChildren(
+      /* replaceChildren(null) печатает слово “null”, поэтому пустые части отбрасываем */
+      this.feedback.replaceChildren(...[
         h('b', { text: res.correct ? ui('Верно') : ui('Не совсем') }),
         !res.correct && res.right ? h('p', {}, ui('Правильно: '), h('b', { text: String(res.right) })) : null,
-        raw.explanation ? h('p', { text: raw.explanation }) : null);
+        raw.explanation ? h('p', { text: raw.explanation }) : null,
+      ].filter(Boolean));
       this.mode = 'next';
       this.primary.textContent = this.idx + 1 < this.data.items.length ? ui('Дальше') : ui('Результат');
       this.primary.disabled = false;
