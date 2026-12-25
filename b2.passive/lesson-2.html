@@ -163,7 +163,7 @@ p{margin:0 0 12px}
 .fb__m{position:absolute;left:calc(var(--at,0)*100%);top:50%;translate:-50% -50%;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}
 .fb__m::after{content:'';position:absolute;inset:8px 9px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #1e1f26}
 .fb__m.is-read::after{background:#c48cff}
-@media (min-width:768px){
+@media (min-width:1280px){ /* вертикальная шкала только там, где ей есть место */
 .fb{left:auto;right:10px;top:50%;translate:0 -50%;width:26px;height:min(64dvh,560px);border-radius:8px}
 .fb__track{border-radius:8px;background:#1e1f26 repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 7px 11px,transparent 11px 18px) 3px 0/3px 100% no-repeat}
 .fb__track::after{left:auto;right:3px;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 7px 11px,transparent 11px 18px)}
@@ -381,6 +381,29 @@ mark{background:var(--g-violet);color:#fff;border-radius:8px;padding:0 4px}
 .news .flip__b{background:linear-gradient(140deg,#ff8cc6,#e3489a 50%,#9a58f0)}
 .news .flip__f::before{content:'SON DAKİKA';position:absolute;right:14px;top:16px;padding:3px 7px;border-radius:7px;background:#e3489a;color:#fff;font:800 10px/1 var(--ak-font);letter-spacing:.08em}
 #bento .bx__big{font-size:clamp(19px,3vw,30px);overflow-wrap:anywhere}
+/* === края A4 */
+/* подписи от 12 px и темнее: бледно-серый на белом не читался */
+:root{--grey:#696d7c}
+.hero__stats small,.tkt--s,.cx__rec,.mir__lab,.live__b,.news .flip__f::before{font-size:12px}
+.vm__tx li.is-off{opacity:.62}
+/* колонка сжимается вместе с экраном, а не по картинке голосового */
+.grid2{grid-template-columns:minmax(0,1fr)}
+.grid2>*,.tline__l input{min-width:0}
+.vm,.vm__tx,.vm__re{grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:767px){
+  .tree__n text{font-size:17px}
+  .tree__n[data-n="1"] rect{x:14px;width:332px}
+  /* кубики стоят на полях, а не под строками */
+  .float.cube{left:auto!important;right:10px!important;top:16px!important;bottom:auto!important;width:32px!important;height:32px!important}
+  @media (min-width:481px){.tree__n text{font-size:14px}}
+  .hero .float.cube:not(:nth-of-type(2)){display:none}
+}
+@media (max-width:1279.98px){
+  /* хлопушка едет внутри плёнки и не закрывает заголовки */
+  .fb__cam{top:1px;width:26px;height:22px;padding:2px 3px;border-radius:6px;background:#fff;filter:none}
+}
+/* === конец краёв A4 */
 </style>
 </head>
 <body>
@@ -695,7 +718,7 @@ mark{background:var(--g-violet);color:#fff;border-radius:8px;padding:0 4px}
     <div class="grid2">
       <div class="card tree">
         <svg class="tree__svg" id="trSvg" viewBox="0 0 360 300" role="img" aria-label="Схема: делает с собой — возвратный, исполнитель за кадром — пассив">
-          <path id="tp1" d="M180 40 V82" class="tree__p"/>
+          <path id="tp1" d="M180 52 V82" class="tree__p"/>
           <path id="tp2" d="M180 112 C 120 130 80 140 72 176" class="tree__p"/>
           <path id="tp3" d="M180 112 C 240 130 280 140 288 176" class="tree__p"/>
           <path id="tp4" d="M72 210 V250" class="tree__p"/>
@@ -706,7 +729,7 @@ mark{background:var(--g-violet);color:#fff;border-radius:8px;padding:0 4px}
           <g class="tree__n tree__n--q" data-n="3"><rect x="230" y="176" width="116" height="34" rx="16"/><text x="288" y="198">нет</text></g>
           <g class="tree__n tree__n--a" data-n="4"><rect x="10" y="250" width="124" height="44" rx="14"/><text x="72" y="277">возвратный</text></g>
           <g class="tree__n tree__n--a tree__n--b" data-n="5"><rect x="226" y="250" width="124" height="44" rx="14"/><text x="288" y="277">пассив</text></g>
-          <circle id="trDot" r="9" cx="180" cy="40" fill="#e3489a"/>
+          <circle id="trDot" r="8" cx="180" cy="52" fill="#e3489a"/>
         </svg>
       </div>
       <div class="txt">
@@ -927,7 +950,7 @@ if (ST) ST.config({ ignoreMobileResize: true });
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn(`[guide] ${name}:`, e); } };
 const say = (t) => { try { window.AlternaKit && AlternaKit.speak(t); } catch (e) { /* без озвучки */ } };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const isDesk = () => matchMedia('(min-width: 768px)').matches;
+const isDesk = () => matchMedia('(min-width: 1280px)').matches;
 const whenVisible = (el, onIn, onOut) => {
   if (!el || !('IntersectionObserver' in window)) { onIn && onIn(); return; }
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? onIn && onIn() : onOut && onOut())), { threshold: 0.15 }).observe(el);

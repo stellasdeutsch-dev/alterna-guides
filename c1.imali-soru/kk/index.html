@@ -33,7 +33,7 @@
   --fd:'Oswald', Alterna Sans,'Arial Narrow',sans-serif; --fb:'Montserrat', Alterna Sans,system-ui,sans-serif;
   --ak-bg:#0f1712; --ak-surface:#0b110d; --ak-ink:#e8eee9; --ak-muted:#97a39b; --ak-line:rgba(255,255,255,.14);
   --ak-accent:#22c46e; --ak-accent-ink:#04140a; --ak-accent-soft:rgba(34,196,110,.16);
-  --ak-good:#3cf08f; --ak-good-soft:rgba(60,240,143,.13); --ak-bad:#ff5468; --ak-bad-soft:rgba(255,84,104,.13);
+  --ak-good:#3cf08f; --ak-answer-ink: #fff; --ak-good-soft:rgba(60,240,143,.13); --ak-bad:#ff5468; --ak-bad-soft:rgba(255,84,104,.13);
   --ak-radius:20px; --ak-radius-sm:12px; --ak-font:var(--fb); --ak-font-display:var(--fd);
 }
 *{box-sizing:border-box}
@@ -119,7 +119,7 @@ p{margin:0 0 12px}
 .sb__chip span{display:block}
 .sb__lbl{position:absolute;right:46px;top:0;translate:0 -50%;white-space:nowrap;font:700 10px/1 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);opacity:0;pointer-events:none}
 .sb:hover .sb__lbl{opacity:1}
-@media (max-width:767px){
+@media (max-width:1799.98px){
   .sb{right:auto;left:0;top:0;translate:none;width:100%;height:30px;padding:0 12px;background:linear-gradient(180deg,rgba(7,10,8,.92),rgba(7,10,8,0))}
   .sb__track{left:12px;right:12px;top:13px;bottom:auto;width:auto;height:4px;translate:none}
   .sb__fill{height:100%;width:0}
@@ -426,6 +426,8 @@ p{margin:0 0 12px}
   .fc__turn{padding:0 10px;font-size:10px;letter-spacing:.08em}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* кнопка сцены не заходит под шкалу */
+@media (min-width:1800px){.scene__ctl{right:72px}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1022,6 +1024,7 @@ addEventListener('DOMContentLoaded', () => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const speak = (t) => { if (window.AlternaKit) window.AlternaKit.speak(t); };
   const mobile = () => innerWidth < 768;
+  const barTop = () => innerWidth < 1800; /* шкала лежит полосой сверху */
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const EX = 'c1.imali-soru.ex5';
 
@@ -1864,13 +1867,13 @@ addEventListener('DOMContentLoaded', () => {
     const H = document.documentElement.scrollHeight;
     marks.forEach((m, i) => {
       const f = Math.min(1, secs[i].offsetTop / H);
-      if (mobile()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; }
+      if (barTop()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; }
       else { m.style.left = ''; m.style.top = `${f * 100}%`; }
     });
   }
   function sbUpdate() {
     const p = Math.min(1, Math.max(0, scrollY / maxY()));
-    if (mobile()) {
+    if (barTop()) {
       sbFill.style.width = `${p * 100}%`; sbFill.style.height = '';
       sbChip.style.left = `calc(12px + ${p} * (100% - 24px))`; sbChip.style.top = '';
     } else {
@@ -1895,7 +1898,7 @@ addEventListener('DOMContentLoaded', () => {
   let drag = false;
   const toY = (cx, cy) => {
     const r = sbTrack.getBoundingClientRect();
-    const f = mobile() ? (cx - r.left) / r.width : (cy - r.top) / r.height;
+    const f = barTop() ? (cx - r.left) / r.width : (cy - r.top) / r.height;
     scrollTo(0, Math.min(1, Math.max(0, f)) * maxY());
   };
   sbChip.addEventListener('pointerdown', (e) => { drag = true; sbChip.setPointerCapture(e.pointerId); sbChip.style.cursor = 'grabbing'; e.preventDefault(); });

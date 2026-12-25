@@ -415,7 +415,7 @@ p { margin: 0 0 10px; max-width: 60ch; }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; left: 13px; top: 6px; width: 2px; height: 16px; background: var(--gray-2); }
 .sb__mark.is-read::after { background: var(--wood); width: 3px; }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 30px; height: min(66dvh, 580px); }
   .sb__track { left: 11px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; background: repeating-linear-gradient(180deg, rgba(20,20,20,.25) 0 1px, transparent 1px 8px); }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); background: repeating-linear-gradient(180deg, #141414 0 1px, transparent 1px 8px), #d9c9a6; }
@@ -433,6 +433,47 @@ p { margin: 0 0 10px; max-width: 60ch; }
 [data-pair="4"] { background: #f1e9e6; border-color: #b08a80; }
 [data-pair="5"] { background: #e8ebee; border-color: #8492a0; }
 .hero > *, .story > *, .rule > *, .tree > *, .room > *, .mn > *, .clockx > *, .tlout > *, .cmp__r > *, .lab__panel > * { min-width: 0; }
+/* === края A4 */
+/* подписи от 12 px и темнее: бледные серые буквы не читались */
+:root { --gray: #7d776f; --ak-muted: #756f68; }
+.dark { --gray: #aaa59e; }
+.lbl, h2 sup, h1 sup, .orb--sm, .hero__top, .count span, .phone__bar, .exr__n, .cell__k, .faq__n, .fc__n, .roomcap__meta, .poster__cap, .ring,
+.kd__n, .kd__tag, .trap__n { font-size: 12px; }
+.cell--dark .cell__k, .lab .lbl { color: #aaa59e; }
+/* буква внутри росчерка видна */
+.sw { color: rgba(20, 20, 20, .5) !important; }
+.dark .sw, .poster .sw { color: rgba(243, 239, 233, .55) !important; }
+/* значок на кнопке выбора инструмента раздувался до 180 px под размер часов */
+.tools button svg.ic { width: 20px !important; height: 20px !important; }
+/* карточка: слово не рвётся посередине */
+.fc__tr, .fc__b .ak-say { overflow-wrap: normal; }
+.sh > *, .mn > *, .rule > *, .tree > *, .room > *, .tools > * { min-width: 0; }
+.mn, .rule, .tree, .room { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mn { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 960px) { .rule { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tree { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } .room { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); } }
+@media (max-width: 1279.98px) {
+  /* рулетка-прокрутка на своей полосе, строки под ней не просвечивают */
+  .sb::before { content: ''; position: absolute; inset: calc(-1 * env(safe-area-inset-top)) 0 -2px; background: #ece7df; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .fc__b { padding: 10px; }
+  .fc__b .ak-say { display: grid; justify-items: start; gap: 6px; font-size: 14px; }
+  .fc__f { padding: 12px 10px; }
+  .fc__tr { font-size: 13px; letter-spacing: -.035em; }
+  /* подписи внутри рисунков крупнее */
+  .demo__line svg text { font-size: 25px; }
+  .demo__line svg g text:nth-of-type(even) { display: none; }
+  [data-cal] text { font-size: 18px; }
+  [data-tl] text { font-size: 25px; }
+  [data-tl-hours] text:nth-of-type(even) { display: none; }
+  [data-tl-now] text { transform: translate(-16px, -46px); }
+  [data-mn] text { font-size: 20px; }
+  .tn text, .tl2 text { font-size: 22px; letter-spacing: -.03em; }
+  .tn[data-n="q"] rect { x: 40px; width: 440px; }
+  .tl2[data-n="dir"] rect { x: 20px; width: 220px; }
+  .tl2[data-n="beri"] rect { x: 275px; width: 230px; }
+}
+/* === конец краёв A4 */
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -747,7 +788,7 @@ p { margin: 0 0 10px; max-width: 60ch; }
         <g class="tn" data-n="no"><rect x="320" y="176" width="140" height="38"/><text x="390" y="200" text-anchor="middle">жоқ</text></g>
         <g class="tl2" data-n="dir"><rect x="40" y="270" width="180" height="40"/><text x="130" y="295" text-anchor="middle">рулетка: -DIr</text></g>
         <g class="tl2" data-n="beri"><rect x="290" y="270" width="200" height="40"/><text x="390" y="295" text-anchor="middle">жалауша: -DAn beri</text></g>
-        <circle r="8" cx="260" cy="44" fill="#7a5a43" data-dot/>
+        <circle r="8" cx="260" cy="64" fill="#7a5a43" data-dot/>
       </svg>
       <div>
         <span class="lbl" data-ui>Сөзді бас — нүкте жүгіреді</span>
@@ -1805,7 +1846,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('[data-sb-track]');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

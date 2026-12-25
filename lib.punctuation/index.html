@@ -57,7 +57,7 @@
   .pn-dark .pn-btn.is-on, .pn-dark .pn-btn[aria-pressed="true"] { background: var(--white); color: var(--ink); border-color: var(--white); }
   .pn-btn:focus-visible, .pn-slot:focus-visible, .pn-chip:focus-visible, .pn-erase:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
   .pn-row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pn-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #8a8d93; }
+  .pn-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #8a8d93; }
 
   /* примеры */
   .pn-ex { display: grid; gap: 1px; background: var(--line); border-radius: 16px; overflow: hidden; margin: 12px 0 18px; }
@@ -67,7 +67,7 @@
   .pn-ex__note { font-size: 13px; color: var(--gray); font-style: italic; }
 
   /* первый экран: CSS-появление */
-  .pn-hero h1 .l { display: block; overflow: hidden; padding-bottom: .06em; }
+  .pn-hero h1 .l { display: block; overflow: hidden; padding-block: .1em .2em; margin-block: -.1em -.2em; } /* запас под хвосты букв */
   .pn-hero h1 .l > i { display: inline-block; font-style: normal; animation: pn-up .9s var(--ease) both; }
   .pn-hero h1 .l:nth-child(2) > i { animation-delay: .1s; }
   .pn-hero h1 .l:nth-child(3) > i { animation-delay: .2s; }
@@ -107,7 +107,7 @@
 
   .pn-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
   .pn-use { min-height: 104px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper-2); padding: 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; align-content: start; gap: 4px; }
-  .pn-use__k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gray); }
+  .pn-use__k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--gray); }
   .pn-use__d { font-size: clamp(17px, 4.6vw, 22px); font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
   .pn-use__r { font-size: 14px; color: var(--gray); }
   .pn-use.is-open { background: var(--ink); color: var(--white); }
@@ -191,7 +191,7 @@
   .pn-msg__slot.is-miss { border-style: solid; background: var(--ak-bad-soft, #fde2e2); border-color: var(--ak-bad, #d64545); }
   .pn-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .pn-keys button { min-height: 52px; border-radius: 14px; border: 1.5px solid var(--ink); background: var(--white); font: 800 22px/1 var(--ak-font); cursor: pointer; color: var(--ink); }
-  .pn-keys button small { display: block; font-size: 11px; font-weight: 600; color: var(--gray); margin-top: 3px; }
+  .pn-keys button small { display: block; font-size: 12px; font-weight: 600; color: var(--gray); margin-top: 3px; }
   .pn-chat__status { min-height: 1.6em; color: var(--gray); font-size: 15px; }
 
   /* свой скроллбар: строка текста, курсор показывает знак текущей секции */
@@ -203,18 +203,18 @@
   .pn-sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 2px; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .pn-sb__mark::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
   .pn-sb__mark.is-read::after { background: var(--ink); }
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .pn-sb { left: auto; right: 18px; top: 50%; translate: 0 -50%; width: 30px; height: min(64dvh, 540px); }
     .pn-sb__track { left: 0; right: 0; top: 0; bottom: 0; width: 30px; height: auto; }
     .pn-sb__rail { left: 13px; right: auto; width: 4px; height: auto; bottom: 0; border-radius: 4px; }
     .pn-sb__fill { left: 13px; width: 4px; height: calc(var(--p, 0) * 100%); border-radius: 4px; }
     .pn-sb__thumb { left: auto; right: 22px; top: clamp(11px, calc(var(--p, 0) * 100%), calc(100% - 11px)); translate: 0 -50%; }
     .pn-sb__mark { left: 15px; top: calc(var(--at, 0) * 100%); }
-  }
+}
 
   @media (min-width: 768px) {
     main { padding-left: 32px; padding-right: 64px; }
-    .pn-uses { grid-template-columns: repeat(3, 1fr); }
+    .pn-uses { grid-template-columns: repeat(3, 1fr); } .pn-use--wide { grid-column: span 2; } /* без дыры в сетке */
     .pn-fence, .pn-cheat { grid-template-columns: repeat(4, 1fr); }
     .pn-marquee { margin-left: -32px; margin-right: -64px; }
   }
@@ -945,7 +945,7 @@ addEventListener('DOMContentLoaded', () => {
     const SIGNS = { story: ',', nokta: '.', virgul: ',', traps: '∅', order: ':', voice: '?', kesme: '’', lab: '’', video: '▶', practice: '✎', check: '✓', cheat: '!' };
     const secs = $$('[data-section]');
     const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vertical = () => matchMedia('(min-width: 768px)').matches;
+    const vertical = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'pn-sb__mark'; b.dataset.key = s.dataset.section;

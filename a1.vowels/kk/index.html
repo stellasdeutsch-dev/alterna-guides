@@ -87,6 +87,10 @@
   .vw-sb__hole svg { width: 100%; height: 100%; overflow: visible; }
   .vw-sb.is-in .vw-sb__ball i { scale: .55; filter: brightness(.7); }
   @media (min-width: 768px) {
+    header.vw-hero { padding-top: 10px; padding-right: clamp(16px, calc(60px + (1100px - 100vw) / 2), 56px); }
+    main { padding-right: clamp(16px, calc(888px - 100vw), 56px); }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .vw-sb { top: 16px; bottom: 16px; left: auto; right: 8px; width: 40px; height: auto; background: repeating-linear-gradient(180deg, var(--grass-a) 0 26px, var(--grass-b) 26px 52px); }
     .vw-sb__track { inset: 20px 0 52px; }
     .vw-sb__path { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed rgba(255, 255, 255, .45); }
@@ -95,9 +99,7 @@
     .vw-sb__ball { left: 50%; top: calc(var(--p) * 100%); width: 40px; height: 40px; }
     .vw-sb__ball i { width: 26px; height: 26px; }
     .vw-sb__hole { left: 0; right: 0; top: auto; bottom: 6px; width: auto; height: 44px; }
-    header.vw-hero { padding-top: 10px; padding-right: clamp(16px, calc(60px + (1100px - 100vw) / 2), 56px); }
-    main { padding-right: clamp(16px, calc(888px - 100vw), 56px); }
-  }
+}
 
   /* ---------- мячи: цвет = твёрдая/мягкая, размер = широкая/узкая ---------- */
   .vw-ball {
@@ -265,7 +267,8 @@
   .vw-msg--me { justify-self: end; background: var(--lime); border-radius: 22px 22px 8px 22px; }
   .vw-msg small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
   .vw-msg--me small { color: #155c2b; }
-  .vw-v { display: inline-block; min-width: 1.05em; text-align: center; border-radius: 6px; padding: 0 1px; border: 0; font: inherit; cursor: pointer; }
+  @media (max-width: 379px) { .vw-msg { max-width: 100%; padding: 12px 10px; } } /* края: simit не рвётся посередине */
+  .vw-v { display: inline-block; margin: 0 1px; min-width: 1.05em; /* края: рамка гласной не ложится на соседние буквы */ text-align: center; border-radius: 6px; padding: 0 1px; border: 0; font: inherit; cursor: pointer; }
   .vw-v--k { background: var(--ink); color: #fff; }
   .vw-v--i { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
   .vw-chat__tip { min-height: 1.5em; color: var(--muted); margin: 0; }
@@ -352,6 +355,14 @@
   @media (min-width: 1024px) { section { padding-top: 96px; } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* края (kk): пример «бас · baş» виден целиком, без многоточия */
+  .vw-kt__ex { white-space: normal; overflow: visible; text-overflow: clip; }
+  @media (max-width: 399px) {
+    .vw-kt__head, .vw-kt__row { grid-template-columns: 76px 16px 44px minmax(0, 1fr); gap: 6px; padding-inline: 8px; }
+    .vw-kt__head { letter-spacing: 0; text-transform: none; }
+    .vw-kt .vw-ball { --s: 36px; } .vw-kt .vw-ball--d { --s: 30px; }
+    .vw-kt__arrow { width: 16px; }
   }
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
@@ -904,7 +915,7 @@ addEventListener('DOMContentLoaded', () => {
     track.insertBefore(b, sbBall);
     marks.set(k, b);
   });
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   function sbLayout() {
     const m = maxY();

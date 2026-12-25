@@ -147,7 +147,7 @@
   /* ---------- этажи ---------- */
   .tower { display: flex; flex-direction: column-reverse; gap: 8px; padding: 16px; }
   .fl { display: grid; grid-template-columns: 78px minmax(0,1fr); align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(90deg,rgba(30,50,130,.55),rgba(10,16,48,.6)); border: 1px solid var(--line); }
-  .fl .tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+  .fl .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
   .fl .w { font: 400 clamp(24px, 7vw, 32px)/1 var(--serif); color: #fff; white-space: nowrap; }
   .fl .w span { display: inline-block; }
   .fl small { display: block; font-size: 14px; color: var(--text); margin-top: 3px; }
@@ -201,7 +201,7 @@
   .rc .b { transform: rotateY(180deg); background: linear-gradient(180deg,#1b2a70,#0a1238); border: 1px solid rgba(242,201,108,.4); color: var(--text); }
   .rc .b b { font: 400 19px/1.15 var(--serif); color: #fff; }
   .rc .b small { font-size: 13.5px; }
-  .rc .b .stmp { margin-top: auto; align-self: flex-start; padding: 2px 8px; border: 2px solid var(--c); border-radius: 6px; color: var(--c); font: 700 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-6deg); }
+  .rc .b .stmp { margin-top: auto; align-self: flex-start; padding: 2px 8px; border: 2px solid var(--c); border-radius: 6px; color: var(--c); font: 700 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-6deg); }
 
   /* ---------- ловушки ---------- */
   .traps { display: grid; gap: 12px; }
@@ -232,8 +232,8 @@
   .blank .ink[hidden] { display: none; }
   .blank .ink.ok { border-color: #1d9e57; color: #1d9e57; }
   .stamps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
-  .stp { min-height: 64px; border-radius: 14px; border: 2px solid var(--ak-line); background: #fff; font: 400 21px/1.1 var(--serif); color: var(--ak-ink); padding: 6px 4px; overflow-wrap: anywhere; }
-  .stp small { display: block; font: 600 11px var(--sans); color: var(--ak-muted); }
+  .stp { min-height: 64px; border-radius: 14px; border: 2px solid var(--ak-line); background: #fff; font: 400 clamp(17px, 5.4vw, 21px)/1.1 var(--serif); color: var(--ak-ink); padding: 6px 2px; overflow-wrap: normal; }
+  .stp small { display: block; font: 600 12px var(--sans); color: var(--ak-muted); }
   .stp.ok { border-color: var(--ak-good); background: var(--ak-good-soft); }
   .stp.no { border-color: var(--ak-bad); background: var(--ak-bad-soft); }
   .desk-st { min-height: 3em; margin: 0; color: var(--ak-muted); }
@@ -248,13 +248,15 @@
   .sb__mark::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: #0a1238; box-shadow: inset 0 0 0 2px var(--g2); }
   .sb__mark.is-read::after { background: var(--g2); }
   @media (min-width: 768px) {
+    main { padding-right: 40px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 10px; height: min(62dvh, 540px); }
     .sb__track { border-radius: 10px; }
     .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 10px; }
     .sb__thumb { top: clamp(14px, calc(var(--p, 0) * 100%), calc(100% - 14px)); left: 50%; margin-top: -14px; }
     .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-    main { padding-right: 40px; }
-  }
+}
 
   @media (min-width: 768px) {
     .two { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -269,6 +271,12 @@
     .cards { grid-auto-columns: 32%; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* края: сетка первого экрана не распирается фразой, знаки суффиксов кружат внутри экрана, подпись видео читается на тёмном */
+  a-video { --ak-ink: var(--ink); --ak-muted: var(--mute); }
+  @media (min-width: 1024px) and (max-width: 1279.98px) { .mega .t1 { font-size: 11.6vw; } }
+  .hgrid > *, .two > *, .mach > * { min-width: 0; }
+  @media (max-width: 767.98px) { .portal { width: min(74vw, 360px); } }
+  @media (max-width: 359.98px) { .stage .who { font-size: 15.5px; } .portal .ptr { font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -891,7 +899,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- свой скроллбар ---------- */
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

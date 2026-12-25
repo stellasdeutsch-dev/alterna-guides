@@ -119,7 +119,7 @@ main{padding-top:14px;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .poster h1 b,.poster h1 span,.htags{animation:popIn .9s cubic-bezier(.2,1.4,.4,1) both}
 .poster h1 span{animation-delay:.08s}.htags{animation-delay:.16s}
 .p-top .sun{animation:spin 14s linear infinite}
-.stag{display:flex;flex-direction:column;overflow:hidden;padding-bottom:.08em;font-weight:300;font-size:clamp(38px,10.4vw,112px);line-height:1.02;letter-spacing:-.045em;margin:56px 0 0}
+.stag{display:flex;flex-direction:column;overflow:hidden;padding:.12em 0 .22em;margin-block:-.12em -.22em;font-weight:300;font-size:clamp(38px,10.4vw,112px);line-height:1.02;letter-spacing:-.045em;margin:56px 0 0}
 .stag span{display:block;white-space:nowrap}
 .stag .l2{padding-left:20%}.stag .l3{padding-left:5%}.stag .l4{padding-left:12%}
 @media (min-width:760px){.stag .l2{padding-left:24%}.stag .l4{padding-left:32%}}
@@ -153,7 +153,7 @@ main{padding-top:14px;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .rg-tr{display:block;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .rg-ru{display:block;font-size:14px;color:var(--mute)}
 .lex{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media (min-width:600px){.lex{grid-template-columns:repeat(5,1fr);gap:12px}}
+@media (min-width:760px){.lex{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}} /* с 600 пять колонок не помещались: “собеседование” шире карточки */
 .lx{background:var(--card);border-radius:var(--rs);padding:14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:112px;position:relative;transition:background .2s}
 .lx .n{font-size:12px;color:var(--mute)}
 .lx b{font-size:19px;font-weight:600;margin-top:auto}
@@ -203,7 +203,7 @@ main{padding-top:14px;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .b-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;min-height:92px;margin:22px 0 6px}
 .blk{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
 .blk b{display:block;padding:11px 12px;border-radius:14px;font-size:clamp(18px,5.4vw,24px);font-weight:600;line-height:1}
-.blk small{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.blk small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .blk.gap{width:8px}
 .k-root b{background:var(--ink);color:#fff}
 .k-abil b{background:var(--lime)}
@@ -322,7 +322,7 @@ main{padding-top:14px;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .mp{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center;padding:12px 12px;border-top:1px solid var(--line);transition:background .3s}
 .mp:first-of-type{border-top:0}
 .mp .n{font-size:13px;color:var(--mute);font-weight:600;grid-row:1/3}
-.mp .lab{grid-column:2/4;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.mp .lab{grid-column:2/4;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
 .mp .tx{min-width:0}
 .mp .tr{display:block;font-size:16px;line-height:1.35}
 .mp .ru{display:block}
@@ -428,13 +428,15 @@ main{padding-top:14px;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
 .sb__mark::after{content:"";position:absolute;inset:9px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .sb__mark.is-read::after{background:var(--ink)}
 @media (min-width:768px){
+  main{padding-right:28px}
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:14px;top:50%;translate:0 -50%;width:8px;height:min(62dvh,540px)}
   .sb__track{border-radius:8px}
   .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0) * 100%);border-radius:8px}
   .sb__fill::after{display:none}
   .sb__env{top:calc(var(--p,0) * 100%);left:auto;right:16px;translate:0 -50%}
   .sb__mark{left:50%;top:calc(var(--at,0) * 100%)}
-  main{padding-right:28px}
 }
 @media (hover:hover){.chip:hover,.btn-s:hover,.wk-opt:not(:disabled):hover{border-color:#bdbdbd}.lx:hover{background:var(--card2)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1442,7 +1444,7 @@ addEventListener('DOMContentLoaded', () => {
     const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), env = $('.sb__env', bar);
     const secs = $$('[data-section]');
     const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vertical = () => matchMedia('(min-width: 768px)').matches;
+    const vertical = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

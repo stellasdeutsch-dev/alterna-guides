@@ -99,7 +99,7 @@
   /* ---------- упрямцы ---------- */
   .drawers { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 14px; }
   .drawer { position: relative; min-height: 64px; padding: 6px 4px; border-radius: 12px; border: 1px solid rgba(242,201,108,.35); background: linear-gradient(180deg,#2a1d07,#140d03); color: var(--g1); font: 400 20px/1.1 var(--serif); }
-  .drawer small { display: block; font: 600 11px var(--sans); color: var(--mute); letter-spacing: .05em; }
+  .drawer small { display: block; font: 600 12px var(--sans); color: var(--mute); letter-spacing: .05em; }
   .drawer::after { content: ''; position: absolute; left: 35%; right: 35%; bottom: 8px; height: 4px; border-radius: 4px; background: var(--g3); }
   .drawer[aria-selected="true"] { background: var(--goldg); color: #2b1a04; }
   .drawer[aria-selected="true"] small { color: #5a3a0c; }
@@ -158,7 +158,7 @@
   .segs { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: center; }
   .sg { display: grid; justify-items: center; gap: 6px; padding: 8px 6px; border-radius: 10px; background: rgba(6,12,38,.85); border: 1px solid currentColor; min-width: 0; }
   .sg b { font: 400 clamp(22px, 7vw, 34px)/1 var(--serif); color: #fff; }
-  .sg small { font-size: 11px; color: inherit; text-transform: uppercase; letter-spacing: .06em; }
+  .sg small { font-size: 12px; color: inherit; text-transform: uppercase; letter-spacing: .06em; }
   .knife { position: absolute; left: 0; top: 0; width: 28px; height: 28px; color: var(--g2); pointer-events: none; }
   .ptr2 { font: 400 20px/1.2 var(--serif); color: var(--g1); margin-top: 12px; }
   .kkmir { display: grid; justify-items: center; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
@@ -214,18 +214,22 @@
   .sb__mark::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: #0a1238; box-shadow: inset 0 0 0 2px var(--g2); }
   .sb__mark.is-read::after { background: var(--g2); }
   @media (min-width: 768px) {
+    main { padding-right: 40px; }
+    .two { grid-template-columns: 1fr 1fr; align-items: start; }
+    .fcards { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .traps { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 10px; height: min(62dvh, 540px); }
     .sb__track { border-radius: 10px; }
     .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 10px; }
     .sb__thumb { top: clamp(14px, calc(var(--p, 0) * 100%), calc(100% - 14px)); left: 50%; margin-top: -14px; }
     .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-    main { padding-right: 40px; }
-    .two { grid-template-columns: 1fr 1fr; align-items: start; }
-    .fcards { grid-template-columns: repeat(3, minmax(0,1fr)); }
-    .traps { grid-template-columns: 1fr 1fr; }
-  }
+}
   @media (min-width: 1024px) { section { padding-top: 90px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* layout fix, same as in the ru page */
+  a-video { --ak-ink: var(--ink); --ak-muted: var(--mute); }
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -717,7 +721,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- свой скроллбар ---------- */
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

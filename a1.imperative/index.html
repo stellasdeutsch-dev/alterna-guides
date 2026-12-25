@@ -26,7 +26,7 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ak-bg:#141418;--ak-surface:#1e1e24;--ak-ink:#f4f2f8;--ak-muted:#a3a0ae;--ak-line:#2e2e36;
   --ak-accent:#c9b5ff;--ak-accent-ink:#150d2c;--ak-accent-soft:#2a2244;
-  --ak-good:#3ddc84;--ak-good-soft:#11301f;--ak-bad:#ff7d95;--ak-bad-soft:#3a1620;
+  --ak-good:#3ddc84;--ak-answer-ink: #fff; --ak-good-soft:#11301f;--ak-bad:#ff7d95;--ak-bad-soft:#3a1620;
   --ak-radius:20px;--ak-radius-sm:12px;
   --ak-font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;--ak-font-display:'Onest',system-ui,sans-serif;
 }
@@ -266,7 +266,7 @@ main,section{z-index:1}
 .fcard__f{background:linear-gradient(160deg,#1c1830,#131316 60%)}
 .fcard__b{background:linear-gradient(160deg,#2a1c40,#17121f);transform:rotateY(180deg);border-color:#4a3a78}
 .fcard .ico{width:30px;height:30px;color:var(--violet)}
-.fcard__tr{font-size:clamp(19px,5vw,24px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.fcard__tr{font-size:clamp(15px,4.9vw,24px)/* Dokunmayın! целиком на 320 */;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
 .fcard__ru{font-size:16px;font-weight:650;line-height:1.25}
 .fcard__f .tag,.fcard__b .tag{align-self:flex-start}
 
@@ -348,7 +348,7 @@ main,section{z-index:1}
 .sb__mark::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;translate:-50% -50%;rotate:45deg;background:#0c0c10;box-shadow:0 0 0 1.5px var(--violet)}
 .sb__mark.is-read::after{background:var(--green);box-shadow:0 0 0 1.5px var(--green)}
 .sb__lbl{display:none}
-@media(min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:12px;top:50%;translate:0 -50%;width:40px;height:min(70dvh,600px)}
   .sb__track{left:17px;right:auto;top:0;bottom:0;width:6px;height:auto}
   .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
@@ -1895,7 +1895,7 @@ addEventListener('DOMContentLoaded', () => {
   const lbl = $('#sb-lbl');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = make('button', 'sb__mark'); b.type = 'button'; b.dataset.key = s.dataset.section;
     b.setAttribute('aria-label', `К разделу «${(s.querySelector('h1, h2')?.textContent || s.dataset.section).trim()}»`);

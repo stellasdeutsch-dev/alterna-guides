@@ -340,7 +340,7 @@ html:not(.cine) .sw__parrot{position:relative;left:auto;top:auto;translate:none;
 .sb__knob svg{width:20px;height:20px}
 .sb__lbl{position:absolute;right:48px;top:0;translate:0 -50%;white-space:nowrap;font:600 11px/1 var(--fb);color:#fff;background:var(--navy);padding:6px 9px;border-radius:8px;opacity:0;pointer-events:none}
 .sb:hover .sb__lbl{opacity:1}
-@media (max-width:767px){
+@media (max-width:1279.98px){
   .sb{right:auto;left:0;top:0;translate:none;width:100%;height:30px;background:linear-gradient(180deg,rgba(221,229,238,.95),rgba(221,229,238,0))}
   .sb__track{left:12px;right:12px;top:13px;bottom:auto;width:auto;height:4px;translate:none}
   .sb__fill{height:100%;width:0}
@@ -351,6 +351,30 @@ html:not(.cine) .sw__parrot{position:relative;left:auto;top:auto;translate:none;
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* края, A6: слово заставки помещается, кнопка сцены не закрывает подписи, без движения стена карточек лежит ровно, подписи от 12 px */
+.sw__word{font-size:clamp(38px,13.4vw,230px)}
+.sw__c3{background:#fff}
+.fl__title .num{justify-self:start}
+.gl__cap{margin-top:12px}
+.pill i,.mq__k,.lab__lbl,.trap__n,.sb__lbl,.ch__node,.ch__opts button kbd,.gl__sent .tile small{font-size:12px}
+.gl__sent .tile small{letter-spacing:.04em}
+.lab__lbl,.trap__n,.mq__k{letter-spacing:.12em}
+@media (min-width:768px){.scene__ctl{right:76px}}
+@media (max-width:767px){
+  .sw__word{font-size:min(13.4vw,92px)}
+  .cine .scene__ctl{top:auto;bottom:16px}
+  .cine .fl__wrap{padding:52px 16px 76px}
+  .cine .gl__wrap{padding:52px 16px 116px;gap:12px}
+}
+html:not(.cine) .scene__ctl [data-play]{display:none}
+html:not(.cine) .collage{height:auto;overflow:visible;perspective:none;padding:16px;display:grid;gap:14px}
+html:not(.cine) .collage__plane{position:static;width:auto;translate:none;transform:none}
+html:not(.cine) .collage__row{width:auto;flex-wrap:wrap;gap:12px}
+html:not(.cine) .collage__row:nth-child(n+2){display:none}
+html:not(.cine) .cc{flex:1 1 210px;width:auto;height:auto;min-height:120px}
+html:not(.cine) .collage__out{position:static;translate:none;width:100%}
+/* шкала лежит полосой сверху: сцены начинаются под ней, поле справа ей больше не нужно */
+@media (min-width:768px) and (max-width:1279.98px){.sw__top{top:38px}}
 </style>
 </head>
 <body>
@@ -801,6 +825,7 @@ addEventListener('DOMContentLoaded', () => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const speak = (t) => { if (window.AlternaKit) window.AlternaKit.speak(t); };
   const mobile = () => innerWidth < 768;
+  const barTop = () => innerWidth < 1280; /* шкала лежит полосой сверху */
   const EX = 'b1.double-causative.ex5';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -877,15 +902,17 @@ addEventListener('DOMContentLoaded', () => {
     const track = $('#panTrack'), frames = $$('.frame', track), bars = $$('#panProg b');
     const span = () => track.scrollWidth - innerWidth;
     pinScene('scPan', 3.4, (tl) => {
-      tl.to(track, { x: () => -span(), duration: 4 }, 0)
-        .fromTo('#panPkt', { x: () => innerWidth * 0.28 }, { x: () => track.scrollWidth - innerWidth * 0.62, duration: 4 }, 0)
+      /* A6: кадр стоит, пока его читают, между кадрами быстрый проезд */
+      [1, 2, 3, 4].forEach((k) => tl.to(track, { x: () => -span() * k / 4, duration: 0.5, ease: 'power2.inOut' }, k - 0.62));
+      tl.to({}, { duration: 0.35 }, 4);
+      tl.fromTo('#panPkt', { x: () => innerWidth * 0.28 }, { x: () => track.scrollWidth - innerWidth * 0.62, duration: 4 }, 0)
         .to('#panPkt', { rotation: 720, duration: 4 }, 0);
       frames.forEach((f, i) => {
         const at = Math.max(0, i - 0.55);
         tl.to(bars[i], { width: '100%', duration: 1 }, Math.max(0, i - 0.5))
           .from($('.frame__cap', f), { y: 80, scale: 0.9, rotation: i % 2 ? 2 : -2, duration: 0.45, ease: 'back.out(1.8)' }, at + 0.15)
           .from($('.frame__art svg', f), { scale: 0.75, y: 40, duration: 0.5, ease: 'power2.out' }, at)
-          .from($('.frame__no', f), { x: -40, rotation: -20, duration: 0.3 }, at + 0.1);
+          .from($('.frame__no', f), { y: -40, rotation: -12, duration: 0.3 }, at + 0.1);
       });
       tl.fromTo('.wave1, .wave2', { strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 1.5 }, 0.6)
         .from('#panTrack .msg', { scale: 0.2, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(2.5)' }, 3.55);
@@ -1231,7 +1258,7 @@ addEventListener('DOMContentLoaded', () => {
   }
   if (G) {
     rows.forEach((row, i) => loopIn($('#collage'), G.fromTo(row, { x: i % 2 ? -900 : 0 }, { x: i % 2 ? 0 : -900, duration: 38 + i * 6, ease: 'none', repeat: -1 })));
-    G.fromTo(plane, { rotationX: 55, rotationZ: -28, scale: 0.8 }, { rotationX: 38, rotationZ: -18, scale: 1, ease: 'none', scrollTrigger: { trigger: '#collage', start: 'top bottom', end: 'center center', scrub: true } });
+    G.fromTo(plane, { rotationX: 48, rotationZ: -20, scale: 0.85 }, { rotationX: 24, rotationZ: -8, scale: 1, ease: 'none', scrollTrigger: { trigger: '#collage', start: 'top bottom', end: 'center center', scrub: true } });
   }
 
   /* ловушки */
@@ -1351,12 +1378,12 @@ addEventListener('DOMContentLoaded', () => {
     const H = document.documentElement.scrollHeight;
     marks.forEach((m, i) => {
       const f = Math.min(1, secTop(secs[i]) / H);
-      if (mobile()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; } else { m.style.left = ''; m.style.top = `${f * 100}%`; }
+      if (barTop()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; } else { m.style.left = ''; m.style.top = `${f * 100}%`; }
     });
   }
   function sbUpdate() {
     const p = Math.min(1, Math.max(0, scrollY / maxY()));
-    if (mobile()) { sbFill.style.width = `${p * 100}%`; sbFill.style.height = ''; sbKnob.style.left = `calc(12px + ${p} * (100% - 24px))`; sbKnob.style.top = ''; }
+    if (barTop()) { sbFill.style.width = `${p * 100}%`; sbFill.style.height = ''; sbKnob.style.left = `calc(12px + ${p} * (100% - 24px))`; sbKnob.style.top = ''; }
     else { sbFill.style.height = `${p * 100}%`; sbFill.style.width = ''; sbKnob.style.top = `${p * 100}%`; sbKnob.style.left = ''; }
     sbKnob.style.transform = `rotate(${p * 90}deg)`;
     sbKnob.setAttribute('aria-valuenow', String(Math.round(p * 100)));
@@ -1373,7 +1400,7 @@ addEventListener('DOMContentLoaded', () => {
     if (G) G.fromTo(m, { scale: 2.2 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
   });
   let drag = false;
-  const toY = (cx, cy) => { const r = sbTrack.getBoundingClientRect(); const f = mobile() ? (cx - r.left) / r.width : (cy - r.top) / r.height; stopAuto(); scrollTo(0, clamp(f, 0, 1) * maxY()); };
+  const toY = (cx, cy) => { const r = sbTrack.getBoundingClientRect(); const f = barTop() ? (cx - r.left) / r.width : (cy - r.top) / r.height; stopAuto(); scrollTo(0, clamp(f, 0, 1) * maxY()); };
   sbKnob.addEventListener('pointerdown', (e) => { drag = true; sbKnob.setPointerCapture(e.pointerId); e.preventDefault(); });
   sbKnob.addEventListener('pointermove', (e) => { if (drag) toY(e.clientX, e.clientY); });
   sbKnob.addEventListener('pointerup', () => { drag = false; });

@@ -325,15 +325,19 @@ section{position:relative;overflow:hidden;padding:80px 20px}
   section{padding:104px 32px}
   .wb-hero{margin:-104px -32px 0;padding:22px 32px 0}
   .outro{margin:70px -32px -104px}
+  .stack{grid-template-columns:repeat(3,1fr)}
+  .tnodes{grid-template-columns:1fr 1fr}
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:14px;top:50%;translate:0 -50%;width:6px;height:min(60dvh,520px)}
   .sb__track{border-radius:6px}
   .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%);border-radius:6px}
   .sb__thumb{top:calc(var(--p,0)*100%);left:auto;right:14px;translate:0 -50%}
   .sb__mark{left:50%;top:calc(var(--at,0)*100%)}
-  .stack{grid-template-columns:repeat(3,1fr)}
-  .tnodes{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* края (kk): три режима помещаются на 320 */
+@media (max-width:359px){.modes button{padding-inline:14px}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1081,7 +1085,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), thumb = $('#sbThumb');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;
     b.setAttribute('aria-label', `«${(s.querySelector('h1, h2')?.textContent || s.dataset.section).trim()}» бөліміне`);

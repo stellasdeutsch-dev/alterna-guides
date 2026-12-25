@@ -5,6 +5,12 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* язык интерфейса: <html lang>; русская строка служит ключом */
+  const EN = {
+    'Пройдено: {0}%': "Completed: {0}%",
+    'Попробуй другой ответ.': "Try another answer.",
+  };
+  const T = (s, ...a) => ((document.documentElement.lang || 'ru').startsWith('en') ? EN[s] ?? s : s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = () => !!window.gsap && !reduce;
   const tracker = (m, ...a) => window.AlternaTracker?.[m]?.(...a);
@@ -32,7 +38,7 @@
       fg.dataset.v = String(pct);
       $('text', svg).textContent = `${pct}%`;
     }
-    $('.lx-app__prog')?.setAttribute('title', `Пройдено: ${pct}%`);
+    $('.lx-app__prog')?.setAttribute('title', T('Пройдено: {0}%', pct));
   }
   setInterval(() => {
     const st = tracker('state');
@@ -55,6 +61,13 @@
   });
 
   /* ---------- выбор героя: неверный ответ — забавное последствие и ещё попытка ---------- */
+  /* текст ответа: *турецкое* курсивом, [[слово|перевод]] показываем словом с переводом в скобках */
+  const show = (box, text) => {
+    box.replaceChildren(...text.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '*$1* ($2)').split(/\*([^*]+)\*/).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const em = document.createElement('em'); em.textContent = part; return em;
+    }));
+  };
   choices.forEach((box) => {
     const out = $('.st-choice__then', box);
     $$('.st-opt', box).forEach((b) => b.addEventListener('click', () => {
@@ -63,7 +76,7 @@
       b.classList.add(ok ? 'is-ok' : 'is-miss');
       out.hidden = false;
       out.className = `st-choice__then ${ok ? 'is-ok' : 'is-miss'}`;
-      out.textContent = ok ? b.dataset.then : `${b.dataset.then} Попробуй другой ответ.`;
+      show(out, ok ? b.dataset.then : `${b.dataset.then} ${T('Попробуй другой ответ.')}`);
       if (ok) {
         box.classList.add('is-solved');
         $$('.st-opt', box).forEach((x) => { if (x !== b) x.disabled = true; });
@@ -94,7 +107,25 @@
   chapters.forEach((c) => io.observe(c));
 
   /* ---------- оглавление: где ты сейчас, полоса прочитанного ---------- */
+  /* заголовок: самое длинное слово должно помещаться целиком, иначе кегль уменьшается */
+  const fitWords = (sel) => {
+    const run = () => $$(sel).forEach((h) => {
+      h.style.fontSize = ''; h.style.overflowWrap = 'normal'; h.style.hyphens = 'manual';
+      const w = h.clientWidth;
+      if (w && h.scrollWidth > w + 1) {
+        h.style.fontSize = Math.max(18, Math.floor(parseFloat(getComputedStyle(h).fontSize) * w / h.scrollWidth * 0.98)) + 'px';
+        if (h.scrollWidth > h.clientWidth + 1) h.style.overflowWrap = '';
+      }
+    });
+    let t = 0, was = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === was) return; was = innerWidth; clearTimeout(t); t = setTimeout(run, 120); });
+    if (document.fonts) document.fonts.ready.then(run); else run();
+  };
+  fitWords('.lx h1, .lx h2');
+  /* полоса длиннее экрана: классы для мягкого края */
+  const softEdge = (el) => { if (!el) return; let f = 0; const upd = () => { f = 0; const max = el.scrollWidth - el.clientWidth; el.classList.toggle('has-prev', max > 4 && el.scrollLeft > 6); el.classList.toggle('has-next', max > 4 && el.scrollLeft < max - 6); }; const ask = () => { f = f || requestAnimationFrame(upd); }; el.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); if (document.fonts) document.fonts.ready.then(ask); ask(); };
   const toc = $('.st-toc');
+  softEdge($('.st-toc__l'));
   const links = $$('[data-toc]');
   const targets = links.map((a) => document.getElementById(a.dataset.toc)).filter(Boolean);
   const progress = () => {

@@ -334,7 +334,7 @@ em.f-mak,em.f-ma,em.f-is{font-style:normal;font-weight:800}
 .vn-sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:-11px;width:28px;height:28px;translate:-50% 0;pointer-events:auto}
 .vn-sb__mark::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--navy)}
 .vn-sb__mark.is-read::after{background:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .vn-sb{left:auto;right:16px;top:50%;translate:0 -50%;width:10px;height:min(64dvh,560px)}
   .vn-sb__rail{inset:0;width:10px;height:auto;border-radius:10px;background:repeating-linear-gradient(180deg,rgba(11,29,81,.18) 0 6px,transparent 6px 12px)}
   .vn-sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%);border-radius:10px}
@@ -343,6 +343,17 @@ em.f-mak,em.f-ma,em.f-is{font-style:normal;font-weight:800}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* края: обороты карточек растут под текст, лента слов без движения стоит строками, подписи от 12px */
+.vn-fc{display:grid}
+.vn-fc .inr{display:grid;height:auto;min-width:0}
+.vn-fa{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.vn-blk small,.vn-kopts button small{font-size:12px}
+.vn-duo .vn-btn{background:var(--navy);color:#fff;box-shadow:none} /* был тёмный текст на синем */
+.vn-ghost{right:4px}
+.vn-mega{margin-bottom:.22em}
+.vn-mega .sig{bottom:-.95em}
+@media (min-width:900px){.vn-hgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.vn-mega{font-size:clamp(90px,10.4vw,122px)}}
+@media (prefers-reduced-motion:reduce){.vn-rbt{flex-wrap:wrap;width:auto;padding-right:16px}.vn-rbt [aria-hidden]{display:none}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1214,7 +1225,7 @@ addEventListener('DOMContentLoaded', () => {
     const bar = $('[data-scrollbar]'), rail = $('#sbRail'), lbl = $('#sbLbl');
     const secs = $$('[data-section]');
     const maxScroll = () => Math.max(1, D.documentElement.scrollHeight - innerHeight);
-    const vertical = () => matchMedia('(min-width: 768px)').matches;
+    const vertical = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = el('button', 'vn-sb__mark');
       b.type = 'button';

@@ -124,7 +124,7 @@ section[data-section]{position:relative;padding:60px 0}
 .pd-otog button.on{background:#fff;color:var(--ink)}
 .pd-orow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 8px;min-height:110px;align-content:center}
 .pd-tile{padding:10px 14px;border-radius:14px;font-weight:700;font-size:clamp(15px,4.2vw,22px);display:flex;flex-direction:column;gap:2px;align-items:center}
-.pd-tile small{font-weight:500;font-size:11px;opacity:.75}
+.pd-tile small{font-weight:500;font-size:12px;opacity:.75}
 .pd-tile.s{background:#fff;color:var(--ink)}.pd-tile.a{background:var(--violet)}.pd-tile.q{background:transparent;box-shadow:inset 0 0 0 2px var(--yellow);color:var(--yellow)}.pd-tile.d{background:var(--green);color:var(--ink)}.pd-tile.v{background:var(--orange)}
 .pd-onote{text-align:center;color:#C9CCD2;font-size:14px;min-height:2.8em}
 .pd-tile b{font-weight:inherit}
@@ -199,7 +199,7 @@ section[data-section]{position:relative;padding:60px 0}
 .pd-time{justify-self:start;background:#fff;border-radius:10px;padding:4px 10px;font-size:13px;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);position:relative;z-index:1}
 .pd-ev .tx{font-weight:700;font-size:15px}
 .pd-ev .tx small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
-.pd-ev .pill{display:inline-block;font-size:11px;font-weight:600;color:var(--orange);border:1px solid var(--orange);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.pd-ev .pill{display:inline-block;font-size:12px;font-weight:600;color:var(--orange);border:1px solid var(--orange);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 
 /* ---------- custom exercise ---------- */
 .pd-cx{padding:16px}
@@ -212,7 +212,7 @@ section[data-section]{position:relative;padding:60px 0}
 .pd-cxs.is-miss{border-style:solid;border-color:var(--ak-bad);background:var(--ak-bad-soft)}
 .pd-cxo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .pd-cxo button{min-height:52px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
-.pd-cxo button small{display:block;font-weight:400;font-size:11px;opacity:.7}
+.pd-cxo button small{display:block;font-weight:400;font-size:12px;opacity:.7}
 .pd-cxo button[disabled]{opacity:.4;cursor:default}
 .pd-cxst{min-height:1.5em;color:var(--mut);text-align:center;font-size:14px;margin-top:8px}
 
@@ -242,7 +242,7 @@ section[data-section]{position:relative;padding:60px 0}
 .pd-sb__mark{position:absolute;left:calc(var(--at,0) * 100%);top:50%;translate:-50% -50%;width:28px;height:28px}
 .pd-sb__mark::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
 .pd-sb__mark.is-read::after{background:var(--green);box-shadow:inset 0 0 0 2px var(--green-d)}
-@media(min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .pd-sb{left:auto;right:10px;top:50%;translate:0 -50%;width:30px;height:min(62dvh,540px)}
   .pd-sb__track{left:12px;right:auto;top:0;bottom:0;width:6px;height:auto}
   .pd-sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0) * 100%);background:repeating-linear-gradient(180deg,var(--green) 0 10px,var(--violet) 10px 20px)}
@@ -251,6 +251,14 @@ section[data-section]{position:relative;padding:60px 0}
 }
 .pd-spark{position:fixed;width:10px;height:10px;pointer-events:none;z-index:90}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* края: прощание меряется шириной карточки, GÖRÜŞÜRÜZ не рвётся и не налезает на год; DİYE в подвале целиком; лапа на полосе прокрутки не сплющена */
+.pd-thx{container-type:inline-size}
+.pd-big{font-size:min(10.2cqw,110px);line-height:1.08;overflow-wrap:normal}
+.pd-foot .huge{top:0;bottom:0;display:grid;place-items:center;font-size:clamp(84px,26vw,132px);line-height:1}
+.pd-sb__paw{max-width:none}
+.pd-h2{text-wrap:balance}
+.pd-glass{background:#fff}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -807,7 +815,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.pd-sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, H.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = D.createElement('button');
     b.type = 'button'; b.className = 'pd-sb__mark'; b.dataset.key = s.dataset.section;

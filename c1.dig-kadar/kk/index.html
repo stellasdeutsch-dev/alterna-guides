@@ -246,9 +246,11 @@ p { margin: 0; }
 .sb button.is-read span { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); color: #121a2e; border-color: transparent; }
 .sb button[aria-current="true"] span { transform: scale(1.25); border-color: var(--blue); color: #fff; }
 @media (min-width: 768px) {
-  .sb { left: auto; right: 16px; top: 50%; height: auto; width: 58px; transform: translateY(-50%); flex-direction: column; padding: 8px 6px; gap: 4px; border-radius: 16px; }
   .sb-rail { left: 50%; right: auto; top: 18px; bottom: 18px; width: 2px; height: auto; margin: 0 0 0 -1px; cursor: ns-resize; }
   .sb-fill { background: linear-gradient(180deg, var(--blue), var(--gold)); transform-origin: 50% 0; transform: scaleY(0); }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
+  .sb { left: auto; right: 16px; top: 50%; height: auto; width: 58px; transform: translateY(-50%); flex-direction: column; padding: 8px 6px; gap: 4px; border-radius: 16px; }
   .sb button { flex: none; width: 44px; height: 44px; margin: 0 auto; }
   .sb button span { width: 32px; height: 32px; font-size: 13px; line-height: 30px; }
 }
@@ -745,7 +747,7 @@ addEventListener('DOMContentLoaded', () => {
   const fill = $('.sb-fill', sb);
   const rail = $('.sb-rail', sb);
   const marks = $$('button[data-goto]', sb);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const go = (key) => {
     const el = sec(key);

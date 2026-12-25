@@ -300,15 +300,17 @@
   .lane__mark::after { content: ''; position: absolute; inset: 8px 7px 9px; border-radius: 50% 50% 42% 42%; background: #fff; box-shadow: inset 0 0 0 2px var(--navy); }
   .lane__mark.is-read::after { background: var(--grass); box-shadow: inset 0 0 0 2px var(--grass-d); }
   @media (min-width: 768px) {
+    .grid2 { grid-template-columns: 1fr 1fr; }
+    .vtable { grid-template-columns: repeat(4, 1fr); }
+    .sheet__grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .lane { left: auto; right: 8px; top: 50%; translate: 0 -50%; width: 36px; height: min(64dvh, 560px); }
     .lane__track { left: 16px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; background: repeating-linear-gradient(180deg, rgba(18, 63, 116, .45) 0 6px, rgba(18, 63, 116, .12) 6px 12px); }
     .lane__wake { right: 0; width: auto; bottom: auto; height: calc(var(--p, 0) * 100%); }
     .lane__boat { left: 50%; top: calc(var(--p, 0) * 100%); translate: -50% -50%; }
     .lane__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-    .grid2 { grid-template-columns: 1fr 1fr; }
-    .vtable { grid-template-columns: repeat(4, 1fr); }
-    .sheet__grid { grid-template-columns: repeat(4, 1fr); }
-  }
+}
   @media (min-width: 900px) {
     .hero { grid-template-columns: 1.05fr .95fr; align-items: center; }
     .finale { grid-template-columns: 1fr 1fr; }
@@ -1372,7 +1374,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('[data-lane-track]');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

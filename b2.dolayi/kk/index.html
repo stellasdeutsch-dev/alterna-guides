@@ -78,7 +78,7 @@ p{margin:0 0 12px}
 .cc-sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:-11px;width:28px;height:28px;margin-left:-14px;padding:0;border:0;background:none}
 .cc-sb__mark::after{content:"";position:absolute;left:11px;top:11px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
 .cc-sb__mark.is-read::after{background:var(--pink2)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .cc-sb{left:auto;right:14px;top:50%;translate:0 -50%;width:16px;height:min(62dvh,520px)}
   .cc-sb__track{left:5px;right:auto;width:5px;height:100%}
   .cc-sb__line{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
@@ -332,6 +332,24 @@ section[data-section]{scroll-margin-top:18px}
 }
 .cur-glass{position:fixed;left:0;top:0;width:44px;height:18px;margin:-9px 0 0 -22px;pointer-events:none;z-index:70;display:none}
 @media (hover:hover) and (pointer:fine){.cur-glass{display:block}}
+/* края: кружки маршрута и карточка diye держат размер (были строчными), подписи от 12px, лента новостей читается и без движения */
+.hl .ring,.diye .inr{display:block}
+.hl .ring{width:76px;height:76px}
+.mono,.btn,.card .f,.card .add,.lens-tabs button,.modes button,.regtabs button,.hl small,.ph-ppl button,.pst .f,.menu .it .d,.tv .tick{font-size:12px}
+.mono,.lens-tabs button,.modes button,.card .add{letter-spacing:.03em}
+.bar,.eb,.hero .meta{flex-wrap:wrap}
+.card .nm{flex-wrap:wrap;gap:2px 8px}
+.modes button{padding:6px 2px}
+.frames button{min-width:0}
+.trap .no s::after{content:none}
+.trap .no s{background:linear-gradient(var(--red) 0 0) 0 56%/calc(var(--s,0)*100%) 3px no-repeat} /* черта идёт по каждой строке фразы */
+.diye .front .t{padding-bottom:.28em}
+.tv svg text{font-size:11.5px}
+@media (max-width:400px){.frames{grid-template-columns:repeat(2,1fr)}.modes button{letter-spacing:0;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.tv .tick{white-space:normal}.tv .tick span{padding:0 10px;line-height:1.35}}
+/* края (kk): «Жаңалықтар» длиннее «новостей», колонка экрана не сжимается, строка эфира видна целиком */
+.duo>*{min-width:0}
+@media (min-width:760px){#s-news .disp{font-size:clamp(38px,5.4vw,48px)}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -993,7 +1011,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- posters wall: fan + bring to front ---------- */
   const posters = $$('#wall .pst');
   const fan = (front) => posters.forEach((p, i) => {
-    const k = i - (posters.length - 1) / 2, isF = p === front;
+    const k = (i - (posters.length - 1) / 2) * (innerWidth < 600 ? .5 : 1) /* на телефоне веер уже, чтобы подписи не уходили за край */, isF = p === front;
     const props = { rotation: isF ? 0 : k * 9, x: isF ? 0 : k * 26, y: isF ? -10 : Math.abs(k) * 6, zIndex: isF ? 10 : i, scale: isF ? 1.04 : 1 };
     if (G) G.to(p, { ...props, duration: .6, ease: 'back.out(1.6)' }); else { p.style.zIndex = props.zIndex; p.style.transform = `translateX(${props.x}px) rotate(${props.rotation}deg)`; }
   });
@@ -1075,7 +1093,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- scrollbar ---------- */
   const bar = $('[data-scrollbar]'), track = $('.cc-sb__track', bar), secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cc-sb__mark'; b.dataset.key = s.dataset.section;
     b.setAttribute('aria-label', 'Бөлімге: «' + ((s.querySelector('h1, h2') || {}).textContent || s.dataset.section).trim() + '»');

@@ -5,6 +5,24 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* язык интерфейса: <html lang>; русская строка служит ключом */
+  const EN = {
+    'Скрыть образец': "Hide the sample",
+    'Показать образец': "Show a sample answer",
+    'Напиши по-турецки': "Write in Turkish",
+    'Твой ответ': "Your answer",
+    'Сравнить с образцом': "Compare with the sample",
+    'Сравни со своим ответом': "Compare it with your answer",
+    'Попробуй написать сам, а пока образец:': "Try writing your own. Here is a sample for now:",
+    'Совпадать слово в слово не нужно: важно, чтобы мысль была та же.': "It does not have to match word for word. The idea is what counts.",
+    'Дальше': "Next",
+    'Результат': "Result",
+    'Все ответы написаны': "All answers written",
+    'Готово': "Done",
+    'Ещё раз': "Again",
+    '{0} из {1}': "{0} of {1}",
+  };
+  const T = (s, ...a) => ((document.documentElement.lang || 'ru').startsWith('en') ? EN[s] ?? s : s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = () => !!window.gsap && !reduce;
   const say = (t) => window.AlternaKit?.speak(t);
@@ -56,7 +74,7 @@
       const open = m.hidden;
       m.hidden = !open;
       b.setAttribute('aria-expanded', String(open));
-      b.textContent = open ? 'Скрыть образец' : 'Показать образец';
+      b.textContent = open ? T('Скрыть образец') : T('Показать образец');
       if (open) { say(m.dataset.say); if (anim()) gsap.from(m, { y: 8, opacity: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' }); }
     }));
     $$('[data-said]').forEach((c) => c.addEventListener('change', () => {
@@ -98,12 +116,12 @@
       ta.lang = 'tr';
       ta.spellcheck = false;
       ta.setAttribute('autocapitalize', 'sentences');
-      ta.placeholder = 'Напиши по-турецки';
-      lab.append(el('span', 'dy-free__hint', 'Твой ответ'), ta);
+      ta.placeholder = T('Напиши по-турецки');
+      lab.append(el('span', 'dy-free__hint', T('Твой ответ')), ta);
       body.append(lab);
       const fb = el('div', 'ak-feedback');
       fb.setAttribute('aria-live', 'polite');
-      const btn = el('button', 'ak-btn', 'Сравнить с образцом');
+      const btn = el('button', 'ak-btn', T('Сравнить с образцом'));
       btn.type = 'button';
       const foot = el('div', 'ak-ex__foot');
       foot.append(btn);
@@ -121,9 +139,9 @@
           const m = el('p', 'dy-free__model', it.model);
           m.lang = 'tr';
           m.dataset.say = it.model;
-          fb.replaceChildren(el('b', '', ok ? 'Сравни со своим ответом' : 'Попробуй написать сам, а пока образец:'), m, el('p', '', 'Совпадать слово в слово не нужно: важно, чтобы мысль была та же.'));
+          fb.replaceChildren(el('b', '', ok ? T('Сравни со своим ответом') : T('Попробуй написать сам, а пока образец:')), m, el('p', '', T('Совпадать слово в слово не нужно: важно, чтобы мысль была та же.')));
           if (anim()) gsap.from(fb, { y: 10, opacity: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' });
-          btn.textContent = i + 1 < items.length ? 'Дальше' : 'Результат';
+          btn.textContent = i + 1 < items.length ? T('Дальше') : T('Результат');
           btn.focus({ preventScroll: true });
         } else if (i + 1 < items.length) { i++; render(); $('.dy-free__in', root)?.focus({ preventScroll: true }); }
         else finish();
@@ -133,8 +151,8 @@
     const finish = () => {
       tracker('complete', { exerciseId: id, correct: filled, total: items.length, timeMs: Math.round(performance.now() - started) });
       const r = el('div', 'ak-result');
-      r.append(el('b', 'ak-result__score', `${filled} из ${items.length}`), el('span', '', filled === items.length ? 'Все ответы написаны' : 'Готово'));
-      const again = el('button', 'ak-btn ak-btn--ghost', 'Ещё раз');
+      r.append(el('b', 'ak-result__score', T('{0} из {1}', filled, items.length)), el('span', '', filled === items.length ? T('Все ответы написаны') : T('Готово')));
+      const again = el('button', 'ak-btn ak-btn--ghost', T('Ещё раз'));
       again.type = 'button';
       again.addEventListener('click', begin);
       const foot = el('div', 'ak-ex__foot');

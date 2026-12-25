@@ -108,20 +108,21 @@ button{font:inherit;color:inherit}
 .floors__fill{position:absolute;inset:0;background:var(--orange);transform-origin:50% 0;transform:scaleY(0)}
 .floors__marks{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:10px;bottom:10px}
 .floors__marks li{position:absolute;left:0;right:0;transform:translateY(-50%)}
-.floors__marks button{width:46px;height:26px;display:grid;place-items:center;border:0;background:none;cursor:pointer;font:600 10px var(--ak-font)}
+.floors__marks button{width:46px;height:26px;display:grid;place-items:center;border:0;background:none;cursor:pointer;padding:0;font:600 12px var(--ak-font)}
 .floors__marks b{display:grid;place-items:center;width:24px;height:18px;background:#fff;border:1px solid var(--ink);font-weight:600}
 .floors__marks button[data-read] b{background:var(--orange);border-color:var(--orange);color:#fff}
 .floors__marks button[aria-current=true] b{background:var(--ink);color:#fff}
 .floors__marks button span{position:absolute;right:54px;white-space:nowrap;padding:4px 8px;background:var(--ink);color:#fff;font-size:12px;font-weight:500;opacity:0;transform:translateX(6px);transition:.2s;pointer-events:none}
 .floors__marks button:hover span,.floors__marks button:focus-visible span{opacity:1;transform:none}
-@media (max-width:767.98px){
+@media (max-width:1279.98px){
   .floors{top:0;left:0;right:0;width:auto;height:44px;transform:none;border-width:0 0 1px}
   .floors__track{left:8px;right:8px;top:auto;bottom:0;width:auto;height:3px}
   .floors__fill{transform-origin:0 50%;transform:scaleX(0)}
   .floors__marks{display:flex;left:4px;right:4px;top:2px;bottom:5px}
   .floors__marks li{position:static;flex:1;transform:none}
   .floors__marks button{width:100%;height:36px}
-  .floors__marks b{width:22px;height:18px;font-size:9px}
+  .floors__marks b{width:min(22px,100%);height:20px;font-size:12px}
+  .floors__marks li{min-width:0}
   .floors__marks button span{display:none}
 }
 
@@ -189,7 +190,7 @@ button{font:inherit;color:inherit}
 .tk .good{display:none;color:var(--blue)}
 .tk[data-fixed] .good{display:block}
 .tk[data-fixed] .bad{display:none}
-.stamp{position:absolute;right:14px;top:46px;padding:3px 8px;border:2px solid var(--orange);color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.06em;transform:rotate(-8deg)}
+.stamp{position:absolute;right:14px;top:46px;padding:3px 8px;border:2px solid var(--orange);color:var(--orange);font-size:12px;font-weight:700;letter-spacing:.06em;transform:rotate(-8deg)}
 .tk[data-fixed] .stamp{border-color:var(--blue);color:var(--blue)}
 
 /* ---------- видео, практика, проверка ---------- */
@@ -233,6 +234,16 @@ button{font:inherit;color:inherit}
   .clock svg{width:52px;height:52px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* края: длинные заголовки и номера этажей помещаются на 320, заметка у видео читается строкой */
+.hd .ttl{min-width:0}
+html:not(.cine) :is(.or,.dark) .cam{height:44px}
+@media (min-width:1200px){.cine #s-story .view{background:#f6f5f2}.cine #s-story .layer{top:20%}} /* головы статуй и окно в кадре */
+.note{display:block;position:relative;min-height:44px;padding-left:58px}
+.note>svg{position:absolute;left:0;top:0}
+@media (max-width:429.98px){.ttl{font-size:clamp(26px,8.6vw,34px)}.hd{gap:6px}.num{font-size:13px}}
+/* шкала лежит полосой сверху: сцены начинаются под ней, поле справа ей больше не нужно */
+@media (min-width:768px) and (max-width:1279.98px){.stage{padding-top:64px}.cine .stage{padding-top:58px}.stage__head,.band{padding-right:0}}
+@media (min-width:1280px){.traps,.lab{padding-right:84px}}
 </style>
 </head>
 <body>
@@ -693,7 +704,7 @@ addEventListener('DOMContentLoaded', () => {
     b.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><span>${names[s.dataset.section] || ''}</span>`;
     b.setAttribute('aria-label', names[s.dataset.section] || s.dataset.section);
     b.addEventListener('click', () => {
-      const y = s.getBoundingClientRect().top + scrollY - (innerWidth < 768 ? 50 : 0);
+      const y = s.getBoundingClientRect().top + scrollY - (innerWidth < 1280 ? 50 : 0);
       scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
     li.appendChild(b);
@@ -704,13 +715,13 @@ addEventListener('DOMContentLoaded', () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     markBtns.forEach((b, i) => {
       const top = sections[i].getBoundingClientRect().top + scrollY;
-      b.parentElement.style.top = innerWidth >= 768 ? `${Math.min(100, Math.max(0, (top / Math.max(1, max)) * 100))}%` : '';
+      b.parentElement.style.top = innerWidth >= 1280 ? `${Math.min(100, Math.max(0, (top / Math.max(1, max)) * 100))}%` : '';
     });
   };
   const paintNav = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    fill.style.transform = innerWidth >= 768 ? `scaleY(${p})` : `scaleX(${p})`;
+    fill.style.transform = innerWidth >= 1280 ? `scaleY(${p})` : `scaleX(${p})`;
     let cur = 0;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.5) cur = i; });
     markBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === cur)));
@@ -724,7 +735,7 @@ addEventListener('DOMContentLoaded', () => {
   let dragging = false;
   const dragTo = (ev) => {
     const r = track.getBoundingClientRect();
-    const p = innerWidth >= 768 ? (ev.clientY - r.top) / r.height : (ev.clientX - r.left) / r.width;
+    const p = innerWidth >= 1280 ? (ev.clientY - r.top) / r.height : (ev.clientX - r.left) / r.width;
     scrollTo(0, Math.min(1, Math.max(0, p)) * (document.documentElement.scrollHeight - innerHeight));
   };
   track.addEventListener('pointerdown', (ev) => { dragging = true; track.setPointerCapture(ev.pointerId); dragTo(ev); });
@@ -1000,7 +1011,6 @@ addEventListener('DOMContentLoaded', () => {
     t1.to($('.l-far', s1), { xPercent: -3, duration: 10 }, 0)
       .to($('.l-mid', s1), { xPercent: desk ? -10 : -6, duration: 10 }, 0)
       .from($('.selim', s1), { x: -200, opacity: 0, duration: 0.8 }, 0.6)
-      .from($('.dasha', s1), { x: 200, opacity: 0, duration: 0.8 }, 0.8)
       .to($('.cam', s1), { scale: desk ? 1.45 : 1.3, transformOrigin: '50% 80%', duration: 1.4, ease: 'power2.inOut' }, 1.8)
       .to($('.selim', s1), { x: -500, opacity: 0, duration: 1 }, 3.8)
       .to($('.cam', s1), { scale: 1, duration: 1.4, ease: 'power2.inOut' }, 4)
@@ -1013,6 +1023,8 @@ addEventListener('DOMContentLoaded', () => {
       .from($('.act', s1), { y: 40, opacity: 0, duration: 0.6 }, 9.2)
       .to($('.cam', s1), { yPercent: desk ? 0 : -18, duration: 0.6 }, 9.1)
       .to({}, { duration: 1.4 }, 9.8);
+    /* Даша входит в зал сразу, ещё до прокрутки: первый кадр не пустой */
+    if (scrollY < 40) G.from($('.dasha', s1), { x: 260, opacity: 0, duration: 1.5, ease: 'power2.out' });
     subsIn(t1, s1, [0.2, 1.4, 2.6, 4.2, 5.8, 8.2]);
 
     /* 02 — браслет: из полос портрета собирается слово */
@@ -1022,10 +1034,10 @@ addEventListener('DOMContentLoaded', () => {
       .to($('.eyes', s2), { y: -80, duration: 10 }, 0)
       .from($('.g-guess .act', s2), { y: 80, opacity: 0, duration: 0.6 }, 0.8)
       .to($('.g-guess', s2), { y: -80, opacity: 0, duration: 0.5 }, 2.6)
-      .from($$('.g-strips .strip', s2), { xPercent: (i) => (i % 2 ? 110 : -110), stagger: 0.25, duration: 0.7, ease: 'power3.out' }, 2.8)
+      .from($$('.g-strips .strip', s2), { xPercent: (i) => (i % 2 ? 110 : -110), opacity: 0, stagger: 0.25, duration: 0.7, ease: 'power3.out' }, 2.8)
       .to($$('.g-strips .strip', s2), { scale: 1.04, stagger: 0.1, yoyo: true, repeat: 1, duration: 0.3 }, 4.2)
       .to($('.g-strips', s2), { scale: 0.75, y: desk ? -90 : -110, opacity: 0, duration: 0.6 }, 5.6)
-      .from($$('.wb', s2), { x: (i) => (i ? 400 : -400), rotation: (i) => (i ? 3 : -3), duration: 0.8, stagger: 0.2, ease: 'power3.out' }, 6)
+      .from($$('.wb', s2), { x: (i) => (i ? 400 : -400), rotation: (i) => (i ? 3 : -3), opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out' }, 6)
       .from($$('.wb__main .scr', s2), { y: 30, opacity: 0, stagger: 0.2, duration: 0.5, ease: 'back.out(2)' }, 6.8)
       .from($('.act', s2), { y: 40, opacity: 0, duration: 0.6 }, 8.4)
       .to($('.g-bands', s2), { y: desk ? 0 : -120, duration: 0.6 }, 8.3)

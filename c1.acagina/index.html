@@ -317,7 +317,7 @@ p { margin: 0 0 12px; }
 .po-flip__f, .po-flip__b { position: absolute; inset: 0; display: grid; align-content: space-between; gap: 6px; padding: 14px; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow); }
 .po-flip__b { transform: rotateY(180deg); background: #fff; border: 1px solid var(--line); }
 .po-flip__ic { width: 46px; height: 46px; }
-.po-flip__tr { font-weight: 600; font-size: 16px; line-height: 1.22; overflow-wrap: anywhere; }
+.po-flip__tr { font-weight: 600; font-size: clamp(14px, 4.4vw, 16px); /* arayacaklarına целиком на 320 */ line-height: 1.22; overflow-wrap: anywhere; }
 .po-flip__hint { font-size: 12px; font-weight: 600; opacity: .7; }
 .po-flip__ru { font-weight: 500; font-size: 15px; color: var(--muted); }
 
@@ -371,7 +371,7 @@ p { margin: 0 0 12px; }
 .po-poster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
 .po-pc { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 24px; min-height: 132px; box-shadow: var(--shadow); cursor: pointer; }
 .po-pc b { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
-.po-pc span { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.po-pc span { font-weight: 600; font-size: clamp(14px, 4.4vw, 16px); overflow-wrap: anywhere; }
 .po-pc small { font-size: 13px; opacity: .8; }
 .po-pc--title { grid-column: 1 / -1; position: relative; min-height: 180px; background: linear-gradient(160deg, #fff4ec, #ffd9c7); overflow: hidden; align-content: center; }
 .po-pc__big { font-size: clamp(36px, 10vw, 76px) !important; line-height: .95; letter-spacing: -.055em; font-weight: 650 !important; color: var(--orange); }
@@ -417,7 +417,7 @@ p { margin: 0 0 12px; }
 .po-sb__thumb { position: absolute; top: 2px; left: clamp(14px, calc(var(--p, 0) * 100%), calc(100% - 14px)); translate: -50% 0; width: 26px; height: 28px; pointer-events: none; }
 .po-sb__thumb svg { width: 100%; height: 100%; overflow: visible; }
 .po-sb__mark { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
   .po-sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 30px; height: min(64dvh, 560px); }
   .po-sb__track { left: 13px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; border-radius: 4px; background: #f1e6dd; }
   .po-sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 4px; }
@@ -1854,7 +1854,7 @@ addEventListener('DOMContentLoaded', () => {
   const thumbUse = $('.po-sb__thumb use');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const marks = secs.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button';

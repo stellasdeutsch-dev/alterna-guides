@@ -325,7 +325,7 @@ p [lang="tr"],li [lang="tr"],small [lang="tr"]{font-weight:700}
 .v-sb__mark{position:absolute;left:calc(var(--at,0) * 100%);top:50%;translate:-50% -50%;width:28px;height:28px;padding:0;border:0;background:none}
 .v-sb__mark::after{content:'';position:absolute;left:12px;top:7px;width:4px;height:14px;border-radius:2px;background:var(--ink)}
 .v-sb__mark.is-read::after{background:var(--or)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .v-sb{left:auto;right:10px;top:50%;translate:0 -50%;width:34px;height:min(62dvh,540px)}
   .v-sb__track{left:13px;right:auto;top:0;bottom:0;width:8px;height:auto;background:repeating-linear-gradient(180deg,rgba(14,14,14,.28) 0 1px,transparent 1px 6px)}
   .v-sb__fill{left:0;right:0;top:0;bottom:auto;width:auto;height:calc(var(--p,0) * 100%);background:repeating-linear-gradient(180deg,var(--or) 0 1px,transparent 1px 6px),rgba(238,78,18,.18)}
@@ -348,6 +348,30 @@ p [lang="tr"],li [lang="tr"],small [lang="tr"]{font-weight:700}
 
 @media (min-width:1024px){.v-sec{padding:104px 0 92px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== края и движение, 12.2026 ===== */
+.v-out__w,.v-kdw{word-break:normal} .v-out__w{font-size:clamp(20px,6.6vw,44px)} /* слово не рвётся посередине */
+.v-kdrow{grid-template-columns:minmax(0,1fr)} .v-kdw>*{max-width:100%;white-space:normal}
+.v-kdw{font-size:clamp(20px,6.4vw,46px)}
+.v-ru,.v-out__ru,.v-person,.v-cxru,.v-cxst{margin-inline:auto} /* подписи стоят под фразой, а не левее */
+.v-darkbg{overflow:hidden}
+.v-tabs{flex-wrap:wrap;overflow:visible}
+.v-tags,.v-rlab,.v-bin small,.v-stats small,.v-flip small,.v-opt>small,.v-talk .who,.v-trap__top small,.v-trap__foot,.v-final .lbl,.v-kdrow>small{font-size:12px}
+.v-thumb{aspect-ratio:1/1.3;background:#9E2A05} /* подпись под рисунком, а не на нём */
+.v-thumb:nth-child(2){background:#111} .v-thumb:nth-child(3){background:#cfcdc6;color:#0E0E0E}
+.v-thumb svg{inset:22px 0 auto;height:auto} .v-thumb span{font-size:12px;line-height:1;letter-spacing:0;left:7px;right:4px;top:6px} .v-thumb small{font-size:12px;line-height:1.15;left:7px;right:4px;bottom:6px;opacity:1}
+.v-place:nth-child(2) small{color:#0E0E0E}
+@media (max-width:899px){ /* секундомер рядом со студией, слово GELELİ открыто */
+  .v-watch{left:auto;right:0;translate:0;top:calc(74px + max(78px,24vw));width:min(42vw,300px);animation-name:vWatchM}
+  @keyframes vWatchM{from{translate:0 30%;scale:.7}}
+  .v-hero__grid{margin-top:34px} .v-hero__grid>:first-child{min-height:min(40vw,250px)}
+}
+@media (min-width:600px) and (max-width:899px){.v-thumb{aspect-ratio:1/1}}
+@media (min-width:768px) and (max-width:1240px){.v-wrap{padding-right:64px} .v-word{font-size:clamp(78px,22.4vw,240px)}}
+@media (min-width:900px) and (max-width:1240px){.v-thumbs{grid-template-columns:1fr 1fr}} /* шкала не лежит на карточках */
+@media (min-width:900px) and (max-width:1100px){.v-hero__grid{grid-template-columns:1fr 336px 1fr} .v-studio{font-size:36px}} /* карточки шире, GÖRMEYELİ целиком */
+@media (max-width: 1279.98px) {
+  .v-sb__tc{font-size:12px;left:clamp(22px,calc(var(--p,0) * 100%),calc(100% - 22px))}
+}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1116,7 +1140,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.v-sb__track', bar), tc = $('.v-sb__tc', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'v-sb__mark'; b.dataset.key = s.dataset.section;
     b.setAttribute('aria-label', `«${(s.querySelector('h1, h2') || {}).textContent || s.dataset.section}» бөліміне`);

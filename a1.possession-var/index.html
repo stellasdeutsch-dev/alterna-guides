@@ -104,6 +104,7 @@ section.dark{padding-bottom:clamp(56px,10vw,100px)}
 .counter b{display:block;font:800 clamp(36px,10vw,58px)/1 var(--disp);color:var(--red)}
 .counter span{font-size:12px;color:var(--muted);font-weight:600}
 .hero .ring{position:absolute;right:2%;top:14%;color:var(--ink)}
+main{overflow-x:clip}/* наклонные ленты и флаеры не растягивают страницу */
 .marq{overflow:hidden;margin:clamp(40px,8vw,80px) -16px 0;background:var(--black);color:#fff;transform:rotate(-2deg)}
 .marq__in{display:flex;gap:30px;width:max-content;white-space:nowrap;padding:12px 0;font:800 clamp(26px,7vw,52px)/1 var(--disp);text-transform:uppercase}
 .marq__in span:nth-child(3n){color:var(--red)}
@@ -222,11 +223,11 @@ section.dark{padding-bottom:clamp(56px,10vw,100px)}
 .line.lit{border-color:var(--red)}
 /* стена чеков */
 .receipts{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;perspective:1100px}
-.rc{position:relative;min-height:130px;border:0;padding:0;background:none;cursor:pointer;text-align:left}
+.rc{container-type:inline-size;position:relative;min-height:130px;border:0;padding:0;background:none;cursor:pointer;text-align:left}
 .rc__in{position:absolute;inset:0;transform-style:preserve-3d}
 .rc__f,.rc__b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;display:grid;align-content:space-between;box-shadow:0 14px 30px rgba(0,0,0,.14)}
 .rc__f{background:#fff}
-.rc__f .tr{font-size:clamp(17px,4.6vw,22px);line-height:1.1}
+.rc__f .tr{font-size:min(clamp(17px,4.6vw,22px),calc((100cqi - 28px)/7.4)); /* Pasaportunuz целиком в чеке любой ширины */line-height:1.1}
 .rc__f small{font:700 12px/1 var(--body);color:var(--muted)}
 .rc__f .sum{font:800 26px/1 var(--disp);color:#16924a}
 .rc.no .rc__f .sum{color:var(--red)}
@@ -261,7 +262,7 @@ section.dark{padding-bottom:clamp(56px,10vw,100px)}
 .trap .good{font:800 clamp(24px,6.4vw,34px)/1 var(--disp);color:#16924a;text-transform:none}
 .trap:not(.fixed) .good{visibility:hidden}
 .trap p{margin:0;color:#444;font-size:.95em}
-.trap .tag{justify-self:start;font:700 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.trap .tag{justify-self:start;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 /* видео */
 .vid{padding:clamp(16px,4vw,26px)}
 /* шпаргалка */
@@ -306,7 +307,7 @@ main>*{position:relative;z-index:1}
 .sb__can{top:calc(var(--p,0)*100%);left:auto;right:22px;translate:0 -50%;width:26px;height:26px}
 .sb__mark{left:50%;top:calc(var(--at,0)*100%);translate:-50% -50%}
 }
-@media (min-width:1024px){main{padding-right:64px}}
+@media (min-width:768px){main{padding-right:64px}} /* шкала справа не лежит на словах и с 768 */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* kit */
 .ak-ex{border:0;box-shadow:0 1px 0 rgba(0,0,0,.05)}
@@ -328,6 +329,8 @@ main>*{position:relative;z-index:1}
 .stage.card{overflow:visible}
 .flyers{position:absolute;inset:0;z-index:-1;pointer-events:none;perspective:900px}
 .fly{position:absolute;width:clamp(120px,26vw,200px);height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.18))}
+@media (max-width:1099px){.flyers{display:none}}/* на узком экране флаеры ложились на текст и кнопку */
+@media (prefers-reduced-motion:reduce){[data-hyok]{transform-box:view-box;transform-origin:0 0}}
 .owners{display:flex;justify-content:center;gap:clamp(4px,2vw,14px);margin-bottom:12px}
 .owners svg{width:clamp(58px,15vw,96px);height:auto}
 .ring--side{position:absolute;right:0;top:40px;width:clamp(80px,20vw,110px);height:auto;color:var(--ink);z-index:2}

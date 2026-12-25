@@ -54,7 +54,7 @@
   button { font: inherit; color: inherit; }
   .ab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 20px; }
   .ab-num { font: 500 14px/1 var(--display); letter-spacing: .05em; }
-  .ab-lbl { font: 600 11px/1.35 var(--ak-font); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
+  .ab-lbl { font: 600 12px/1.35 var(--ak-font); text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
   .ab-kicker { font-size: 18px; line-height: 1.5; color: var(--ink2); }
   .tr { font-weight: 700; }
   [data-say] { cursor: pointer; }
@@ -97,14 +97,14 @@
   .ab-hero { margin: 0 -16px; padding: 0; max-width: none; min-height: min(100svh, 900px); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
   .ab-hero__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ab-hero__in { position: relative; padding: 64px 16px 124px; max-width: 760px; margin: 0 auto; width: 100%; }
-  .ab-hero h1 { font-size: clamp(40px, 8.6vw, 104px); color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+  .ab-hero h1 { font-size: clamp(40px, 8.6vw, 84px); color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
   .ab-ln { display: block; overflow: hidden; padding-bottom: .04em; }
   .ab-ln > span { display: inline-block; animation: abUp 1s var(--ease) both; }
   .ab-ln:nth-child(2) > span { animation-delay: .12s; }
   .ab-ln:nth-child(3) > span { animation-delay: .24s; }
   @keyframes abUp { from { transform: translateY(105%) rotate(4deg); } to { transform: none; } }
   .ab-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
-  .ab-tags span { font: 600 11px/1 var(--ak-font); letter-spacing: .06em; text-transform: uppercase; background: var(--paper2); padding: 6px 8px; }
+  .ab-tags span { font: 600 12px/1 var(--ak-font); letter-spacing: .06em; text-transform: uppercase; background: var(--paper2); padding: 6px 8px; }
   .ab-hero__sub { color: #fff; font-size: 17px; max-width: 34ch; margin-top: 14px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
 
   /* история */
@@ -246,7 +246,7 @@
   .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: -12px; translate: -50% 0; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .sb__mark::after { content: ""; position: absolute; left: 10px; top: 10px; width: 8px; height: 8px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); transform: rotate(45deg); }
   .sb__mark.is-read::after { background: var(--y); }
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 30px; height: min(62dvh, 540px); }
     .sb__track { left: 0; right: 0; top: 0; bottom: 0; height: auto; width: 30px; }
     .sb__track::before { left: 13px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
@@ -254,10 +254,22 @@
     .sb__man { left: 6px; top: auto; bottom: clamp(0px, calc(var(--p, 0) * 100% - 11px), calc(100% - 22px)); translate: 0 0; }
     .sb__flag { right: auto; left: 15px; top: -18px; }
     .sb__mark { left: 1px; top: auto; bottom: calc(var(--at, 0) * 100%); translate: 0 50%; }
-  }
+}
 
   .ab-rv { will-change: transform; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  /* края: первый кадр во всю ширину окна, жёлтая плашка не ложится на строку выше, формы целиком на 320 */
+  section:has(> .ab-hero) { padding-top: 0; }
+  .ab-hero { margin: 0 calc(50% - 50vw) 40px; }
+  .ab-hero__in { max-width: 1240px; }
+  h2 { line-height: 1.16; }
+  .ab-ln { padding: .16em 0; margin: -.16em 0; }
+  @media (min-width: 768px) { .ab-hero__in { padding-left: 48px; padding-right: 64px; padding-bottom: 88px; } }
+  @media (max-width: 419.98px) {
+    .ab-table button, .ab-conj button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+    .ab-table button b { font-size: 18px; overflow-wrap: normal; }
+    .ab-conj button span:last-child { overflow-wrap: normal; }
+  }
 </style>
 </head>
 <body>
@@ -898,7 +910,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

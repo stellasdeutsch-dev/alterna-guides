@@ -60,7 +60,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 400 var(--ak-text)/1.6 var(--ak-font); overflow-x: clip; }
-main { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+main { padding-bottom: calc(80px + env(safe-area-inset-bottom)); overflow-x: clip; } /* края: наклонные ленты шире экрана больше не дают прокрутку вбок */
 button { font: inherit; color: inherit; }
 svg { max-width: 100%; }
 ::selection { background: var(--lime); color: var(--wine); }
@@ -459,7 +459,7 @@ a-exercise, a-quiz { display: block; margin-top: 18px; }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 2px var(--wine); }
 .sb__mark.is-read::after { background: var(--lime); }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 40px; height: min(64dvh, 560px); }
   .sb__track { left: 17px; right: auto; top: 0; bottom: 0; width: 6px; height: auto; }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); background: repeating-linear-gradient(180deg, var(--wine) 0 10px, var(--tomato) 10px 20px); }
@@ -492,7 +492,8 @@ a-exercise, a-quiz { display: block; margin-top: 18px; }
 @media (min-width: 900px) { .pics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pic { display: grid; gap: 4px; padding: 0 0 12px; border: 0; border-radius: 20px; overflow: hidden; background: var(--cream); color: var(--wine); text-align: left; cursor: pointer; }
 .pic svg { width: 100%; display: block; aspect-ratio: 4 / 3; }
-.pic__tr { padding: 0 12px; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: 16px; line-height: 1.2; }
+.pic__tr { padding: 0 12px; font-family: var(--serif); font-style: italic; font-weight: 800; font-size: 16px; line-height: 1.2; min-width: 0; }
+@media (max-width: 359px) { .pics { gap: 8px; } .pic { grid-template-columns: minmax(0, 1fr); } .pic__tr, .pic__ru { padding: 0 8px; } .pic__tr { font-size: 14px; } } /* края: длинное göndermeseydim целиком на узком телефоне */
 .pic__ru { padding: 0 12px; font-size: 13px; color: var(--muted); }
 /* матрица */
 .matrix { margin-top: 30px; }
@@ -524,6 +525,30 @@ a-exercise, a-quiz { display: block; margin-top: 18px; }
 .amap__tr { font-family: var(--serif); font-style: italic; font-weight: 850; font-size: clamp(19px, 5vw, 26px); margin: 0 0 4px; cursor: pointer; }
 .mside--ru { color: var(--cream); }
 .mside--ru .big { color: var(--cream); }
+/* === края A8 === */
+.explode__svg { overflow: visible; }
+.mside--tr { background: #fffaf0; box-shadow: var(--shadow); } /* карточка не сливается с фоном */
+.slap__big { font-size: clamp(25px, 8vw, 84px); } /* самая длинная фраза целиком внутри стены */
+.receipt__tear, .flip__fn, .till__opt small { font-size: 12px; }
+.amap__lbl text { paint-order: stroke; stroke: #fdefd6; stroke-width: 5px; stroke-linejoin: round; }
+@media (max-width: 599px) {
+  .receipt { margin: 0 10px; }
+  .till__opts { grid-template-columns: minmax(0, 1fr); }
+  .till__opt { min-height: 48px; font-size: 18px; }
+  .explode__svg [data-exlab] text { font-size: 22px; }
+  .explode__svg [data-exlab] text:nth-child(odd) { translate: 0 -7px; }
+  .tl__btns .chip { padding: 6px 4px; font-size: 15px; }
+  .tl__svg text { font-size: 26px; }
+  .road text { font-size: 24px; }
+  .flow__src rect { width: 300px; }
+  .flow__svg text { font-size: 23px; }
+  .tree svg text { font-size: 18px; }
+  .amap__lbl text { font-size: 24.5px; }
+  .apin text { font-size: 24px; transform: translateY(3px); }
+  .cafe__art text { font-size: 20px; }
+}
+@media (max-width: 379px) { .tl__btns .chip { font-size: 13px; padding: 6px 2px; } }
+/* === /края A8 === */
 </style>
 </head>
 <body>
@@ -856,8 +881,8 @@ a-exercise, a-quiz { display: block; margin-top: 18px; }
         <path d="M40 300C120 240 160 200 260 180" fill="none" stroke="#3f0911" stroke-width="34" stroke-linecap="round"/>
         <path id="roadReal" d="M260 180C360 160 420 210 480 290" fill="none" stroke="#3f0911" stroke-width="34" stroke-linecap="round"/>
         <path id="roadDream" d="M260 180C330 140 380 70 470 40" fill="none" stroke="#dbe86a" stroke-width="30" stroke-linecap="round" stroke-dasharray="14 12" data-dream/>
-        <text x="420" y="306" font-family="Rubik,sans-serif" font-size="15" font-weight="700" fill="#e8c9ad">было</text>
-        <text x="410" y="28" font-family="Rubik,sans-serif" font-size="15" font-weight="700" fill="#dbe86a">могло быть</text>
+        <text x="440" y="304" text-anchor="end" font-family="Rubik,sans-serif" font-size="15" font-weight="700" fill="#e8c9ad">было</text>
+        <text x="396" y="36" text-anchor="end" font-family="Rubik,sans-serif" font-size="15" font-weight="700" fill="#dbe86a">могло быть</text>
         <g data-car><rect x="-18" y="-11" width="36" height="22" rx="7" fill="#f0573f"/><rect x="-10" y="-8" width="20" height="8" rx="2" fill="#aac6ec"/></g>
       </svg>
       <div class="pairs" role="group" aria-label="Пары" data-pairs></div>
@@ -998,7 +1023,7 @@ a-exercise, a-quiz { display: block; margin-top: 18px; }
         <g data-plane><path d="M690 70l40-6-6 6 22 2-4 6-20-2-10 10h-8l6-10-20-2z" fill="#5c0f1a"/></g>
         <g data-fall><path d="M560 120v40" stroke="#aac6ec" stroke-width="10" stroke-linecap="round"/></g>
         <g data-boat><path d="M300 296h40l-8 10h-24z" fill="#f0573f"/><path d="M318 296v-22l14 18z" fill="#fff"/></g>
-        <g font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#5c0f1a" lang="tr"><text x="440" y="262">Kaleiçi</text><text x="110" y="290">Konyaaltı</text><text x="580" y="110">Düden Şelalesi</text><text x="410" y="170">Hadrian Kapısı</text><text x="650" y="110">Havalimanı</text></g>
+        <g class="amap__lbl" font-family="Rubik,sans-serif" font-size="18" font-weight="800" fill="#5c0f1a" lang="tr"><text x="448" y="260">Kaleiçi</text><text x="62" y="322">Konyaaltı</text><text x="560" y="218" text-anchor="middle">Düden Şelalesi</text><text x="360" y="168" text-anchor="end">Hadrian Kapısı</text><text x="742" y="163" text-anchor="end">Havalimanı</text></g>
         <g class="apin" data-apin="0" tabindex="0" role="button" aria-label="Калеичи"><circle cx="420" cy="250" r="20" fill="#5c0f1a"/><text x="420" y="256" text-anchor="middle" font-size="16" font-weight="900" fill="#dbe86a">1</text></g>
         <g class="apin" data-apin="1" tabindex="0" role="button" aria-label="Коньяалты"><circle cx="90" cy="270" r="20" fill="#f0573f"/><text x="90" y="276" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">2</text></g>
         <g class="apin" data-apin="2" tabindex="0" role="button" aria-label="Водопад Дюден"><circle cx="560" cy="170" r="20" fill="#aac6ec" stroke="#5c0f1a" stroke-width="3"/><text x="560" y="176" text-anchor="middle" font-size="16" font-weight="900" fill="#5c0f1a">3</text></g>
@@ -1510,7 +1535,7 @@ addEventListener('DOMContentLoaded', () => {
     tl.fromTo('[data-receipt]', { y: -60, rotation: -8 }, { y: 0, rotation: -2, duration: 0.6, ease: 'back.out(1.6)' })
       .fromTo('.receipt__big', { scale: 0.3, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'elastic.out(1, .45)' }, 0.3)
       .fromTo('[data-receipt-lines] li', { x: -30, rotationX: -90, transformOrigin: '50% 0' }, { x: 0, rotationX: 0, duration: 0.35, ease: 'power2.out', stagger: 0.28 }, 0.5)
-      .fromTo('.receipt__total', { scale: 1.4 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '+=0.1');
+      .fromTo('.receipt__total', { scale: 1.08 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '+=0.1');
   }
   $('[data-print]').addEventListener('click', printReceipt);
   $('.receipt__tear').addEventListener('click', () => {
@@ -1854,7 +1879,7 @@ addEventListener('DOMContentLoaded', () => {
     $$('.flip', gal).forEach((card) => { const hide = f !== 'all' && card.dataset.c !== f; card.classList.toggle('is-hidden', hide); if (!hide) shown.push(card); });
     if (A) { gsap.fromTo(shown, { scale: 2, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.55, ease: 'elastic.out(1, .5)', stagger: 0.04 }); ScrollTrigger.refresh(); }
   }));
-  if (A) ScrollTrigger.batch('.flip', { start: 'top 92%', once: true, onEnter: (els) => gsap.from(els, { scale: 2.2, rotation: (i) => (i % 2 ? 40 : -40), duration: 0.6, ease: 'elastic.out(1, .55)', stagger: 0.06 }) });
+  if (A) ScrollTrigger.batch('.flip', { start: 'top 92%', once: true, onEnter: (els) => gsap.from(els, { scale: 1.18, rotation: (i) => (i % 2 ? 14 : -14), duration: 0.6, ease: 'elastic.out(1, .55)', stagger: 0.06 }) });
 
   /* ===================== 15. ЛАБОРАТОРИЯ ===================== */
   const REG = [
@@ -2186,6 +2211,20 @@ addEventListener('DOMContentLoaded', () => {
 
 
   /* ===================== КАРТИНКИ И ДИАГРАММЫ ===================== */
+  /* края: на телефоне рисунки обрезаны по делу, чтобы подписи читались */
+  {
+    const phone = matchMedia('(max-width: 599px)');
+    const fitArt = () => {
+      const on = phone.matches;
+      $('[data-explode]').setAttribute('viewBox', on ? '84 96 592 316' : '0 0 640 420');
+      $('[data-amap]').setAttribute('viewBox', on ? '40 50 720 350' : '0 0 800 400');
+      $$('[data-fsrc] text').forEach((t) => t.setAttribute('x', on ? 160 : 110));
+      $$('[data-flinks] path').forEach((p) => p.setAttribute('d', p.getAttribute('d').replace(/^M\d+/, on ? 'M310' : 'M210').replace(/C\d+/, on ? 'C370' : 'C320')));
+    };
+    fitArt();
+    phone.addEventListener('change', fitArt);
+  }
+
   /* E. торт в разрезе: слои разъезжаются по скроллу */
   {
     const L = $$('[data-ex]');
@@ -2231,7 +2270,7 @@ addEventListener('DOMContentLoaded', () => {
     }
     cellsM.forEach((c, i) => c.addEventListener('click', () => mx(i)));
     mx(2);
-    if (A) gsap.from(cellsM, { scale: 0.5, rotation: (i) => [-6, 6, 6, -6][i], duration: 0.7, ease: 'back.out(2)', stagger: 0.1, scrollTrigger: { trigger: '.mx', start: 'top 85%', once: true } });
+    if (A) gsap.fromTo(cellsM, { scale: 0.5, rotation: (i) => [-6, 6, 6, -6][i] }, { scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(2)', stagger: 0.1, scrollTrigger: { trigger: '.mx', start: 'top 85%', once: true } });
   }
 
   /* H. схема потоков: точки бегут по связям */
@@ -2312,7 +2351,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

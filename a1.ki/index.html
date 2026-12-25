@@ -22,7 +22,7 @@
 --g:#3cf23f;--g2:#1cb52f;--vi:#8b5cf6;--pk:#ff4fa3;--cy:#4fe3ff;--or:#ff8a3d;
 --disp:'Unb','Onest',system-ui,sans-serif;--body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
 --ak-bg:#151815;--ak-surface:#1f231f;--ak-ink:#f2f0ea;--ak-muted:#a2a39a;--ak-line:#323832;--ak-accent:#3cf23f;--ak-accent-ink:#051005;--ak-accent-soft:rgba(60,242,63,.15);
---ak-good:#5ff58e;--ak-good-soft:rgba(95,245,142,.14);--ak-bad:#ff5d78;--ak-bad-soft:rgba(255,93,120,.15);--ak-radius:18px;--ak-radius-sm:12px;
+--ak-good:#5ff58e;--ak-answer-ink: #fff; --ak-good-soft:rgba(95,245,142,.14);--ak-bad:#ff5d78;--ak-bad-soft:rgba(255,93,120,.15);--ak-radius:18px;--ak-radius-sm:12px;
 --ak-font:var(--body);--ak-font-display:var(--disp);
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 --crease:linear-gradient(118deg,transparent 0 31%,rgba(0,0,0,.07) 31.2%,rgba(255,255,255,.35) 31.6%,transparent 32.4%),linear-gradient(62deg,transparent 0 58%,rgba(0,0,0,.06) 58.2%,rgba(255,255,255,.3) 58.6%,transparent 59.6%),linear-gradient(168deg,transparent 0 74%,rgba(0,0,0,.05) 74.3%,transparent 75.4%),radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.35),transparent 60%),radial-gradient(90% 80% at 90% 100%,rgba(0,0,0,.14),transparent 60%);
@@ -300,7 +300,7 @@ main>*{position:relative;z-index:1}
 .sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:-11px;width:28px;height:28px;translate:-50% 0;padding:0;border:0;background:none;cursor:pointer}
 .sb__mark::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;translate:-50% -50%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px #6b716b}
 .sb__mark.is-read::after{background:var(--g);box-shadow:0 0 0 2px var(--g)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
 .sb{left:auto;right:18px;top:50%;translate:0 -50%;width:40px;height:min(64dvh,560px)}
 .sb__track{left:50%;right:auto;width:4px;height:100%;translate:-50% 0;background:repeating-linear-gradient(180deg,#3a3f3a 0 6px,#2a2e2a 6px 10px);border-radius:4px}
 .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
@@ -333,6 +333,24 @@ main>*{position:relative;z-index:1}
 .drift .tg{position:absolute;opacity:.5;font-size:14px;min-height:34px}
 .bstamp{display:block;width:min(220px,56vw);margin:16px auto 0;rotate:-8deg}
 .tear{display:block;width:calc(100% + 32px);margin:clamp(40px,8vw,72px) -16px 0;height:28px}
+/* ===== края и движение, 12.2026 ===== */
+div.tear{display:flex;width:auto;height:auto;margin:10px 0} /* плитки фразы не ложатся на подпись */
+.paper .cmp__sw button:not([aria-selected=true]){color:#f2f0ea} /* вторая вкладка видна на тёмной плашке */
+.gun>*,.gun__item>*{min-width:0} .gun{grid-template-columns:minmax(0,1fr)}
+@container (min-width:520px){.gun__opts{grid-template-columns:minmax(0,1fr)}}
+@container (min-width:720px){.gun__opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:768px){main{padding-right:64px}} /* шкала не лежит на карточках */
+.gun__opts .tg{padding-left:26px;padding-right:8px}
+.hero p{margin-inline:auto;text-align:center}
+.tg small,.card__b small,.lab__grp>span,.line .who,.bosphorus__cap{font-size:12px}
+@media (min-width:768px) and (max-width:1100px){.bento button .tr{font-size:18px}}
+@media (max-width:767px){
+  .tl svg text{font-size:24px}
+  .drift .tg{opacity:.22}
+}
+@media (max-width: 1279.98px) {
+  .sb__tag{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -721,7 +739,7 @@ main>*{position:relative;z-index:1}
     <button type="button" class="hot" style="left:34%;top:28%" data-hot="7" aria-label="Коробка">4</button>
     <button type="button" class="hot" style="left:76%;top:34%" data-hot="1" aria-label="Паром">5</button>
   </div>
-  <svg class="bstamp" viewBox="0 0 200 90" aria-hidden="true" data-bstamp><rect x="6" y="6" width="188" height="78" rx="8" fill="none" stroke="#3cf23f" stroke-width="6"/><text x="100" y="60" text-anchor="middle" font-family="Unb,sans-serif" font-size="30" font-weight="900" fill="#3cf23f">BULUNDU</text></svg>
+  <svg class="bstamp" viewBox="-12 0 224 90" aria-hidden="true" data-bstamp><rect x="-6" y="6" width="212" height="78" rx="8" fill="none" stroke="#3cf23f" stroke-width="6"/><text x="100" y="60" text-anchor="middle" font-family="Unb,sans-serif" font-size="30" font-weight="900" fill="#3cf23f">BULUNDU</text></svg>
   <div class="lines w" data-lines data-ui></div>
   <div class="w"><p style="margin-top:14px">Две бирки. Минута разговора. Сумка снова твоя. Зонт, правда, тоже.</p><p>Работник бюро даже улыбнулся. Говорят, такое здесь было один раз, в прошлом веке.</p></div>
 </section>
@@ -1606,7 +1624,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), sbTag = $('[data-sbtag]');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

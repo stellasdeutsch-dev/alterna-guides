@@ -266,7 +266,7 @@ button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible { 
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #2a2a2a; box-shadow: inset 0 0 0 2px #777; }
 .sb__mark.is-read::after { background: var(--gold); box-shadow: none; }
-@media (min-width: 768px) {
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 30px; height: min(64dvh, 560px); }
   .sb__track { left: 50%; right: auto; top: 0; bottom: 0; width: 4px; height: auto; translate: -50% 0; background: repeating-linear-gradient(180deg, #666 0 6px, transparent 6px 10px); }
   .sb__track::before { inset: 0 -12px; }
@@ -1345,7 +1345,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- свой скроллбар: нитка и иголка, отметки — пуговицы ---------- */
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const marks = secs.map((s) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section; b.setAttribute('aria-label', `К разделу «${(s.querySelector('h1, h2')?.textContent || s.dataset.section).trim()}»`); b.addEventListener('click', () => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })); track.append(b); return b; });
   const layout = () => marks.forEach((b, i) => b.style.setProperty('--at', Math.min(1, secs[i].offsetTop / maxScroll()).toFixed(4)));
   const progress = () => bar.style.setProperty('--p', Math.min(1, scrollY / maxScroll()).toFixed(4));

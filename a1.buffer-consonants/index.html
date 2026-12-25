@@ -293,9 +293,11 @@ to{transform:rotateX(-18deg) rotateY(360deg)}
 .tree__cases button.is-on{border-color:var(--or2);background:var(--ak-accent-soft)}
 .tree__out{text-align:center;font-weight:800;min-height:1.6em;margin-top:8px}
 .mn{display:grid;gap:30px;align-items:center}
-@media (min-width:900px){.mn{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.mn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 .son{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);font-size:clamp(60px,18vw,140px);font-weight:900;line-height:1}
+@media (min-width:768px) and (max-width:1279px){.sx{padding-right:72px}} /* шкала справа не лежит на тексте */
+@media (min-width:900px){.son{font-size:clamp(60px,calc(14vw - 46px),140px)}} /* три буквы помещаются в половину экрана с 900 до 1280 */
 .son span{display:inline-grid;place-items:center;width:1.1em;height:1.2em;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
 .son span:nth-child(1){color:var(--s)}
 .son span:nth-child(3){color:var(--n)}
@@ -478,6 +480,21 @@ to{transform:rotateX(-18deg) rotateY(360deg)}
 .kitbox a-exercise,.kitbox a-quiz{display:block}
 .ak-ex{border-radius:28px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}
+}
+/* ===== края и движение, 12.2026 ===== */
+.rope__line{width:100%} /* верёвка не шире экрана */
+.city,.disp__map{min-height:0}
+.tree{max-width:1040px}
+.bento__h{overflow-wrap:normal;letter-spacing:.08em;padding:0 2px}
+@media (max-width:1279px){.anat{padding-bottom:40px} .anat__wrap{padding-bottom:30px} .anat__word .tl:nth-child(even) .anat__lbl{top:calc(100% + 30px)} .anat__word .tl:nth-child(even) .anat__lbl::before{height:28px}} /* подписи в два этажа, не лежат друг на друге */
+@media (max-width:767px){
+  .cubes .cube--s{right:16px} .cubes .cube--y{left:4px}
+  .note{margin-right:12px} /* второй листок не за краем */
+  .map{overflow:visible;margin-bottom:104px} .map>svg{border-radius:inherit} .map__card{left:0;right:0;bottom:-92px} /* карточка под картой, булавки открыты */
+  .city{overflow:hidden;aspect-ratio:4/3} .hot{width:40px;height:40px}
+  .pron{grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px} .pron--4{grid-template-columns:auto repeat(4,minmax(0,1fr))} .pron .cell{padding:6px 0;font-size:15px} .pron--4 .cell{font-size:clamp(13px,3.9vw,15px)} .pron .bento__w{padding:0 2px;gap:4px}
+  .bento__h{font-size:12px;letter-spacing:.04em}
+  .disp__btns small{font-size:12px} .disp__btns [data-m="0"]{font-size:12px;padding:2px} .phone__who small{font-size:12px} .gc__m{font-size:12px;letter-spacing:.1em} .mq__q .tag{font-size:12px;letter-spacing:.12em}
 }
 </style>
 </head>
@@ -2237,26 +2254,29 @@ gsap.from('.fl-r-n', { x: 60, scale: .6, transformOrigin: '50% 50%', duration: .
 }
 }
 /* ---------- СЦЕНА 1: первый экран — щель и мастер ---------- */
+/* края: на телефоне первый экран стоит на карточке с плитками, список, вводный текст и цифры не гаснут и не оставляют пустой экран */
+const heroStart = () => { const d = $('.demo'), h = $('.hero'); return 'top+=' + Math.max(0, Math.round(d.getBoundingClientRect().bottom - h.getBoundingClientRect().top - innerHeight + 24)) + ' top'; };
 scene($('.hero'), () => (mob() ? 900 : 1300), (tl) => {
 const [st, mm, tt] = tiles(demoStage, [['araba', 'stem'], ['y', 'y'], ['a', 'tail']]);
 const dc = () => { const r = $('.demo').getBoundingClientRect(), h = $('.hero').getBoundingClientRect(); return { x: innerWidth / 2 - (r.left + r.width / 2), y: innerHeight * .58 - (r.top - h.top + r.height / 2) }; };
-tl.to('.hero__title', { scale: .72, yPercent: -26, duration: .5 }, 0)
+if (!mob()) tl.to('.hero__title', { scale: .72, yPercent: -26, duration: .5 }, 0)
 .to('.hero__kick, .hero__list, .hero__lead, .hero__stats, .hero .btn-or', { opacity: 0, y: -40, duration: .3 }, 0)
 .to('.hero__ysn button', { scale: .6, y: -90, opacity: 0, stagger: .05, duration: .35 }, 0)
 .to('.hero__worker', { x: () => (mob() ? 0 : innerWidth * .06), y: () => (mob() ? -120 : 0), rotation: -4, opacity: () => (mob() ? .25 : 1), duration: .5 }, 0)
-.to('.demo', { x: () => dc().x, y: () => dc().y, scale: () => (mob() ? 1.1 : 1.75), duration: .5 }, .1)
-.to(mm, { y: -300, rotation: 40, scale: .5, duration: .3 }, .4)
-.to(st, { x: -150, rotation: -8, duration: .3 }, .4)
-.to(tt, { x: 150, rotation: 8, duration: .3 }, .4)
+.to('.demo', { x: () => dc().x, y: () => dc().y, scale: () => (mob() ? 1.1 : 1.75), duration: .5 }, .1);
+const far = mob() ? 90 : 150;
+tl.to(mm, { y: -300, rotation: 40, scale: .5, duration: .3 }, .4)
+.to(st, { x: -far, rotation: -8, duration: .3 }, .4)
+.to(tt, { x: far, rotation: 8, duration: .3 }, .4)
 .to(st, { x: 0, rotation: 0, duration: .25 }, .72)
 .to(tt, { x: () => -(mm.offsetWidth + 6), rotation: 0, duration: .25 }, .72)
 .to(tt, { backgroundColor: '#e5484d', color: '#ffffff', duration: .04 }, .97)
 .to([st, tt], { x: (i) => (i ? -(mm.offsetWidth + 6) + 5 : -5), duration: .03, yoyo: true, repeat: 3 }, .97)
 .to(tt, { x: 0, backgroundColor: '#eef1f5', color: '#1c2128', duration: .15 }, 1.1)
 .to(mm, { y: 0, rotation: 0, scale: 1, duration: .3, ease: 'bounce.out' }, 1.1)
-.fromTo('.demo__say', { scale: 1 }, { scale: 1.2, duration: .15, yoyo: true, repeat: 1 }, 1.4)
+.fromTo('.demo__say', { scale: 1 }, { scale: mob() ? 1.06 : 1.2, duration: .15, yoyo: true, repeat: 1 }, 1.4)
 .to({}, { duration: .3 });
-});
+}, mob() ? heroStart : undefined);
 
 /* ---------- СЦЕНА 2: закон стыка по кадрам ---------- */
 (() => {

@@ -322,7 +322,7 @@ p{margin:0 0 .5em;max-width:62ch}
 .z-kdp{display:grid;gap:6px;padding:12px 0;border-bottom:2px dashed var(--ak-line)}
 .z-kdp:last-child{border-bottom:0}
 .z-kdr{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.z-kdl{flex:none;min-width:84px;text-align:center;font:700 11px/1 var(--ak-font-display);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:999px;background:var(--z-navy);color:#fff;margin-right:4px}
+.z-kdl{flex:none;min-width:84px;text-align:center;font:700 12px/1 var(--ak-font-display);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:999px;background:var(--z-navy);color:#fff;margin-right:4px}
 .z-kdl.t{background:var(--z-blue)}
 .z-tok{display:inline-block;padding:.06em .3em .1em;border-radius:.3em;background:var(--z-ice);color:var(--z-navy);font-weight:900;font-size:clamp(19px,5.4vw,30px);letter-spacing:-.02em;line-height:1.15}
 .z-tok.is-hl{background:var(--z-lime);color:var(--z-royal)}
@@ -332,17 +332,35 @@ p{margin:0 0 .5em;max-width:62ch}
 .z-kdn b{color:var(--z-ink)}
 
 @media (min-width:768px){
+  .z-twins,.z-rules,.z-tgrid{grid-template-columns:1fr 1fr}
+  .z-pgrid{grid-template-columns:repeat(3,1fr)}
+  .z-cg{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1280px){ /* вертикальная шкала только там, где ей есть место */
   .z-sb{left:auto;right:12px;top:50%;translate:0 -50%;width:30px;height:min(60dvh,520px)}
   .z-sb-track{left:12px;right:auto;top:0;bottom:0;width:6px;height:auto}
   .z-sb-fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
   .z-sb-sun{left:50%;top:calc(var(--p,0)*100%)}
   .z-sb-mark{left:50%;top:calc(var(--at,0)*100%)}
-  .z-twins,.z-rules,.z-tgrid{grid-template-columns:1fr 1fr}
-  .z-pgrid{grid-template-columns:repeat(3,1fr)}
-  .z-cg{grid-template-columns:1fr 1fr}
 }
 @media (hover:hover){.z-opt:hover,.z-chip:hover{background:var(--ak-accent-soft);color:var(--z-blue2)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* edges: the big word stands out, clouds stay off the text, full translations */
+.z-hero .z-wm{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--z-lime)}
+.z-sunr{top:36%}.z-cardx b{font-size:clamp(13px,3.6vw,16px);top:13%}
+.z-hero .z-sub{display:table;padding:6px 16px;border-radius:999px;background:var(--z-navy);opacity:1;font-weight:700}
+.z-skyb:not(.z-hero) .z-cloud{opacity:.28}
+.z-guess .z-tr,.z-card .z-tr{color:var(--z-blue2)}
+.z-msg .ru{max-height:8em}
+.z-nt-h small,.z-mr>span{font-size:12px}
+h1,h2{line-height:1}
+@media (max-width:767px){
+  .z-sunr{width:104vw;top:32%}
+  .z-clock{top:-16px;width:46px;height:46px}
+  .z-rib{width:128px;right:-54px;bottom:-54px}
+  .z-hero .z-fly:nth-of-type(1){top:9%!important}.z-hero .z-fly:nth-of-type(2){top:14%!important}
+  .z-hero .z-fly:nth-of-type(3){bottom:8%!important}.z-hero .z-fly:nth-of-type(4){bottom:14%!important}
+}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -917,7 +935,7 @@ addEventListener('DOMContentLoaded', () => {
   (() => {
     const bar = $('[data-scrollbar]'), track = $('#sbTrack'), secs = $$('[data-section]');
     const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vert = () => matchMedia('(min-width: 768px)').matches;
+    const vert = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'z-sb-mark'; b.dataset.key = s.dataset.section;

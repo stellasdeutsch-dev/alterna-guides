@@ -353,7 +353,7 @@ p{margin:0 0 12px;max-width:62ch}
 .zc-sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:0;background:none;cursor:pointer}
 .zc-sb__mark::after{content:'';position:absolute;inset:9px;background:#fff;border:1.5px solid var(--ink)}
 .zc-sb__mark.is-read::after{background:var(--clip-red);border-color:var(--clip-red)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .zc-sb{left:auto;right:12px;top:50%;width:26px;height:min(62dvh,540px);translate:0 -50%}
   .zc-sb__track{left:7px;right:auto;top:0;bottom:0;width:12px;height:auto;background-image:repeating-linear-gradient(0deg,transparent 0 6px,#1c2b9e33 6px 9px)}
   .zc-sb__fill{right:0;bottom:auto;width:auto;height:calc(var(--p,0)*100%);background-image:repeating-linear-gradient(0deg,transparent 0 6px,#fff6 6px 9px)}
@@ -362,6 +362,31 @@ p{margin:0 0 12px;max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .is-paused,.is-paused *{animation-play-state:paused!important}
+/* layout fix, same as in the ru page */
+.zc-poster{grid-template-columns:minmax(0,1fr)}
+.zc-rules li>*{min-width:0}
+@media (max-width:767.98px){
+  .zc-chainx{top:2px;right:2px;width:30px;opacity:.9}
+  .zc-scene{min-width:0;aspect-ratio:800/500}
+  .zc-hot{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:19px}
+  .zc-hot::after{inset:-5px}
+}
+@media (max-width:429.98px){
+  .zc-rules li{flex-wrap:wrap;gap:4px 8px;padding:8px 10px;position:relative;padding-right:52px}
+  .zc-rules li b{min-width:100%;font-size:20px}
+  .zc-rules li button{position:absolute;right:4px;top:6px}
+  .zc-kick{letter-spacing:.06em}
+  .zc-formula{gap:6px 6px;font-size:clamp(20px,6.4vw,28px)}
+  .zc-formula .zc-w{padding:4px 7px}
+  .zc-cap{max-width:100%}
+  .zc-poster>.zc-cap{padding:0 32px}
+  .zc-collage{margin-inline:10px}
+  .zc-gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zc-card{min-width:0}
+  .zc-trap{padding-top:36px}
+  .zc-tab{font-size:clamp(16px,5vw,21px);letter-spacing:.03em;padding:4px;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.zc-filmwrap{overflow-x:auto}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -653,13 +678,13 @@ p{margin:0 0 12px;max-width:62ch}
       <path id="zc-rc" d="M210 30V100C250 140 290 150 300 190C320 240 340 260 350 306" fill="none" stroke="none"/>
       <text class="yn" x="122" y="146">иә</text><text class="yn" x="268" y="146">жоқ</text>
       <text class="yn" x="214" y="262">иә</text><text class="yn" x="332" y="262">жоқ</text>
+      <circle r="9" fill="#c8282e" cx="210" cy="30" data-dot/>
       <g class="node"><rect x="150" y="12" width="120" height="34" rx="17"/><text x="210" y="35" data-ui>сөз</text></g>
       <g class="node"><rect x="130" y="82" width="160" height="36" rx="6"/><text x="210" y="106">Бірінші ме?</text></g>
       <g class="node leaf" data-leaf="a" role="button" tabindex="0" aria-label="Бірінші сөз: тек -nin"><rect x="20" y="172" width="140" height="36" rx="6"/><text x="90" y="196">тек -nin</text></g>
       <g class="node"><rect x="210" y="172" width="180" height="36" rx="6"/><text x="300" y="196">Соңғы ма?</text></g>
       <g class="node leaf" data-leaf="b" role="button" tabindex="0" aria-label="Соңғы сөз: тек -sı"><rect x="130" y="288" width="140" height="36" rx="6"/><text x="200" y="312">тек -sı</text></g>
       <g class="node leaf" data-leaf="c" role="button" tabindex="0" aria-label="Орта: -sı және -nin"><rect x="284" y="288" width="132" height="36" rx="6"/><text x="350" y="312">-sı + -nin</text></g>
-      <circle r="9" fill="#c8282e" cx="210" cy="30" data-dot/>
     </svg>
     <div>
       <p class="zc-note">Сөзді таңда: <span lang="tr" class="tr">Ayşe'nin annesinin ofisinin kapısı</span></p>
@@ -1791,7 +1816,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.zc-sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

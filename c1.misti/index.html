@@ -84,7 +84,7 @@ button { font: inherit; color: inherit; }
 .reel__n { font: 400 15px/1 'Oswald', sans-serif; }
 .reel__t { font: 700 14px/1.1 var(--ak-font); white-space: nowrap; }
 .reel__mark.is-read .reel__n::after { content: " ✓"; color: var(--gold-3); }
-.reel__brand { font: 700 10px/1 var(--ak-font); letter-spacing: .3em; }
+.reel__brand { font: 700 12px/1 var(--ak-font); letter-spacing: .3em; }
 @media (min-width: 1024px) {
   .reel { top: 0; right: 0; bottom: 0; width: var(--rail); background: linear-gradient(180deg, #DDF0FB, #FFFFFF); border-left: 1px solid var(--line); }
   .reel__brand { position: absolute; top: 18px; left: 0; right: 0; text-align: center; letter-spacing: .2em; }
@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; }
 .scene { position: relative; }
 .stage { position: relative; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 55%, var(--bg) 100%); padding-top: var(--top); }
 .film .stage { height: 100vh; height: 100svh; }
-.slate { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px var(--pad) 0; font: 700 11px/1.35 var(--caps); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); position: relative; z-index: 4; }
+.slate { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px var(--pad) 0; font: 700 12px/1.35 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); position: relative; z-index: 4; }
 .slate span:last-child { text-align: right; }
 .slate b { display: block; margin-top: 4px; color: var(--ink); font: 400 clamp(24px, 2.8vw, 36px)/1 'Oswald', sans-serif; letter-spacing: .01em; text-transform: none; }
 .frame { position: relative; min-height: 0; overflow: hidden; aspect-ratio: 16 / 10; }
@@ -184,7 +184,7 @@ html:not(.film) .titlecard .gold-btn { display: none; }
 .panel { display: none; gap: 12px; }
 .panel.is-on { display: grid; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.row__l { min-width: 6.4em; font: 700 11px/1.2 var(--ak-font); letter-spacing: .2em; color: var(--muted); }
+.row__l { min-width: 6.4em; font: 700 12px/1.2 var(--ak-font); letter-spacing: .2em; color: var(--muted); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip--mis[aria-pressed="true"] { background: var(--mis); border-color: var(--mis); }
 .chip--yor[aria-pressed="true"] { background: var(--yor); border-color: var(--yor); }
@@ -210,7 +210,7 @@ html:not(.film) .titlecard .gold-btn { display: none; }
 .tariff { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 22px 16px 20px; border-radius: 16px; box-shadow: 0 14px 36px rgba(30, 42, 58, .1); }
 .tariff:nth-child(1) { background: #fff; } .tariff:nth-child(2) { background: linear-gradient(180deg, #E6F3FD, #CFE6F9); } .tariff:nth-child(3) { background: linear-gradient(180deg, #BFDDF6, #9FCBF2); } .tariff:nth-child(4) { background: linear-gradient(180deg, #8EC2EF, #5D9FE2); color: #fff; }
 .tariff:nth-child(4) .tariff__k, .tariff:nth-child(4) .tariff__m { color: #fff; }
-.tariff__k { font: 700 11px/1 var(--caps); letter-spacing: .35em; color: var(--muted); }
+.tariff__k { font: 700 12px/1 var(--caps); letter-spacing: .35em; color: var(--muted); }
 .tariff__f { font: 300 clamp(36px, 4vw, 48px)/1 'Oswald', sans-serif; }
 .tariff:nth-child(4) .tariff__f span { color: #fff; }
 .tariff__m { font-size: 14px; color: var(--ink-2); min-height: 2.8em; }
@@ -239,6 +239,19 @@ html:not(.film) .titlecard .gold-btn { display: none; }
 .gg__foot { display: flex; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* края: первый кадр живой, под титром видны башни и море; подписи в рисунках крупнее; заголовок сцены не режется кадром */
+.slate { padding-bottom: 8px; }
+.reel__brand { letter-spacing: .12em; }
+.film .titlecard { place-content: start center; padding-top: clamp(14px, 5svh, 56px); background: linear-gradient(180deg, var(--sky) 0%, rgba(207, 234, 248, .9) 46%, rgba(233, 245, 252, 0) 78%); }
+.frame svg .tcap { font-size: 20px; } .frame .l-city .tcap { font-size: 12px; }
+.frame svg [font-size="18"] { font-size: 21px; } .frame svg [font-size="20"] { font-size: 22px; }
+@container (min-width: 520px) { a-exercise .ak-sort__row { grid-template-columns: minmax(9.5em, 1fr) minmax(0, 3fr); } }
+html:not(.film) .frame:has(> .titlecard) { aspect-ratio: auto; }
+html:not(.film) .frame:has(> .titlecard) .cam { position: relative; inset: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+@media (max-width: 767.98px) {
+  html:not(.film) .frame, html:not(.film) .frame:has(> .titlecard) .cam { aspect-ratio: 39 / 53; }
+  html:not(.film) .frame:has(> .titlecard), html:not(.film) .traps .frame { aspect-ratio: auto; }
+}
 </style>
 </head>
 <body>
@@ -1204,6 +1217,7 @@ addEventListener('DOMContentLoaded', () => {
     cue(tl, sc, 0, .3, 1.4);
     tl.addLabel('line', 1.6)
       .fromTo($('.tline', sc), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8 }, 'line')
+      .fromTo($('.tline', sc).nextElementSibling, { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, 'line+=.7') /* стрелка появляется вместе с линией */
       .to($('.pA', sc), { scale: 1, duration: .4, ease: 'back.out(2)' }, 'line+=.5')
       .to($('.pB', sc), { scale: 1, duration: .4, ease: 'back.out(2)' }, 'line+=.9')
       .to($('.pC', sc), { scale: 1, duration: .3 }, 'line+=1.2')

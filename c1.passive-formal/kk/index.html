@@ -164,7 +164,9 @@
   .pf-why { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; min-height: 5.5em; }
   .pf-why li { display: flex; gap: 8px; align-items: baseline; }
   .pf-why i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
-  .pf-guess { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  /* ответы целиком: столбиком, с 768 в ряд */
+  .pf-guess { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 768px) { .pf-guess { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pf-guess button { font-size: 15px !important; } }
   .pf-guess button { min-height: 48px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; font: 800 16px var(--ak-font-display); cursor: pointer; overflow-wrap: anywhere; padding: 6px 8px; }
   .pf-guess button.is-right { background: var(--ak-good-soft); border-color: var(--ak-good); }
   .pf-guess button.is-wrong { background: var(--ak-bad-soft); border-color: var(--ak-bad); }
@@ -181,6 +183,8 @@
   .pf-sent { font: 800 clamp(19px, 5.4vw, 28px)/1.3 var(--ak-font-display); display: flex; flex-wrap: wrap; gap: 0 .32em; perspective: 600px; min-height: 2.6em; align-content: flex-start; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
   .pf-sent span { display: inline-block; transform-origin: 50% 50%; }
   .pf-sent .is-verb { color: var(--coral); }
+  /* узкий телефон: фраза под героем, sürdürülmektedir целиком */
+  @media (max-width: 359px) { .pf-lab__top { grid-template-columns: minmax(0, 1fr); } .pf-lab__top > div { min-width: 0; } .pf-sent { font-size: 19px; } .pf-stop { min-width: 0; padding-inline: 2px; font-size: 12px; } }
   .pf-lab__ru { color: var(--muted); font-weight: 600; min-height: 1.6em; margin: 0; }
   .pf-range { width: 100%; height: 44px; margin: 0; accent-color: var(--violet); cursor: pointer; }
   .pf-stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -273,7 +277,7 @@
   .pf-tree [data-edge].is-on { stroke: var(--coral); stroke-width: 4.5; }
   .pf-tree [data-node] rect { fill: #fff; stroke: var(--ak-line); stroke-width: 2; }
   .pf-tree [data-node].is-on rect { fill: var(--coral-soft); stroke: var(--ink); }
-  .pf-tree text { font: 800 11px var(--ak-font); fill: var(--ink); }
+  .pf-tree text { font: 800 13px var(--ak-font); fill: var(--ink); }
   .pf-room { display: block; width: 100%; height: auto; border-radius: 14px; border: 1.5px solid var(--ak-line); }
   .pf-where__card { display: block; position: relative; }
   .pf-where__card p { margin-bottom: 8px; }

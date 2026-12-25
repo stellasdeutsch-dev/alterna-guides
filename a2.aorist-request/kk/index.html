@@ -121,6 +121,7 @@ p { margin: 0 0 10px; max-width: 62ch; }
 .hero__grid > *, .cafe-call > *, .scene > *, .map > *, .tree > *, .mn > *, .grid2 > *, .cmp__row > *, .player > *, .lab__panel > * { min-width: 0; }
 .tries button span { min-width: 0; overflow-wrap: anywhere; text-align: left; }
 .chip__ic { width: 14px; height: 14px; }
+main { overflow-x: clip; } /* наклонные ленты не расширяют страницу */
 .marq { overflow: hidden; margin: clamp(48px, 9vw, 90px) -16px 0; padding: 10px 0; background: var(--night); color: #f3efe9; rotate: -2deg; }
 .marq--sand { background: var(--grad); rotate: 1.5deg; margin-top: 18px; }
 .marq__in { display: flex; gap: 34px; white-space: nowrap; font-size: clamp(30px, 8vw, 80px); font-weight: 300; letter-spacing: -.05em; line-height: 1.05; will-change: transform; }
@@ -458,7 +459,7 @@ p { margin: 0 0 10px; max-width: 62ch; }
 @media (hover: hover) and (pointer: fine) { .glow { display: block; } }
 main { position: relative; z-index: 1; }
 
-@media (min-width: 1024px) { main { padding-right: 56px; padding-left: 32px; } }
+@media (min-width: 768px) { main { padding-right: 56px; padding-left: 32px; } .marq { margin-left: -32px; margin-right: -56px; } } /* шкала справа не лежит на тексте и с 768 */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @supports not (color: color-mix(in srgb, red, blue)) { body::before { content: 'Браузерді жаңарт — анимациялардың бір бөлігі көрінбейді.'; display: block; padding: 10px; background: #f6e6e2; text-align: center; } }
 
@@ -469,6 +470,9 @@ main { position: relative; z-index: 1; }
 [data-pair="4"] { background: #e5efe9; border-color: #8fb5a0; }
 [data-pair="5"] { background: #efe9f1; border-color: #a89ab2; }
 
+/* карточки: кнопка звука над фразой, длинное слово целиком */
+@media (max-width: 560px) { .fc__b .ak-say { flex-direction: column; align-items: flex-start; gap: 4px; } }
+@media (max-width: 379px) { .fc__f, .fc__b { padding: 12px 10px; } .fc__b .ak-say { font-size: 15px; } }
 /* ---------- айна: тіл ↔ түрікше ---------- */
 .same { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .same .chip { background: var(--ak-good-soft); color: #2f6047; white-space: normal; }

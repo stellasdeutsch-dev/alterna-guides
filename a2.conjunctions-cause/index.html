@@ -297,7 +297,7 @@ b.tr{white-space:nowrap;border-bottom:2px solid currentColor}
 .sb__mark::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;translate:-50% -50%;rotate:45deg;background:var(--paper);box-shadow:0 0 0 1.5px #111}
 .sb__mark.is-read::after{background:var(--c-buy);box-shadow:0 0 0 1.5px var(--c-buy)}
 .sb__lbl{display:none}
-@media(min-width:768px){
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:12px;top:50%;translate:0 -50%;width:40px;height:min(72dvh,620px)}
   .sb__track{left:12px;right:auto;top:0;bottom:0;width:16px;height:auto;background:repeating-linear-gradient(180deg,#111 0 3px,transparent 3px 7px);background-size:6px 7px;background-repeat:repeat-y;background-position:5px 0}
   .sb__done{left:5px;top:0;width:6px;height:calc(var(--p,0)*100%)}
@@ -344,7 +344,24 @@ b.tr{white-space:nowrap;border-bottom:2px solid currentColor}
 .lk__body .ph{font-size:15px}
 .lk__ru{font-size:13px;color:var(--mute)}
 .look__nav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-@media(max-width:699px){.cmap-scroll,.anat-scroll{overflow-x:auto}.cmap-scroll svg,.anat-scroll svg{min-width:600px}.sizetable{font-size:12px}}
+/* края, A6: примерочная не шире экрана, схемы на телефоне перестроены и читаются без прокрутки, одежда не лежит под словами */
+.pdp>*,.hero__grid>*,.demo>*{min-width:0}
+.viz .ico{width:18px;height:18px}
+.size small,.st-h,.trap__st,.sb__lbl{font-size:12px}
+.donut .sub{font-size:12.5px}
+.fcard__art{top:38px;bottom:auto;right:8px;width:clamp(76px,42%,112px)}
+.fcard__tr{max-width:100%}
+.dk .ak-video__meta,.dk .ak-video__meta b{color:#d9d7d0}
+.demo__ru,.zipout{margin-bottom:12px}
+@media(min-width:980px){.hero h1{font-size:clamp(38px,4.5vw,72px)}}
+@media(max-width:699px){
+  .btn{white-space:normal;text-align:center;padding-inline:16px;max-width:100%}
+  .sizetable{font-size:12px;grid-template-columns:minmax(74px,1fr) repeat(2,minmax(0,.9fr)) minmax(0,1.15fr)}.sizetable>*{padding:8px 5px}.st-h{letter-spacing:0}
+  #flow-c text,#flow-b text{font-size:22px}
+  #zipsvg text{font-size:27px}
+  #timeline text,#scale text{font-size:28px}
+}
+@media(max-width:374px){.sizetable{grid-template-columns:repeat(2,minmax(0,1fr))}.st-h:nth-child(-n+4){display:none}.sizetable .st-k{grid-column:1/-1;min-height:40px}.st-c:nth-child(4n+4){grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -985,14 +1002,14 @@ addEventListener('DOMContentLoaded', () => {
     $('#zk').textContent = mirrored ? 'çünkü' : 'bu yüzden'; $('#zk').setAttribute('fill', mirrored ? '#7d55c7' : '#f26b1d'); $('#zpull').setAttribute('fill', mirrored ? '#7d55c7' : '#f26b1d');
     const parts = paint($('#zipout'), p.parts); $('#zipout').dataset.say = p.text;
     zipIn(parts);
-    if (anim) gsap.fromTo(['#zl', '#zr'], { x: (i) => (i ? 60 : -60) }, { x: 0, duration: 0.7, ease: 'power3.out' });
+    if (anim) gsap.fromTo(['#zl', '#zr'], { x: (i) => (i ? 24 : -24) }, { x: 0, duration: 0.7, ease: 'power3.out' });
   }
   $('#mirror-say').addEventListener('click', () => { speak($('#zipout').dataset.say); if (anim) gsap.fromTo('#zpull', { y: -30 }, { y: 0, duration: 0.6, ease: 'bounce.out' }); });
   $('#mirror-btn').addEventListener('click', () => { mirrored = !mirrored; renderMirror(); speak($('#zipout').dataset.say); });
   renderMirror();
   if (anim) {
     const mt = gsap.timeline({ scrollTrigger: { trigger: '#zipbox', start: 'top 80%', end: 'center 45%', scrub: 1 } });
-    mt.from('#zl', { x: -120 }).from('#zr', { x: 120 }, '<').from('#teeth rect', { x: (i) => (i % 2 ? 30 : -30), stagger: 0.03 }, '<').from('#zpull', { y: 120 }, '<');
+    /* A6: половины доезжают до молнии: конечное место задано явно */ mt.fromTo('#zl', { x: -28, rotation: -5, transformOrigin: '100% 50%' }, { x: 0, rotation: 0 }).fromTo('#zr', { x: 28, rotation: 5, transformOrigin: '0% 50%' }, { x: 0, rotation: 0 }, '<').from('#teeth rect', { x: (i) => (i % 2 ? 30 : -30), stagger: 0.03 }, '<').from('#zpull', { y: 120 }, '<');
     gsap.from('#t-cause', { x: -60, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '#timeline', start: 'top 85%' } });
     gsap.from('#t-res', { x: 60, duration: 0.8, ease: 'power3.out', delay: 0.2, scrollTrigger: { trigger: '#timeline', start: 'top 85%' } });
   }
@@ -1296,7 +1313,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- скроллбар: молния ---------- */
   const bar = $('[data-scrollbar]'); const track = $('#sb-track'); const lbl = $('#sb-lbl');
   const secs = $$('[data-section]');
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const marks = secs.map((s) => { const b = make('button', 'sb__mark'); b.type = 'button'; b.dataset.key = s.dataset.section; b.setAttribute('aria-label', `К разделу «${(s.querySelector('h1, h2, .banner__title')?.textContent || s.dataset.section).trim()}»`); b.addEventListener('click', (e) => { e.stopPropagation(); s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); track.append(b); return b; });
   const layout = () => marks.forEach((b, k) => b.style.setProperty('--at', Math.min(1, secs[k].offsetTop / maxScroll()).toFixed(4)));
@@ -1352,6 +1369,25 @@ addEventListener('DOMContentLoaded', () => {
   const f1 = CN.map(([, c], i) => el('path', { class: 'fl', d: `M160 162 C220 162 220 ${cy(i) + 22} 270 ${cy(i) + 22}`, stroke: c, 'stroke-width': 10 }, svg));
   const f2 = CN.map(([, c], i) => el('path', { class: 'fl', d: `M430 ${cy(i) + 22} C480 ${cy(i) + 22} 480 162 540 162`, stroke: c, 'stroke-width': 10 }, svg));
   const nodes = CN.map(([w, c], i) => { const g = el('g', { class: 'cn', role: 'button', tabindex: '0', 'aria-label': w }, svg); el('rect', { x: 270, y: cy(i), width: 160, height: 44, fill: c }, g); el('text', { x: 350, y: cy(i) + 28, 'text-anchor': 'middle' }, g).textContent = w; return g; });
+  /* A6: на телефоне те же схемы в узкой раскладке, без прокрутки вбок */
+  if (innerWidth < 700) {
+    const at = (n, o) => { for (const k in o) n.setAttribute(k, o[k]); };
+    svg.setAttribute('viewBox', '0 0 440 312');
+    at($('rect', lc), { x: 0, width: 112 }); at($('text', lc), { x: 56 }); at($('rect', rc), { x: 319, width: 120 }); at($('text', rc), { x: 379 });
+    f1.forEach((f, i) => f.setAttribute('d', `M112 162 C140 162 134 ${cy(i) + 22} 160 ${cy(i) + 22}`));
+    f2.forEach((f, i) => f.setAttribute('d', `M284 ${cy(i) + 22} C308 ${cy(i) + 22} 302 162 319 162`));
+    nodes.forEach((n) => { at($('rect', n), { x: 158, width: 126 }); at($('text', n), { x: 221 }); });
+    [...$$('text', lc), ...$$('text', rc), ...nodes.map((n) => $('text', n))].forEach((t) => { t.style.fontSize = '20.5px'; });
+    const an = $('#anat'); an.setAttribute('viewBox', '0 0 402 374');
+    const S = $$('.seg', an), C = $$('.call', an), O = $$('circle', an), N2 = $$('.cn2', an), L = $$('.cl', an);
+    [[10, 70, 220, 120], [236, 70, 26, 249], [10, 250, 160, 90], [176, 250, 216, 284]].forEach(([x, y, w, tx], i) => { at($('rect', S[i]), { x, y, width: w }); at($('text', S[i]), { x: tx, y: y + (i === 1 ? 42 : 40) }); });
+    [['M120 70 V42', 120, 30, 138, 36], ['M249 134 V158', 249, 169, 267, 175], ['M90 314 V342', 90, 353, 108, 359], ['M340 250 V226', 340, 214, 322, 220]].forEach(([d, x, y, lx, ly], i) => { C[i].setAttribute('d', d); at(O[i], { cx: x, cy: y }); at(N2[i], { x, y: y + 4 }); at(L[i], { x: lx, y: ly }); L[i].style.fontSize = '19.5px'; });
+    L[3].setAttribute('text-anchor', 'end'); if (L[1].getBBox && L[1].getBBox().width > 132) at(L[1], { x: 231, 'text-anchor': 'end' });
+    const tm = $('#timeline'); at($('#t-cause rect', tm), { x: 40, width: 220 }); at($('#t-cause text', tm), { x: 150, y: 80 }); at($('#t-res rect', tm), { x: 310, width: 230 }); at($('#t-res text', tm), { x: 425, y: 80 });
+    [...tm.children].filter((n) => n.tagName === 'text' && n.getAttribute('y') === '120').forEach((n) => n.setAttribute('y', 130));
+    $$('#scale .sc-pt text').forEach((t, i) => t.setAttribute('y', i % 2 ? 50 : 20));
+    $$('#scale > text').forEach((t) => t.setAttribute('y', 118));
+  }
   function pick(i) {
     nodes.forEach((n, k) => n.classList.toggle('on', k === i)); f1.forEach((f, k) => f.classList.toggle('on', k === i)); f2.forEach((f, k) => f.classList.toggle('on', k === i));
     const out = $('#cmap-out'); const box = mk('span', 'ph'); box.lang = 'tr';

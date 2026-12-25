@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; }
 .reel { position: fixed; z-index: 800; font-family: var(--ak-font); user-select: none; -webkit-user-select: none; }
 .reel__list { list-style: none; margin: 0; padding: 0; }
 .reel__mark { display: flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; padding: 0; color: var(--ink); }
-.reel__n { font: 700 11px/1 var(--ak-font); letter-spacing: .06em; }
+.reel__n { font: 700 12px/1 var(--ak-font); letter-spacing: .06em; }
 .reel__t { font: 700 15px/1.1 var(--ak-font-display); white-space: nowrap; }
 .reel__mark.is-read .reel__n::after { content: " ✓"; color: var(--near); }
 .reel__mark.is-now .reel__n { color: var(--red); }
@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; }
 .scene { position: relative; }
 .stage { position: relative; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); padding-top: var(--top); }
 .film .stage { height: 100vh; height: 100svh; }
-.slate { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px var(--pad) 0; font: 600 11px/1.2 var(--ak-font); letter-spacing: .06em; position: relative; z-index: 4; }
+.slate { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px var(--pad) 0; font: 600 12px/1.2 var(--ak-font); letter-spacing: .06em; position: relative; z-index: 4; }
 .slate span:last-child { text-align: right; }
 .slate b { display: block; font: 800 clamp(20px, 2.4vw, 30px)/1 var(--ak-font-display); letter-spacing: 0; text-transform: none; }
 .frame { position: relative; min-height: 0; overflow: hidden; aspect-ratio: 16 / 10; }
@@ -238,6 +238,15 @@ html:not(.film) .belt { width: auto; flex-wrap: wrap; justify-content: center; }
 .gg__foot { display: flex; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* края: верх крупных букв логотипа не режется рамкой svg; табличка корней стоит слева и не закрывает orası */
+.titlecard__logo, .poster__logo { overflow: visible; }
+.poster__logo { margin-top: clamp(8px, 2.9vw, 26px); }
+/* края: без движения титр стоит над кадром, а не поверх реплик */
+html:not(.film) .frame:has(.titlecard) { aspect-ratio: auto; }
+html:not(.film) .titlecard { padding-top: 38px; }
+html:not(.film) .frame:has(.titlecard) .cam { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+.board { left: var(--pad); right: auto; margin: 0; }
 </style>
 </head>
 <body>
@@ -388,8 +397,8 @@ html:not(.film) .belt { width: auto; flex-wrap: wrap; justify-content: center; }
               <g class="w-bu" data-say="bu"><text x="800" y="330" text-anchor="middle" class="t-disp thing" font-size="210" filter="url(#spray)">bu</text></g>
               <g class="chip-thing"><use href="#scoop" x="590" y="372" width="54" height="70"/><text x="660" y="424" class="t-sans f-ink" font-size="30">вещь: рожок, чай</text></g>
               <g class="gate-ico r-near"><use href="#gate" x="500" y="476" width="66" height="66"/></g>
-              <g class="w-bura" data-say="bura"><text x="872" y="560" text-anchor="end" class="t-disp r-near" font-size="140">bura</text></g>
-              <g class="w-si" data-say="burası"><text x="874" y="560" class="t-disp sx" font-size="140" filter="url(#spray)">sı</text></g>
+              <g class="w-bura" data-say="bura"><text x="914" y="560" text-anchor="end" class="t-disp r-near" font-size="140">bura</text></g>
+              <g class="w-si" data-say="burası"><text x="916" y="560" class="t-disp sx" font-size="140" filter="url(#spray)">sı</text></g>
               <g class="plate p1" data-say="Burası Eminönü."><rect x="520" y="626" width="560" height="72" rx="6" class="f-ink"/><text x="800" y="675" text-anchor="middle" class="t-disp" fill="#F5F2EA" font-size="40">Burası Eminönü.</text></g>
               <g class="plate p2" data-say="Burası güzel."><rect x="520" y="712" width="560" height="72" rx="6" class="f-ink"/><text x="800" y="761" text-anchor="middle" class="t-disp" fill="#F5F2EA" font-size="40">Burası güzel.</text></g>
             </g></g>
@@ -450,7 +459,7 @@ html:not(.film) .belt { width: auto; flex-wrap: wrap; justify-content: center; }
           </svg></div>
           <div class="layer l-near"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
             <rect y="720" width="1600" height="180" fill="#C9C0AD"/><g stroke="#17140F" stroke-width="3" opacity=".35"><path d="M0 760H1600M0 800H1600M0 840H1600"/></g>
-            <g class="mk mk-near" data-say="Burası güzel."><ellipse cx="860" cy="800" rx="80" ry="18" class="f-near" filter="url(#spray)"/><text x="880" y="510" text-anchor="middle" class="t-disp" font-size="56"><tspan class="r-near">bura</tspan><tspan class="sx">sı</tspan></text></g>
+            <g class="mk mk-near" data-say="Burası güzel."><ellipse cx="860" cy="800" rx="80" ry="18" class="f-near" filter="url(#spray)"/><text x="925" y="440" text-anchor="middle" class="t-disp" font-size="56"><tspan class="r-near">bura</tspan><tspan class="sx">sı</tspan></text></g>
             <g class="marat" transform="translate(860 800) scale(.82)">
               <path d="M-30 0L-22 -120H-6L-10 0Z" class="f-ink"/><path d="M10 0L6 -120H22L30 0Z" class="f-ink"/>
               <rect x="-66" y="-238" width="34" height="100" rx="12" class="f-thing"/>
@@ -1194,6 +1203,10 @@ addEventListener('DOMContentLoaded', () => {
   function sceneBura(pin) {
     const sc = $('#sc-bura');
     const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pin('#sc-bura', 1.1) });
+    /* края: на узком экране карточка ужимается целиком, слова bu / bura по углам не уходят за кадр */
+    const fr = $('.frame', sc);
+    const fit = () => { const k = Math.max(fr.clientWidth / 1600, fr.clientHeight / 900) || 1; G.set([$('.l-card', sc), $('.l-fx', sc)], { scale: Math.min(1, fr.clientWidth / k / 790) }); };
+    fit(); ST.addEventListener('refreshInit', fit);
     tl.addLabel('dive', 0)
       .fromTo($('.giant', sc), { scale: 5.5 }, { scale: .18, x: -173, y: -43, duration: 1.4, ease: 'power2.in', transformOrigin: '50% 50%' }, 'dive')
       .to($('.giant', sc), { autoAlpha: 0, duration: .2 }, 'dive+=1.3')

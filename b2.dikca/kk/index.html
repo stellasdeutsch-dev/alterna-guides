@@ -253,6 +253,26 @@ html:not(.film) .titlecard__hint { display: none; }
 .gg__foot { display: flex; gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* края: название раздела и титр целиком, хвосты букв не под кадром, на первом экране плавают вирусы из следующего кадра */
+.slate { padding-bottom: 9px; }
+.reel__now .reel__t { max-width: 48vw; white-space: normal; overflow: visible; text-align: left; line-height: 1.05; }
+.reel__brand, .monitor__k, .summary__k { font-size: 12px; }
+@media (min-width: 1024px) { .reel__brand { font-size: 12px; letter-spacing: .04em; } }
+@media (max-width: 479.98px) { .reel__brand { letter-spacing: .12em; } .reel__now .reel__t { font-size: 14px; max-width: 44vw; } }
+html:not(.film) .frame:has(.titlecard) { aspect-ratio: auto; }
+html:not(.film) .frame:has(.titlecard) .cam { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+.titlecard__mol { position: absolute; z-index: -1; pointer-events: none; animation: mol-float 9s ease-in-out infinite alternate; }
+.titlecard__mol.a { left: 7%; bottom: 9%; width: clamp(110px, 13vw, 190px); height: clamp(110px, 13vw, 190px); }
+.titlecard__mol.b { right: -18px; bottom: 25%; width: clamp(84px, 9vw, 130px); height: clamp(84px, 9vw, 130px); animation-duration: 7s; animation-delay: -3s; }
+.titlecard__mol.c { right: 16%; top: 7%; width: clamp(54px, 6vw, 88px); height: clamp(54px, 6vw, 88px); animation-duration: 11s; animation-delay: -5s; }
+@media (min-width: 768px) { .titlecard__mol.b { right: 9%; } }
+html:not(.film) .ttl1, html:not(.film) .rules { display: none; } /* без движения виден итог сцены, а не два текста друг на друге */
+@media (max-width: 599.98px) { html:not(.film) .frame:not(:has(.titlecard)), html:not(.film) .frame:has(.titlecard) .cam { aspect-ratio: 8 / 9; } .titlecard__mol.a { bottom: 3%; } .titlecard__mol.b { bottom: 9%; } }
+@media (max-width: 359.98px) { .kd__row { grid-template-columns: minmax(0, 1.15fr) 34px minmax(0, 1fr) !important; gap: 8px !important; } .kd__sign { width: 34px !important; height: 34px !important; } .kd__kk, .kd__tr { font-size: 16px !important; } }
+html:not(.film) .titlecard { overflow: hidden; }
+html:not(.film) .titlecard__mol { display: none; }
+html:not(.film) .traps .frame { aspect-ratio: auto !important; }
+@keyframes mol-float { from { transform: translateY(14px) rotate(-10deg); } to { transform: translateY(-18px) rotate(14deg); } }
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -313,6 +333,7 @@ html:not(.film) .titlecard__hint { display: none; }
       <header class="slate"><span>01 · Анкара, бірінші апта<b>Тұмау</b></span><span>ANKARA LAB<br>тағылымдама</span></header>
       <div class="frame">
         <div class="titlecard">
+          <svg class="titlecard__mol a" aria-hidden="true"><use href="#mol"/></svg><svg class="titlecard__mol b" aria-hidden="true"><use href="#mol"/></svg><svg class="titlecard__mol c" aria-hidden="true"><use href="#mol"/></svg>
           <span class="titlecard__brand">ANKARA LAB</span>
           <h1 class="titlecard__h">Неғұрлым көп <svg class="ico c-dk" aria-hidden="true"><use href="#i-up"/></svg> оқысаң, соғұрлым аз ауырасың</h1>
           <p class="titlecard__s"><b class="tr c-dk" lang="tr" data-say="-dıkça">-DIkçA</b>, <b class="tr c-sur" lang="tr" data-say="-dığı sürece">-DIğI sürece</b> және <b class="tr c-boy" lang="tr" data-say="boyunca">boyunca</b> туралы жеті көріністі фильм.</p>

@@ -257,6 +257,9 @@ i[data-ui], .ru { font-style: normal; color: var(--muted); font-size: .92em; dis
 .map { position: relative; border-radius: 26px; overflow: hidden; background: #8fd6f7; box-shadow: 0 20px 40px rgba(170, 95, 20, .25), inset 0 0 0 8px #fff; }
 .map svg { display: block; width: 100%; height: auto; }
 .pin { cursor: pointer; }
+/* подписи карты читаются на телефоне, Kordon стоит слева от булавки, Alsancak над ней */
+.pin text { font-size: 15px; paint-order: stroke; stroke: rgba(255, 255, 255, .75); stroke-width: 4px; stroke-linejoin: round; }
+@media (max-width: 767px) { .pin text { font-size: 22px; } }
 .pin:focus-visible { outline: none; }
 .pin:focus-visible circle.pin__dot { stroke: var(--ink); stroke-width: 4; }
 .advice { display: grid; gap: 10px; padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 16px 34px rgba(170, 95, 20, .2); min-height: 200px; align-content: start; }
@@ -283,6 +286,17 @@ i[data-ui], .ru { font-style: normal; color: var(--muted); font-size: .92em; dis
 .bh { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); align-self: end; padding: 4px 6px; }
 .bp { display: grid; place-items: center; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; }
 .cell { min-height: 52px; padding: 8px 8px; border-radius: 14px; border: 0; background: #fff; color: var(--ink); cursor: pointer; text-align: left; font-weight: 700; font-size: clamp(13px, 2.6vw, 17px); overflow-wrap: anywhere; box-shadow: 0 4px 12px rgba(5, 58, 94, .1); }
+/* на телефоне формы целиком: рядом “могу” и “не могу”, вопрос строкой ниже, шапка стоит так же */
+@media (max-width: 479px) {
+  .bento { grid-template-columns: 56px repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; row-gap: 6px; }
+  .bento > :nth-child(4n+1) { grid-column: 1; grid-row: span 2; }
+  .bento > :nth-child(4n+3) { grid-column: 2 / 4; }
+  .bento > :nth-child(4n+4) { grid-column: 3; }
+  .bento > .bp { margin-bottom: 6px; } .bento > .cell--q { margin-bottom: 6px; }
+  .bh { font-size: 12px; align-self: center; }
+  .cell { min-height: 44px; font-size: clamp(13px, 3.8vw, 16px); }
+}
+@media (max-width: 359px) { .bento { grid-template-columns: 42px repeat(2, minmax(0, 1fr)); column-gap: 6px; } .cell { padding: 8px 5px; font-size: 12.5px; } }
 .cell b { color: var(--red); }
 .cell--q b { color: var(--green); }
 .cell--n b { color: var(--red2); }
@@ -399,16 +413,19 @@ i[data-ui], .ru { font-style: normal; color: var(--muted); font-size: .92em; dis
 .sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--sea); }
 .sb__mark.is-read::after { background: var(--green); box-shadow: inset 0 0 0 2px #fff; }
 @media (min-width: 768px) {
+  main { padding-right: 52px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 30px; height: min(64dvh, 560px); }
   .sb__track { left: 11px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; background: repeating-linear-gradient(180deg, #fff 0 12px, var(--red) 12px 24px); }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); }
   .sb__buoy { left: 50%; top: calc(var(--p, 0) * 100%); width: 30px; height: 30px; }
   .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-  main { padding-right: 52px; }
 }
 @media (min-width: 768px) { .sb__mark .sb__tip { position: absolute; right: 34px; top: 50%; translate: 0 -50%; white-space: nowrap; padding: 3px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; visibility: hidden; } }
 @media (hover: hover) and (min-width: 768px) { .sb__mark:hover .sb__tip { visibility: visible; } }
-@media (max-width: 767px) { .sb__tip { display: none; } }
+@media (max-width: 1279.98px) { .sb__tip { display: none; }
+}
 
 @media (max-width: 767px) { [data-drift] { display: none; } .pcard { padding: 14px; } }
 /* old browsers */
@@ -816,7 +833,7 @@ i[data-ui], .ru { font-style: normal; color: var(--muted); font-size: .92em; dis
           <path id="tp-yellow" d="M110 40V230H260V250" fill="none" stroke="#e3a600" stroke-width="4" stroke-dasharray="7 6"/>
           <path id="tp-blue" d="M110 40V380H260V400" fill="none" stroke="#1677d6" stroke-width="4" stroke-dasharray="7 6"/>
           <path id="tp-grey" d="M110 40V520" fill="none" stroke="#8aa3b6" stroke-width="4" stroke-dasharray="7 6"/>
-          <g class="tnode" data-tn="1" tabindex="0" role="button" aria-label="Шаг 1"><rect x="6" y="40" width="210" height="76" rx="16" fill="#fff" stroke="#0b2a44" stroke-width="3"/><text x="20" y="70" font-size="16" font-weight="700" fill="#0b2a44">1. Вопрос с частицей mi?</text><text x="20" y="94" font-size="14" fill="#4d6a82">miyim, misin, misiniz</text></g>
+          <g class="tnode" data-tn="1" tabindex="0" role="button" aria-label="Шаг 1"><rect x="6" y="40" width="210" height="76" rx="16" fill="#fff" stroke="#0b2a44" stroke-width="3"/><text x="20" y="70" font-size="15" font-weight="700" fill="#0b2a44">1. Вопрос с частицей mi?</text><text x="20" y="94" font-size="14" fill="#4d6a82">miyim, misin, misiniz</text></g>
           <g class="tnode" data-tn="2" tabindex="0" role="button" aria-label="Шаг 2"><rect x="6" y="190" width="210" height="76" rx="16" fill="#fff" stroke="#0b2a44" stroke-width="3"/><text x="20" y="220" font-size="16" font-weight="700" fill="#0b2a44">2. Про погоду, событие,</text><text x="20" y="244" font-size="16" font-weight="700" fill="#0b2a44">третьего человека?</text></g>
           <g class="tnode" data-tn="3" tabindex="0" role="button" aria-label="Шаг 3"><rect x="6" y="340" width="210" height="76" rx="16" fill="#fff" stroke="#0b2a44" stroke-width="3"/><text x="20" y="370" font-size="16" font-weight="700" fill="#0b2a44">3. Говоришь «ты» и</text><text x="20" y="394" font-size="16" font-weight="700" fill="#0b2a44">предлагаешь вариант?</text></g>
           <g data-leaf="green"><rect x="226" y="100" width="128" height="56" rx="14" fill="#22b46a"/><text x="290" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">МОЖНО?</text></g>
@@ -1606,7 +1623,7 @@ addEventListener('DOMContentLoaded', () => {
     g.setAttribute('tabindex', '0');
     g.setAttribute('role', 'button');
     g.setAttribute('aria-label', p.name);
-    g.innerHTML = `<g class="pin__body"><use href="#i-pin" x="${p.x - 18}" y="${p.y - 46}" width="36" height="46" style="color:${i % 2 ? '#1677d6' : '#f2402c'}"/></g><circle class="pin__dot" cx="${p.x}" cy="${p.y}" r="5" fill="#0b2a44" opacity=".25"/><text x="${p.x}" y="${p.y + 20}" text-anchor="middle" font-size="14" font-weight="800" fill="#0b2a44" data-ui>${p.name}</text>`;
+    g.innerHTML = `<g class="pin__body"><use href="#i-pin" x="${p.x - 18}" y="${p.y - 46}" width="36" height="46" style="color:${i % 2 ? '#1677d6' : '#f2402c'}"/></g><circle class="pin__dot" cx="${p.x}" cy="${p.y}" r="5" fill="#0b2a44" opacity=".25"/><text x="${p.x + (p.id === 'kordon' ? -22 : 0)}" y="${p.y + ({ kordon: -4, alsancak: -54 }[p.id] || 24)}" text-anchor="${p.id === 'kordon' ? 'end' : 'middle'}" font-size="14" font-weight="800" fill="#0b2a44" data-ui>${p.name}</text>`;
     g.addEventListener('click', () => place(i));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(i); } });
     pinsG.append(g);
@@ -2119,7 +2136,7 @@ addEventListener('DOMContentLoaded', () => {
   const secs = $$('[data-section]');
   const TITLES = { hero: 'Начало', story: 'Крючок', guess: 'Угадай', form: 'Форма', izin: 'Можно?', ihtimal: 'Может быть', tavsiye: 'Советую', compare: 'Сравнение', bento: 'Таблица', tree: 'Алгоритм', mnemo: 'Мнемоника', scene: 'Кордон', gallery: 'Галерея', lab: 'Лаборатория', traps: 'Ловушки', video: 'Видео', practice: 'Практика', check: 'Проверка', cheat: 'Шпаргалка' };
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = el('button', { type: 'button', class: 'sb__mark', 'data-key': s.dataset.section, 'aria-label': `К разделу «${TITLES[s.dataset.section] || s.dataset.section}»` }, el('span', { class: 'sb__tip', 'data-ui': '', text: TITLES[s.dataset.section] || '' }));
     b.addEventListener('click', (e) => { e.stopPropagation(); s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });

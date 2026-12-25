@@ -25,7 +25,7 @@
   --f: 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --ak-bg: #11161a; --ak-surface: #171d22; --ak-ink: #f1f3ee; --ak-muted: #9aa3aa; --ak-line: #2a3238;
   --ak-accent: #d4f53c; --ak-accent-ink: #0a0c0d; --ak-accent-soft: rgba(212, 245, 60, .14);
-  --ak-good: #7be495; --ak-good-soft: rgba(123, 228, 149, .14); --ak-bad: #ff7a66; --ak-bad-soft: rgba(255, 122, 102, .14);
+  --ak-good: #7be495; --ak-answer-ink: #fff; --ak-good-soft: rgba(123, 228, 149, .14); --ak-bad: #ff7a66; --ak-bad-soft: rgba(255, 122, 102, .14);
   --ak-radius: 22px; --ak-radius-sm: 14px; --ak-font: var(--f); --ak-font-display: var(--f);
 }
 [data-pair="0"] { background: rgba(120, 160, 255, .14); border-color: #5f86e8; }
@@ -356,7 +356,7 @@ small[data-ui], .ru { color: var(--muted); }
 .sb__mark { position: absolute; top: 50%; left: calc(var(--at, 0) * 100%); width: 28px; height: 28px; translate: -50% -50%; border: 0; padding: 0; background: none; cursor: pointer; pointer-events: auto; }
 .sb__mark::after { content: ''; position: absolute; inset: 11px; background: #07090b; box-shadow: inset 0 0 0 1.5px var(--w); }
 .sb__mark.is-read::after { background: var(--neon); box-shadow: none; }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 18px; top: 50%; translate: 0 -50%; width: 30px; height: min(62dvh, 540px); }
   .sb__rail { left: 13px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); }
@@ -364,6 +364,40 @@ small[data-ui], .ru { color: var(--muted); }
   .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ===== края и движение, 12.2026 ===== */
+.eq__r span { padding: .1em .06em .22em 0; margin: -.1em 0 -.22em; } /* хвосты g и y целиком */
+.kadar-o, .kadar-f { padding: 0 .08em 0 .04em; } /* R не срезана */
+@media (min-width: 768px) {
+  .rally .scene-h { max-width: 36vw; } .rally .scene-h h2 { font-size: clamp(32px, 4.1vw, 72px); } /* ракетка рядом с заголовком, а не под ним */
+  .coach-h { right: 84px; } .ruline { top: 27%; }
+}
+@media (max-width: 767px) {
+  .hdemo .btn { margin-left: auto; } /* кнопка не под кнопкой звука */
+  .rally__svg { top: 120px; height: calc(100% - 120px); } /* ракетка ниже заголовка */
+  .rcount { top: 212px; max-width: 120px; } .rcount span { display: block; font-size: 12px; letter-spacing: .06em; line-height: 1.3; }
+  .racts .rbar { left: 76px; }
+  .vw { right: 4vw; top: 65%; width: min(62vw, 32vh); }
+  .htrack { top: auto; bottom: 48px; translate: 0; } .cc { height: clamp(230px, calc(100svh - 370px), 460px); } /* карточки под вступлением */
+  .bitti { bottom: 118px; }
+}
+/* без движения сцены идут обычным потоком: весь текст на виду */
+.no-anim .stage { display: grid; gap: 26px; align-content: start; padding: 84px clamp(16px, 5vw, 64px) 64px; }
+.no-anim .stage > * { min-width: 0; }
+.no-anim #heroSt { display: block; height: 100svh; min-height: 640px; padding: 0; }
+.no-anim :is(.sprog, .mouse, #heroFin, .gball, .nball, .kadar-o) { display: none; }
+.no-anim :is(.scene-h, .story__grid, .rally__svg, .rcount, .racts, .rbar, .fcaps, .icaps, .ncaps, .tcaps, .fcaps2, .bp, .morph, .eq, .vw, .ruline, .trline, .kadar-f, .tracks, .coach-h, .htrack, .bitti, .sig, #finSt > .row) { position: relative !important; inset: auto !important; translate: none; }
+.no-anim .story__grid { padding: 0; }
+.no-anim .rally__svg { height: auto; aspect-ratio: 1000 / 620; border-radius: 20px; }
+.no-anim .rcount { max-width: none; text-align: left; }
+.no-anim .racts { padding: 0; background: none; } .no-anim .act { max-width: 56ch; } .no-anim .rbar { margin-top: 24px; }
+.no-anim .bp { justify-self: start; margin-top: 44px; }
+.no-anim :is(.morph, .ruline, .trline) { width: auto; justify-content: flex-start; text-align: left; }
+.no-anim .ruline .ne { text-decoration: line-through; }
+.no-anim .kadar-f { clip-path: none; order: 1; font-size: clamp(64px, 18vw, 200px); } .no-anim .trline { order: 2; } .no-anim .ncaps { order: 3; }
+.no-anim .vw { width: min(74vw, 340px); justify-self: center; margin: 24px 0; }
+.no-anim .tracks { margin-top: 20px; } .no-anim .playhead { position: absolute !important; inset: -14px 0 -14px auto !important; }
+.no-anim .htrack { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); padding: 0; } .no-anim .cc { width: auto; height: auto; min-height: 210px; }
+.no-anim .bitti { justify-self: start; font-size: clamp(90px, 26vw, 300px); }
 </style>
 </head>
 <body>
@@ -990,7 +1024,7 @@ addEventListener('DOMContentLoaded', () => {
     if (!A) return;
     const M = [['gel', 'en', 'e'], ['dur', 'an', 'a'], ['okuy', 'an', 'a'], ['gid', 'en', 'e'], ['diy', 'en', 'e']];
     const setW = (k) => { $('#bRootT').textContent = M[k][0]; $('#bAnT').textContent = M[k][1]; $('#bAT').textContent = M[k][2]; };
-    gsap.set('#bRoot', { y: -300, rotation: -12 }); gsap.set('#bAn', { x: '60vw' }); gsap.set('#bA', { x: '60vw' }); gsap.set('#bK', { x: '70vw' });
+    gsap.set('#bRoot', { y: -110, rotation: -12 }); /* края: корень не падает сквозь заголовок */ gsap.set('#bAn', { x: '60vw' }); gsap.set('#bA', { x: '60vw' }); gsap.set('#bK', { x: '70vw' });
     gsap.set('.blk__d', { scaleX: 0 }); gsap.set('#morph span', { y: 40, autoAlpha: 0 });
     let last = -1;
     scene('#formSt', '360%', (tl, st) => {
@@ -1024,7 +1058,7 @@ addEventListener('DOMContentLoaded', () => {
         .to('.vw', { scale: 1, autoAlpha: 1, duration: .6, ease: 'back.out(1.6)' }, 3.4)
         .to('#vwRot', { rotation: 360, svgOrigin: '0 0', duration: 2 }, 3.6)
         .to({}, { duration: .6 });
-    }, (s) => { const k = Math.min(3, Math.max(0, Math.floor((s.progress - .58) / .1))); if (s.progress > .58 && k !== last) { last = k; $('#vwT').textContent = V[k][0]; gsap.fromTo('#vwT', { scale: .5 }, { scale: 1, duration: .4, ease: 'back.out(3)', svgOrigin: '0 0' }); } });
+    }, (s) => { const k = Math.min(3, Math.max(0, Math.floor((s.progress - .58) / .1))); if (s.progress > .58 && k !== last) { last = k; $('#vwT').textContent = V[k][0]; gsap.fromTo('#vwT', { autoAlpha: 0 }, { autoAlpha: 1, duration: .35 }); /* края: слово остаётся в центре круга */ } });
   });
 
   /* ======================= СЦЕНА 6 · NOTNEG ======================= */
@@ -1123,8 +1157,11 @@ addEventListener('DOMContentLoaded', () => {
     const dot = $('#fdot'), ask = $('#fAsk'), res = $('#fRes');
     const R = { 1: ['Sen gelene kadar bekliyorum.', 'обычная форма'], 2: ['Ders bitinceye kadar telefonları kapatın.', 'книжная форма'], 3: ['Akşama kadar çalışıyorum.', 'без глагола: -(y)A kadar'] };
     let step = 0;
+    /* края: на телефоне схема шире карточки, лента едет за мячом */
+    const flowSc = $('.flow__sc'), follow = () => { const q = dot.getBoundingClientRect(), w = flowSc.getBoundingClientRect(); flowSc.scrollLeft += (q.left + q.width / 2 - w.left - w.width / 2) * .3; };
+    requestAnimationFrame(() => { for (let i = 0; i < 20; i++) follow(); });
     const place = () => { const p = $('#fp1').getPointAtLength(0); if (A) gsap.set(dot, { x: p.x, y: p.y }); else { dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); } };
-    const run = (path, a, b, done) => { if (!A) { const L = path.getTotalLength(), p = path.getPointAtLength(L * b); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); if (done) done(); return; } gsap.to(dot, { duration: .9, ease: 'power1.inOut', motionPath: { path, align: path, alignOrigin: [.5, .5], start: a, end: b }, onComplete: done }); };
+    const run = (path, a, b, done) => { if (!A) { const L = path.getTotalLength(), p = path.getPointAtLength(L * b); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); for (let i = 0; i < 20; i++) follow(); if (done) done(); return; } gsap.to(dot, { duration: .9, ease: 'power1.inOut', motionPath: { path, align: path, alignOrigin: [.5, .5], start: a, end: b }, onUpdate: follow, onComplete: done }); };
     const finish = (k) => { res.innerHTML = `<span lang="tr" data-say="${R[k][0]}" style="font-weight:800;font-size:20px;color:#d4f53c">${R[k][0]}</span><small>${R[k][1]}</small>`; say(R[k][0]); spark(res); };
     function pick(y) {
       if (step === 0) { if (y) { step = 1; ask.textContent = 'стиль: книжный?'; run($('#fp1'), 0, .55); } else { run($('#fp3'), 0, 1, () => finish(3)); step = 0; } }
@@ -1290,7 +1327,7 @@ addEventListener('DOMContentLoaded', () => {
   safe(() => {
     const bar = $('[data-scrollbar]'), rail = $('#sbRail'), secs = $$('[data-section]');
     const maxS = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vertical = () => matchMedia('(min-width: 768px)').matches;
+    const vertical = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

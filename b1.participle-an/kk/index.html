@@ -620,7 +620,8 @@ addEventListener('DOMContentLoaded', () => {
       const camera = (tl, sel, dur) => {
         $$(`${sel} .layer[data-depth]`).forEach((l) => tl.fromTo(l, { yPercent: 4 * l.dataset.depth }, { yPercent: -4 * l.dataset.depth, xPercent: -3 * l.dataset.depth, ease: 'none', duration: dur }, 0));
         const fin = $(`${sel} .flood[data-in]`);
-        if (fin) tl.fromTo(fin, { scale: 70 }, { scale: 0, duration: 1.1, ease: 'power2.out' }, 0);
+        /* заливка открывается, пока сцена въезжает: сплошного цвета на весь экран нет */
+        if (fin) G.fromTo(fin, { scale: 70 }, { scale: 0, ease: 'power2.out', scrollTrigger: { trigger: sel, start: 'top 95%', end: 'top 22%', scrub: true } });
       };
       const subs = (tl, sel, times) => {
         const ss = $$(`${sel} .sub`);
@@ -635,7 +636,8 @@ addEventListener('DOMContentLoaded', () => {
         if (!desk) tl.to(`${sel} .sub:last-child`, { autoAlpha: 0, y: 20, duration: 0.4 }, 'act');
         tl.to({}, { duration: 2.6 });
         const out = $(`${sel} .flood:not([data-in])`);
-        if (out) tl.to(out, { scale: 70, duration: 1.2, ease: 'power2.in' });
+        const next = $(sel).nextElementSibling;
+        if (out && next && next.querySelector('.flood[data-in]')) G.fromTo(out, { scale: 0 }, { scale: 70, ease: 'power2.in', immediateRender: false, scrollTrigger: { trigger: next, start: 'top 80%', end: 'top 5%', scrub: true } });
       };
 
       /* 1 — причал: общий план, камера едет к лодкам, герой садится не туда */
@@ -747,7 +749,7 @@ addEventListener('DOMContentLoaded', () => {
     });
 
     /* лаборатория, дубли, постер — появляются пачками */
-    ScrollTrigger.batch('#s-kd .panel, #s-lab .panel, .take, .poster__cell, #game', { start: 'top 88%', once: true, onEnter: (els) => G.from(els, { y: 50, rotation: -1.5, stagger: 0.1, duration: 0.7, ease: 'power3.out' }) });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ScrollTrigger.batch('#s-kd .panel, #s-lab .panel, .take, .poster__cell, #game', { start: 'top 88%', once: true, onEnter: (els) => G.from(els, { y: 50, rotation: -1.5, stagger: 0.1, duration: 0.7, ease: 'power3.out' }) });
 
     /* финал: катамаран отчаливает, вода течёт — только когда постер на экране */
     const water = G.to('.fin-water', { strokeDashoffset: -28, duration: 0.8, ease: 'none', repeat: -1, paused: true });

@@ -64,7 +64,7 @@ p{margin:0 0 12px;max-width:65ch}
 .hero p{color:rgba(255,255,255,.94);font-size:17px}
 .hero .tq{color:#fff;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)) no-repeat 0 92%/100% 40%}
 @keyframes rise{from{transform:translateY(30px) rotate(2deg)}to{transform:none}}
-.tiles{position:relative;display:block;width:100%;height:190px;margin:10px 0 18px;border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left}
+.tiles{position:relative;display:block;width:100%;height:252px;margin:10px 0 18px;border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left}
 .tile{position:absolute;padding:14px 22px;border-radius:20px;font-size:34px;font-weight:700;letter-spacing:-.02em;box-shadow:0 26px 50px rgba(0,20,90,.28);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1)}
 .tile small{display:block;font-size:12px;font-weight:500;opacity:.7}
 .t-adj{background:#fff;color:var(--blue);rotate:-6deg;animation:tileIn .9s .2s cubic-bezier(.2,.8,.2,1) both}
@@ -110,6 +110,8 @@ p{margin:0 0 12px;max-width:65ch}
 .slides-t{display:flex}
 .slide{min-width:100%;padding-right:6px;color:var(--text);line-height:1.6}
 .slide p{margin-bottom:8px}
+/* соседние слайды истории скрыты, пока не их очередь: не торчат из-за края */
+.slide.off{visibility:hidden;transition:visibility 0s .6s}
 .car-ctl{display:flex;align-items:center;gap:10px;margin-top:14px}
 .arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:#fff;color:#7a8098;cursor:pointer}
 .arr svg{width:18px;height:18px}
@@ -266,7 +268,7 @@ p{margin:0 0 12px;max-width:65ch}
   .wrap{padding:0 28px}
   .sec{padding:88px 0 32px}
   .hero-card{padding:80px 44px 36px}
-  .tiles{height:230px}
+  .tiles{height:270px}
   .tile{font-size:48px}
   .route{grid-template-columns:1fr 1fr}
   .flip-grid{grid-template-columns:repeat(4,1fr)}
@@ -274,7 +276,7 @@ p{margin:0 0 12px;max-width:65ch}
   .scene{height:170px}
   .final{margin:40px 20px 0;padding:44px}
 }
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:14px;top:50%;translate:0 -50%;width:8px;height:min(60dvh,520px)}
   .sb__track{border-radius:8px}
   .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%);border-radius:8px}
@@ -284,7 +286,7 @@ p{margin:0 0 12px;max-width:65ch}
 @media (min-width:980px){
   .hero-card{padding:100px 56px 44px}
   .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-  .tiles{height:300px}
+  .tiles{height:384px} /* подпись стоит под плитками, а не на них */
   .pos1{left:6%;top:40px}.pos2{left:36%;top:150px}
   .tile{font-size:58px;padding:20px 30px}
   .rule-head{grid-template-columns:auto 1fr;gap:28px;align-items:end}
@@ -294,7 +296,8 @@ p{margin:0 0 12px;max-width:65ch}
   .cheat{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   .traps{grid-template-columns:repeat(4,1fr)}
 }
-@media (max-width:767px){.sb__mark{width:28px;height:28px}}
+@media (max-width: 1279.98px) {.sb__mark{width:28px;height:28px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sb__tom{rotate:0deg}
@@ -316,6 +319,10 @@ p{margin:0 0 12px;max-width:65ch}
 .dr-lines{font-weight:700;font-size:17px;min-height:26px;display:flex;flex-wrap:wrap;gap:6px}
 .dr-lines span{padding:2px 8px;border-radius:8px;background:var(--soft)}
 @media (min-width:560px){.dr-opts{grid-template-columns:repeat(3,1fr)}}
+
+/* мелкие подписи маршрута читаются и на светлом краю градиента */
+.route button{background:rgba(10,24,110,.2)}
+.route button em{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -756,6 +763,7 @@ addEventListener('DOMContentLoaded', () => {
       cnt.textContent = `${i + 1} / ${n}`;
       $$('i', dots).forEach((d, j) => d.classList.toggle('on', j === i));
       pv.disabled = i === 0; nx.disabled = i === n - 1;
+      [...t.children].forEach((x, j) => x.classList.toggle('off', j !== i));
       const tq = $$('.tq', t.children[i]);
       if (G && tq.length) G.fromTo(tq, { scale: .85 }, { scale: 1, duration: .5, ease: 'back.out(3)', delay: .3 });
     };
@@ -1038,7 +1046,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

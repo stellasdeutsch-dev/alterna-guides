@@ -52,11 +52,15 @@
 .lx-app__ico svg { display: block; width: 26px; height: 26px; }
 .lx-app__t { display: grid; min-width: 0; line-height: 1.25; }
 .lx-app__t b { font-size: 1.12em; letter-spacing: -.01em; }
-.lx-app__t small { color: var(--lx-muted); font-size: .86em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lx-app__t small { color: var(--lx-muted); font-size: .86em; line-height: 1.3; overflow-wrap: anywhere; text-wrap: pretty; }
 .lx-lessons { display: flex; gap: 4px; margin-left: auto; padding: 3px; border-radius: 999px; background: var(--lx-paper); }
 .lx-lessons a { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 999px; color: var(--lx-muted); font-weight: 700; text-decoration: none; }
 .lx-lessons a[aria-current] { background: var(--lx-surf); color: var(--lx-accent); box-shadow: var(--lx-shadow); }
 .lx-lessons::before { content: 'урок'; align-self: center; padding: 0 4px 0 10px; color: var(--lx-muted); font-size: 12px; font-weight: 700; }
+/* английская версия; у двух дизайнов своя подпись */
+[lang="en"] .lx .lx-lessons::before { content: 'part'; }
+[lang="en"] .lx[data-design="glic"] .lx-lessons::before { content: 'part:'; }
+[lang="en"] .lx[data-design="ring"] .lx-lessons::before { content: 'round'; }
 .lx-app__prog { flex: none; width: 48px; height: 48px; margin-left: auto; }
 .lx-lessons + .lx-app__prog { margin-left: 0; }
 
@@ -99,7 +103,7 @@
 .lx-tab__ico { grid-row: span 2; }
 .lx-tab__ico svg { display: block; width: 19px; height: 19px; }
 .lx-tab b { font-size: 14px; line-height: 1.15; font-weight: 700; }
-.lx-tab small { font-size: 11.5px; line-height: 1.15; }
+.lx-tab small { font-size: 12px; line-height: 1.15; }
 .lx-tab[aria-selected="true"] { background: var(--lx-surf); color: var(--lx-accent); box-shadow: 0 1px 2px rgba(20, 23, 34, .06), 0 6px 16px -8px rgba(20, 23, 34, .25); }
 .lx-tab:focus-visible { outline: 3px solid color-mix(in srgb, var(--lx-accent) 45%, transparent); outline-offset: 1px; }
 .lx-tab__ok { position: absolute; top: 3px; right: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--ak-good, #16a34a); transform: scale(0); }
@@ -146,7 +150,7 @@
 .lx-group:first-of-type { margin-top: 8px; }
 .lx-group__ico { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--lx-accent); color: var(--lx-on); }
 .lx-group__ico svg { width: 17px; height: 17px; }
-.lx-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); align-items: start; }
+.lx-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); align-items: start; } /* 330: длинное слово помещается рядом со значком и кнопкой */
 .lx-card {
   position: relative; display: grid; gap: 10px; padding: 18px; border-radius: var(--lx-r); overflow-wrap: anywhere; cursor: pointer;
   background: var(--lx-card); box-shadow: var(--lx-shadow); outline: none; transition: box-shadow .2s;
@@ -318,7 +322,8 @@
 
 /* ---------- шпаргалка ---------- */
 .lx-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: var(--lx-r); background: var(--lx-surf); box-shadow: var(--lx-shadow); overflow: hidden; }
-.lx-table td { padding: 11px 16px; border-bottom: 1px solid var(--lx-line); vertical-align: top; overflow-wrap: anywhere; }
+.lx-table td { padding: 11px 16px; border-bottom: 1px solid var(--lx-line); vertical-align: top; overflow-wrap: break-word; }
+@media (max-width: 399px) { .lx .lx-table td { padding-left: 11px; padding-right: 9px; font-size: 14.5px; } .lx .lx-table td[lang="tr"] { width: auto; } .lx .lx-table td small { font-size: 12.5px; letter-spacing: 0; } }
 .lx-table tr:last-child td { border-bottom: 0; }
 .lx-table td[lang="tr"] { width: 46%; font-weight: 700; cursor: pointer; }
 .lx-table td small { display: block; color: var(--lx-muted); font-weight: 400; font-size: .85em; }
@@ -332,17 +337,39 @@
 .lx[data-design] .lx-tabs { bottom: env(safe-area-inset-bottom); }
 .lx[data-design] .ak-voice { bottom: calc(74px + env(safe-area-inset-bottom)); }
 
+/* полоса разделов длиннее экрана: край мягко уходит, видно, что дальше есть ещё (классы ставит lexicon.js) */
+.lx-tabs.has-next { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.lx-tabs.has-prev { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); }
+.lx-tabs.has-prev.has-next { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+
 /* ---------- телефон ---------- */
 @media (max-width: 767px) {
   .lx-app { gap: 10px; }
   .lx-app__logo { width: 40px; height: 40px; border-radius: 13px; }
   .lx-app__ico svg { width: 22px; height: 22px; }
   .lx-lessons::before { display: none; }
+  /* подпись темы целиком: на телефоне она уходит отдельной строкой под шапку */
+  .lx-app { flex-wrap: wrap; row-gap: 6px; }
+  .lx-app__t { display: contents; }
+  .lx-app .lx-app__prog { width: 42px; height: 42px; }
+  .lx .lx-app .lx-app__t b { white-space: normal; flex: 1 1 0; min-width: min-content; line-height: 1.2; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .lx-app__t small { flex: 1 0 100%; order: 9; }
   .lx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lx-tabs { margin-left: -8px !important; margin-right: -8px !important; border-radius: 18px; }
   .lx-tab { padding: 4px 11px; }
   .lx-search { flex-basis: 100%; margin-left: 0; }
   .lx-msg { max-width: 94%; }
+}
+
+@media (max-width: 374px) {
+  .lx .lx-card { padding-left: 13px; padding-right: 13px; }
+  .lx .lx-card__top { gap: 7px; }
+  .lx .lx-card__w { min-width: min-content; overflow-wrap: break-word; }
+  .lx .lx-card__ru { font-size: 14.5px; letter-spacing: -.01em; }
+  .lx .lx-app { column-gap: 7px; }
+  .lx .lx-card__acts button { padding-left: 6px; padding-right: 6px; font-size: 14px; letter-spacing: -.01em; overflow-wrap: normal; white-space: nowrap; }
+  .lx .lx-table td { padding-left: 8px; padding-right: 7px; font-size: 13.5px; letter-spacing: -.01em; }
+  .lx-app .lx-lessons a { min-width: 36px; padding-left: 0; padding-right: 0; }
 }
 
 @media (hover: hover) {

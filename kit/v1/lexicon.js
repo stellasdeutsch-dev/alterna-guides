@@ -5,6 +5,27 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* язык интерфейса: <html lang>; русская строка служит ключом */
+  const EN = {
+    'Пройдено разделов: {0} из {1}': "Sections completed: {0} of {1}",
+    'Слово': "Word",
+    'Примеры': "Examples",
+    'Тест пройден': "Test passed",
+    'Пока меньше 80%': "Below 80% for now",
+    'Верно {0} из {1}.': "{0} of {1} correct.",
+    'Урок засчитается, когда разделы прочитаны.': "The lesson will count once you have read all the sections.",
+    'Посмотри ошибки и пройди тест ещё раз.': "Check your mistakes and take the test again.",
+    'верно: {0}': "correct: {0}",
+    'ошибок: {0}': "mistakes: {0}",
+    'Ошибки и объяснения': "Mistakes and explanations",
+    'Начать переписку': "Start the chat",
+    'Подсказка: {0}': "Hint: {0}",
+    '{0} из {1} с первой попытки': "{0} of {1} on the first try",
+    'Как местный!': "Like a local!",
+    'Пройди ещё раз: станет легче.': "Try it again: it gets easier.",
+    'Ещё раз': "Again",
+  };
+  const T = (s, ...a) => ((document.documentElement.lang || 'ru').startsWith('en') ? EN[s] ?? s : s).replace(/\{(\d)\}/g, (_, i) => a[i]);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = () => !!window.gsap && !reduce;
   const say = (t) => window.AlternaKit?.speak(t);
@@ -36,7 +57,25 @@
   }
 
   /* ---------- вкладки ---------- */
+  /* заголовок: самое длинное слово должно помещаться целиком, иначе кегль уменьшается */
+  const fitWords = (sel) => {
+    const run = () => $$(sel).forEach((h) => {
+      h.style.fontSize = ''; h.style.overflowWrap = 'normal'; h.style.hyphens = 'manual';
+      const w = h.clientWidth;
+      if (w && h.scrollWidth > w + 1) {
+        h.style.fontSize = Math.max(18, Math.floor(parseFloat(getComputedStyle(h).fontSize) * w / h.scrollWidth * 0.98)) + 'px';
+        if (h.scrollWidth > h.clientWidth + 1) h.style.overflowWrap = '';
+      }
+    });
+    let t = 0, was = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === was) return; was = innerWidth; clearTimeout(t); t = setTimeout(run, 120); });
+    if (document.fonts) document.fonts.ready.then(run); else run();
+  };
+  fitWords('.lx h1, .lx h2');
+  /* полоса длиннее экрана: классы для мягкого края */
+  const softEdge = (el) => { if (!el) return; let f = 0; const upd = () => { f = 0; const max = el.scrollWidth - el.clientWidth; el.classList.toggle('has-prev', max > 4 && el.scrollLeft > 6); el.classList.toggle('has-next', max > 4 && el.scrollLeft < max - 6); }; const ask = () => { f = f || requestAnimationFrame(upd); }; el.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); if (document.fonts) document.fonts.ready.then(ask); ask(); };
   const nav = $('.lx-tabs');
+  softEdge(nav);
   const tabs = $$('.lx-tab');
   const panels = $$('.lx-panel');
   const keys = tabs.map((t) => t.dataset.tab);
@@ -118,7 +157,7 @@
   function ring() {
     const pct = Math.round((100 * done.size) / Math.max(1, keys.length));
     setRing($('.lx-app__ring'), pct, `${pct}%`);
-    $('.lx-app__prog')?.setAttribute('title', `Пройдено разделов: ${done.size} из ${keys.length}`);
+    $('.lx-app__prog')?.setAttribute('title', T('Пройдено разделов: {0} из {1}', done.size, keys.length));
   }
   function mark(k) {
     if (!keys.includes(k) || done.has(k)) return;
@@ -206,7 +245,7 @@
     const flip = (c) => {
       const open = !c.classList.contains('is-flipped');
       const btn = $('.lx-card__flip', c);
-      const set = () => { c.classList.toggle('is-flipped', open); btn.textContent = open ? 'Слово' : 'Примеры'; btn.setAttribute('aria-expanded', String(open)); };
+      const set = () => { c.classList.toggle('is-flipped', open); btn.textContent = T(open ? 'Слово' : 'Примеры'); btn.setAttribute('aria-expanded', String(open)); };
       if (!anim()) { set(); return; }
       gsap.timeline()
         .to(c, { rotationY: 90, duration: 0.16, ease: 'power1.in', transformPerspective: 900 })
@@ -275,7 +314,7 @@
     onEnter.tarih = (first) => {
       if (!anim()) return;
       gsap.from($$('p', box), { y: 18, opacity: 0, duration: 0.45, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity' });
-      if (first) gsap.fromTo(tws, { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, stagger: 0.05, delay: 0.4, ease: 'power1.inOut', clearProps: 'transform' });
+      if (first) tws.forEach((w, i) => w.animate?.([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 360, delay: 400 + i * 50, easing: 'ease-in-out' })); // без gsap: он на скрытой вкладке переносит слова в конец абзаца
     };
   }
 
@@ -404,15 +443,15 @@
       txt.textContent = `${pct}%`;
       svg.append(txt);
       const info = el('div', 'lx-res__info');
-      info.append(el('b', '', pass ? 'Тест пройден' : 'Пока меньше 80%'), el('p', '', `Верно ${c} из ${t}. ${pass ? 'Урок засчитается, когда разделы прочитаны.' : 'Посмотри ошибки и пройди тест ещё раз.'}`));
+      info.append(el('b', '', T(pass ? 'Тест пройден' : 'Пока меньше 80%')), el('p', '', `${T('Верно {0} из {1}.', c, t)} ${T(pass ? 'Урок засчитается, когда разделы прочитаны.' : 'Посмотри ошибки и пройди тест ещё раз.')}`));
       const legend = el('p', 'lx-res__legend');
-      legend.append(el('span', 'is-good', `верно: ${c}`), el('span', 'is-bad', `ошибок: ${t - c}`));
+      legend.append(el('span', 'is-good', T('верно: {0}', c)), el('span', 'is-bad', T('ошибок: {0}', t - c)));
       info.append(legend);
       res.append(svg, info);
       if (mistakes.length) {
         const ol = el('ol', 'lx-res__list');
         mistakes.forEach((m) => { const li = el('li'); li.append(el('b', '', m.q), el('span', '', m.why)); ol.append(li); });
-        const h = el('p', 'lx-res__h', 'Ошибки и объяснения');
+        const h = el('p', 'lx-res__h', T('Ошибки и объяснения'));
         res.append(h, ol);
       }
       res.classList.toggle('is-pass', pass);
@@ -444,7 +483,7 @@
     feed.setAttribute('aria-live', 'polite');
     const choices = el('div', 'lx-sim__choices');
     const hint = el('p', 'lx-sim__hint');
-    const start = el('button', 'ak-btn', 'Начать переписку');
+    const start = el('button', 'ak-btn', T('Начать переписку'));
     start.type = 'button';
     const foot = el('div', 'ak-ex__foot');
     foot.append(start);
@@ -502,7 +541,7 @@
       if (!ok) {
         btn.disabled = true;
         btn.classList.add('is-wrong');
-        hint.textContent = `Подсказка: ${st.options[k].hint || st.explanation}`;
+        hint.textContent = T('Подсказка: {0}', st.options[k].hint || st.explanation);
         if (anim()) gsap.fromTo(btn, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, .3)' });
         return;
       }
@@ -523,11 +562,11 @@
       if (data.final) { await typing(); bubble('bot', data.final.tr, data.final.ru); }
       tracker('complete', { exerciseId: id, correct, total: steps.length });
       const r = el('div', 'lx-sim__done');
-      r.append(el('b', '', `${correct} из ${steps.length} с первой попытки`), el('span', '', correct === steps.length ? 'Как местный!' : 'Пройди ещё раз: станет легче.'));
+      r.append(el('b', '', T('{0} из {1} с первой попытки', correct, steps.length)), el('span', '', T(correct === steps.length ? 'Как местный!' : 'Пройди ещё раз: станет легче.')));
       feed.append(r);
       feed.scrollTop = feed.scrollHeight;
       if (anim()) gsap.from(r, { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(2)' });
-      start.textContent = 'Ещё раз';
+      start.textContent = T('Ещё раз');
       start.hidden = false;
     };
     const begin = () => {

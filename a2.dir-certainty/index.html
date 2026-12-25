@@ -353,7 +353,8 @@ p { margin: 0 0 12px; }
 .dr-flip__f, .dr-flip__b { position: absolute; inset: 0; display: grid; align-content: space-between; gap: 6px; padding: 14px; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow); }
 .dr-flip__b { transform: rotateY(180deg); background: #fff; color: var(--ink); border: 2.5px solid var(--ink); }
 .dr-flip__ic { width: 44px; height: 44px; }
-.dr-flip__tr { font-weight: 850; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
+/* gelmeyecektir целиком на 320 */
+.dr-flip__tr { font-weight: 850; font-size: clamp(14.5px, 4.5vw, 17px); line-height: 1.2; overflow-wrap: anywhere; }
 .dr-flip__hint { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
 .dr-flip__ru { font-weight: 700; font-size: 15px; }
 
@@ -437,7 +438,7 @@ p { margin: 0 0 12px; }
 .dr-sb__thumb { position: absolute; top: 1px; left: clamp(14px, calc(var(--p, 0) * 100%), calc(100% - 60px)); translate: -14px 0; display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border-radius: 99px; background: var(--ink); color: var(--yellow); font: 800 12px/1 var(--ak-font); pointer-events: none; }
 .dr-sb__thumb svg { width: 20px; height: 20px; }
 .dr-sb__mark { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .dr-sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 10px; height: min(62dvh, 540px); }
   .dr-sb__track { inset: 0; height: auto; width: 10px; border-radius: 10px; opacity: 1; background: rgba(75,12,18,.1); }
   .dr-sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 10px; background: linear-gradient(180deg, var(--coral), var(--blue), var(--green), var(--purple), var(--orange)); background-size: 100% calc(100% / max(var(--p, 0.01), 0.01)); }
@@ -953,7 +954,7 @@ p { margin: 0 0 12px; }
     <p>Одна форма — два круга. В пересечении — сам хвост.</p>
     <div class="dr-venn" data-venn>
       <svg viewBox="0 0 540 320" role="img" aria-label="Диаграмма: догадка и печать" data-ui>
-        <g class="dr-venn__l" data-venn-c="l" style="cursor:pointer"><circle cx="185" cy="160" r="150" fill="#b177ed" fill-opacity=".55" stroke="#4b0c12" stroke-width="3"/><text x="130" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="#4b0c12">Догадка</text><text x="130" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#4b0c12">в разговоре</text><text x="128" y="164" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Ali evdedir.</text><text x="128" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Kedi açtır.</text><text x="128" y="224" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">Uyuyordur.</text></g>
+        <g class="dr-venn__l" data-venn-c="l" style="cursor:pointer"><circle cx="185" cy="160" r="150" fill="#b177ed" fill-opacity=".55" stroke="#4b0c12" stroke-width="3"/><text x="130" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="#4b0c12">Догадка</text><text x="130" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#4b0c12">в разговоре</text><text x="128" y="164" text-anchor="middle" font-size="21" font-weight="800" fill="#4b0c12">Ali evdedir.</text><text x="128" y="194" text-anchor="middle" font-size="21" font-weight="800" fill="#4b0c12">Kedi açtır.</text><text x="128" y="224" text-anchor="middle" font-size="21" font-weight="800" fill="#4b0c12">Uyuyordur.</text></g>
         <g class="dr-venn__r" data-venn-c="r" style="cursor:pointer"><circle cx="355" cy="160" r="150" fill="#7db8f2" fill-opacity=".6" stroke="#4b0c12" stroke-width="3"/><text x="410" y="88" text-anchor="middle" font-size="26" font-weight="900" fill="#4b0c12">Печать</text><text x="410" y="114" text-anchor="middle" font-size="18" font-weight="700" fill="#4b0c12">на табличке</text><text x="412" y="164" text-anchor="middle" font-size="19" font-weight="800" fill="#4b0c12">Müze kapalıdır.</text><text x="412" y="194" text-anchor="middle" font-size="19" font-weight="800" fill="#4b0c12">Sigara yasaktır.</text><text x="412" y="224" text-anchor="middle" font-size="19" font-weight="800" fill="#4b0c12">Giriş ücretsizdir.</text></g>
         <g class="dr-venn__mid"><rect x="228" y="136" width="84" height="48" rx="14" fill="#ff7b03" stroke="#fff" stroke-width="4"/><text x="270" y="168" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">-dır</text></g>
       </svg>
@@ -2233,7 +2234,7 @@ addEventListener('DOMContentLoaded', () => {
   const LEVELS = ['belki', 'galiba', 'herhalde', 'kesin'];
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

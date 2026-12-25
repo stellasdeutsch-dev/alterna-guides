@@ -277,15 +277,32 @@ a-exercise[ref="a2.intensive-adj.ex5"]{display:none}
 .k-sb__mark.is-read::before{background:var(--pk)}
 .k-sb__thumb{position:absolute;left:50%;top:calc(var(--p,0)*100%);width:40px;height:40px;margin:-20px 0 0 -20px;border:0;padding:0;background:none;cursor:grab;touch-action:none}
 .k-sb__thumb svg{width:100%;height:100%;display:block}
-@media (max-width:767px){
+/* ленты идут от края до края, поэтому шкала лежит полосой сверху на всех ширинах */
   .k-sb{left:0;right:0;top:0;margin:0;width:auto;height:22px}
   .k-sb__track{border-width:0 0 2px;border-radius:0;background-size:8px 4px,8px 4px;background-repeat:repeat-x;background-position:0 2px,0 calc(100% - 2px)}
   .k-sb__fill{left:0;right:auto;top:7px;bottom:7px;height:auto;width:calc(var(--p,0)*100%)}
   .k-sb__mark{top:50%;left:calc(var(--p,0)*100%);width:8px;height:8px;margin:-4px 0 0 -4px;pointer-events:none}
   .k-sb__mark::before{inset:0}
   .k-sb__thumb{top:50%;left:calc(var(--p,0)*100%);width:28px;height:28px;margin:-14px 0 0 -14px}
-}
+/* края, A3: поля у розового блока, буквы целиком внутри плашки, шапка цветов не под плёнкой, подпись видео видна */
+.k-wrap.k-sec{max-width:none;padding-left:max(16px,calc((100% - 1124px)/2));padding-right:max(16px,calc((100% - 1124px)/2))}
+@media (min-width:768px) and (max-width:1339px){.k-wrap.k-sec{padding-left:max(28px,calc((100% - 1180px)/2 + 28px));padding-right:max(84px,calc((100% - 1180px)/2 + 84px))}}
+.is-black .is-pink .k-p{color:var(--bk)}
+.is-black .is-pink .k-btn{background:var(--bk);color:var(--pk);border-color:var(--bk)}
+.is-black .is-pink .k-btn--ghost{background:transparent;color:var(--bk)}
+.k-range{margin:0}
+.k-h2 em,.k-h1 em{padding:.16em .12em .03em;line-height:.88}
+.k-h2:has(em),.k-h1:has(em){line-height:1.08}
+.s4-head .k-h2{display:inline-block;line-height:1;padding:.1em .14em 0}
+.s4-head,.s4-count{top:26px}
+@media (max-width:767px){.s4-head,.s4-count{top:36px}#s1-photo{height:88%}.s1-shade{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.05) 40%,#000 86%)}}
+.s2-panel:last-child .s2-bubble{left:34px!important;max-width:calc(100% - 44px)}
+.s4-big{margin-top:.16em}
+.s5-frame{width:min(78vw,44svh,420px)}
+.is-black a-video{--ak-ink:#f3d8e5;--ak-muted:#d9b9c9;color:#f3d8e5}
 @media (prefers-reduced-motion:reduce){.k-grain,.s1-intro,.s1-hint,.k-hot::after{animation:none!important}.s1-intro{display:none}}
+/* полоса сверху на всех ширинах, поле справа под шкалу не нужно */
+@media (min-width:768px){.k-wrap{padding:0 28px}.k-wrap.k-sec{padding-left:max(28px,calc((100% - 1124px)/2));padding-right:max(28px,calc((100% - 1124px)/2))}.k-ctl,.s1-hint,.s4-count{right:28px}.k-sb__mark{pointer-events:auto}.k-sb__mark::after{content:"";position:absolute;inset:-7px}}
 </style>
 </head>
 <body>
@@ -849,7 +866,7 @@ addEventListener('DOMContentLoaded', () => {
     });
     slap(b); bursts(b, 10); say(words[0]);
   });
-  if (CIN) G.from('.k-letter', { y: -200, rotation: (i) => (i % 2 ? 30 : -30), duration: 1, ease: 'bounce.out', stagger: 0.12, scrollTrigger: { trigger: '#k-mprs', start: 'top 85%' } });
+  if (CIN) G.from('.k-letter', { y: -46, rotation: (i) => (i % 2 ? 12 : -12), duration: 1, ease: 'bounce.out', stagger: 0.12, scrollTrigger: { trigger: '#k-mprs', start: 'top 85%' } });
   if (CIN) G.fromTo('.k-mn b', { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.15, scrollTrigger: { trigger: '.k-mn', start: 'top 85%' } });
 
   /* ---------- слова с гласной ---------- */
@@ -930,7 +947,7 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ---------- скроллбар-плёнка ---------- */
   const sb = $('[data-scrollbar]'); const track = $('.k-sb__track', sb); const marksBox = $('.k-sb__marks', sb);
-  const secs = $$('[data-section]'); const isH = () => innerWidth < 768;
+  const secs = $$('[data-section]'); const isH = () => true /* полоса сверху на всех ширинах */;
   const marks = secs.map((s) => { const b = mk('button', 'k-sb__mark'); b.type = 'button'; b.dataset.key = s.dataset.section; b.setAttribute('aria-label', 'Перейти: ' + (s.dataset.title || s.dataset.section)); marksBox.append(b); return b; });
   marksBox.addEventListener('click', (e) => { const b = e.target.closest('.k-sb__mark'); if (!b) return; const t = sec(b.dataset.key); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
   const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);

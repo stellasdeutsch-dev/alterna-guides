@@ -318,7 +318,7 @@ section>*{position:relative;z-index:1}
 .kh-sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;padding:0;border:0;background:none;cursor:pointer}
 .kh-sb__mark::after{content:'';position:absolute;left:12px;right:12px;top:8px;bottom:8px;background:#fff}
 .kh-sb__mark.is-read::after{background:var(--or);left:10px;right:10px}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .kh-sb{left:auto;right:12px;top:50%;width:30px;height:min(62dvh,560px);translate:0 -50%}
   .kh-sb__track{left:11px;right:auto;top:0;bottom:0;width:8px;height:auto;background-image:repeating-linear-gradient(0deg,#ffffff40 0 10px,transparent 10px 20px);background-size:2px 100%;background-position:50% 0}
   .kh-sb__fill{right:0;bottom:auto;width:auto;height:calc(var(--p,0)*100%)}
@@ -346,6 +346,33 @@ section>*{position:relative;z-index:1}
 .kh-feat button{display:grid;justify-items:center;gap:6px;padding:6px;border:0;background:none;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.kh-big .fill{clip-path:none}.kh-loop path{stroke-dashoffset:0}}
 .is-paused,.is-paused *{animation-play-state:paused!important}
+/* === края A4 */
+/* подписи от 12 px */
+.kh-nav nav button,.kh-counts small,.kh-msg--sys,.kh-rider small,.kh-dat button small,.kh-price em,.kh-slot>em,.kh-trap small,.kh-trap__tag,.kh-sheet div em,.kh-sheet button em,.kh-again{font-size:12px}
+.kh-trap small{padding-right:6px}
+.kh-trap__bad{padding-right:92px}
+/* ячейки сжимаются вместе с экраном, а не распирают страницу */
+.kh-mn>*,.kh-tree>*,.kh-story>*,.kh-rider,.kh-dat>*,.kh-docks>*{min-width:0}
+.kh-hlm svg{max-width:100%;height:auto}
+.kh-rider .kh-plate{max-width:100%}
+@media (max-width:480px){
+  .kh-nav nav{flex-wrap:nowrap}
+  .kh-nav nav button{padding:0 4px;letter-spacing:0}
+  .kh-logo{font-size:17px}
+  .kh-rider{padding:12px 10px}
+  .kh-rider .kh-plate{flex-wrap:wrap;gap:3px 6px;padding:6px 8px;font-size:14px}
+  .kh-dat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kh-helmets{gap:0}
+  .kh-hlm{flex:1 1 0;min-width:44px;padding:4px 2px}
+  /* самокаты на парковке строками: номер виден целиком */
+  .kh-docks{grid-template-columns:minmax(0,1fr)}
+  .kh-dock{grid-template-columns:72px minmax(0,1fr) auto;justify-items:start;align-items:center;min-height:62px;padding:6px 14px 6px 8px}
+  .kh-dock svg{width:66px;height:40px}
+  .kh-tree .node text{font-size:20.6px}
+  .kh-tree .yn{font-size:21px;letter-spacing:0}
+  .kh-tree [data-tree]{margin:0 -6px;width:calc(100% + 12px)}
+}
+/* === конец краёв A4 */
 </style>
 </head>
 <body>
@@ -671,10 +698,10 @@ section>*{position:relative;z-index:1}
         <path class="edge" d="M220 214V290"/>
         <path class="edge" d="M220 324C200 340 140 342 120 360"/>
         <path class="edge" d="M220 324C250 340 320 342 340 360"/>
-        <path id="kh-ra" d="M220 24V90C200 120 120 120 90 156" fill="none" stroke="none"/>
-        <path id="kh-rb" d="M220 24V200C200 230 140 232 120 268" fill="none" stroke="none"/>
-        <path id="kh-rc" d="M220 24V310C200 340 140 342 120 378" fill="none" stroke="none"/>
-        <path id="kh-rd" d="M220 24V310C250 340 320 342 340 378" fill="none" stroke="none"/>
+        <path id="kh-ra" d="M220 6V90C200 120 120 120 90 138" fill="none" stroke="none"/>
+        <path id="kh-rb" d="M220 6V200C200 230 140 232 120 250" fill="none" stroke="none"/>
+        <path id="kh-rc" d="M220 6V310C200 340 140 342 120 360" fill="none" stroke="none"/>
+        <path id="kh-rd" d="M220 6V310C250 340 320 342 340 360" fill="none" stroke="none"/>
         <text class="yn" x="128" y="122">ДА</text><text class="yn" x="228" y="150">НЕТ</text>
         <text class="yn" x="150" y="232">ДА</text><text class="yn" x="228" y="262">НЕТ</text>
         <text class="yn" x="150" y="342">ДА</text><text class="yn" x="282" y="342">НЕТ</text>
@@ -686,7 +713,7 @@ section>*{position:relative;z-index:1}
         <g class="node"><rect x="90" y="290" width="260" height="34" rx="2"/><text x="220" y="313">Дальше идёт вещь?</text></g>
         <g class="node leaf" data-leaf="c" role="button" tabindex="0" aria-label="kendi без номера"><rect x="40" y="360" width="160" height="36" rx="2"/><text x="120" y="383" lang="tr">kendi evim</text></g>
         <g class="node leaf" data-leaf="d" role="button" tabindex="0" aria-label="kendi с номером"><rect x="260" y="360" width="160" height="36" rx="2"/><text x="340" y="383" lang="tr">kendim</text></g>
-        <circle r="8" cx="220" cy="24" fill="#d4430c" data-dot/>
+        <circle r="8" cx="220" cy="6" fill="#d4430c" data-dot/>
       </svg>
       <div>
         <p class="kh-lab" style="color:var(--or-d)" data-ui>выбери фразу</p>
@@ -1009,7 +1036,7 @@ addEventListener('DOMContentLoaded', () => {
     $$('[data-chat] .kh-msg').forEach((m, i) => tl.from(m, { x: m.classList.contains('kh-msg--me') ? 70 : -70, scale: 0.7, duration: 0.45, ease: 'back.out(2.2)' }, i * 0.6));
     tl.to('[data-typing] i', { y: -6, duration: 0.3, yoyo: true, repeat: 7, stagger: 0.1, ease: 'sine.inOut' });
     ScrollTrigger.batch('[data-section="story"] .kh-in p', { start: 'top 92%', once: true, onEnter: (els) => G.from(els, { y: 26, duration: 0.5, ease: 'power3.out', stagger: 0.1 }) });
-    G.to('.kh-chatphone', { y: -40, rotation: -2, ease: 'none', scrollTrigger: { trigger: '[data-section="story"]', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    /* края A4: телефон не наезжает на заголовок */ G.fromTo('.kh-chatphone', { y: 44, rotation: 2 }, { y: 10, rotation: -1.5, ease: 'none', scrollTrigger: { trigger: '[data-section="story"]', start: 'top bottom', end: 'bottom top', scrub: 1 } });
   }
   const PICK = ['Мастер молчит. kendi без номера — как самокат без таблички.', 'Мастер говорит, tamam. Номер прикручен. Уважение получено.', 'kendin — это «ты сам». Мастер оглядывается: кто сам?'];
   $$('[data-pick] .kh-opt').forEach((b) => b.addEventListener('click', () => {
@@ -1047,7 +1074,7 @@ addEventListener('DOMContentLoaded', () => {
   if (G) {
     G.from($$('.kh-rider svg', fleet), { x: -200, duration: 1, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: fleet, start: 'top 85%', once: true } });
     G.from($$('.kh-rider .kh-plate', fleet), { rotationX: -90, duration: 0.5, ease: 'back.out(2)', stagger: 0.1, delay: 0.6, scrollTrigger: { trigger: fleet, start: 'top 85%', once: true } });
-    G.to($$('.kh-rider svg', fleet), { x: (i) => (i % 2 ? 10 : -10), ease: 'none', scrollTrigger: { trigger: fleet, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    /* края A4: отдельная ось, иначе самокат застревал за левым краем карточки */ G.fromTo($$('.kh-rider svg', fleet), { xPercent: (i) => (i % 2 ? -5 : 5) }, { xPercent: (i) => (i % 2 ? 5 : -5), ease: 'none', scrollTrigger: { trigger: fleet, start: 'top bottom', end: 'bottom top', scrub: 1 } });
     G.from('.kh-feat > div', { y: 40, duration: 0.6, ease: 'back.out(2)', stagger: 0.12, scrollTrigger: { trigger: '.kh-feat', start: 'top 88%', once: true } });
     G.fromTo('.kh-feat svg', { rotation: -20 }, { rotation: 0, duration: 0.8, ease: 'elastic.out(1, .45)', stagger: 0.12, scrollTrigger: { trigger: '.kh-feat', start: 'top 88%', once: true } });
   }
@@ -1586,7 +1613,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.kh-sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

@@ -370,7 +370,7 @@ p { margin: 0 0 12px; }
 .st-sb__thumb { position: absolute; top: -6px; left: clamp(10px, calc(var(--p, 0) * 100%), calc(100% - 10px)); translate: -50% 0; width: 22px; height: 22px; pointer-events: none; }
 .st-sb__thumb svg { width: 100%; height: 100%; fill: var(--red); filter: drop-shadow(0 2px 4px rgba(229,46,58,.6)); }
 .st-sb__mark { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
   .st-sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 28px; height: min(64dvh, 560px); }
   .st-sb__track { left: 13px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: #ecdcd4; }
   .st-sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); background: linear-gradient(180deg, var(--red-2), var(--red-d)); }
@@ -415,6 +415,32 @@ p { margin: 0 0 12px; }
 @supports not (color: color-mix(in srgb, red, blue)) {
   body::before { content: 'Обновите браузер — гайд может выглядеть не так.'; display: block; padding: 10px 16px; background: var(--peach); font-weight: 600; }
 }
+/* === края A4 */
+/* İ с точкой и Ş с хвостиком целиком: заливка буквы режется по высоте строки */
+.st-giant { line-height: 1; }
+.st-giant > * { display: inline-block; padding: .12em .03em .2em; margin: -.1em 0 -.14em; }
+/* слово в лепнине не рвётся посередине */
+.st-tree__labels .a2 { left: 14.4%; }
+.st-tree__labels span { font-size: clamp(12px, 3.1vw, 15px); padding: 0 2px; }
+.st-pc b { font-size: 12px; letter-spacing: .24em; }
+.st-pc span, .st-orn__i b, .st-trap__bad, .st-trap__good { overflow-wrap: normal; }
+@media (max-width: 639px) {
+  /* карусель во всю ширину, стрелки под ней: раньше карточка была уже половины экрана */
+  .st-carousel { grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; }
+  .st-carousel__view { grid-column: 1 / -1; grid-row: 1; }
+  svg g[font-size="15"][fill="#7d7d7d"] { font-size: 25px; }
+}
+@media (max-width: 899px) { .st-orn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .st-orn { grid-template-columns: minmax(0, 1fr); }
+  .st-tree__labels .a4 b { font-size: 1.12em; }
+  .st-pc { padding: 14px 10px; }
+  .st-pc span { font-size: clamp(16px, 5vw, 19px); }
+  .st-twk--1 { display: none; }
+  .st-name { padding: 12px 10px; }
+  .st-name b { font-size: clamp(16px, 5.2vw, 22px); }
+}
+/* === конец краёв A4 */
 </style>
 </head>
 <body>
@@ -728,20 +754,20 @@ p { margin: 0 0 12px; }
     <p>Иди сверху вниз. Первое «да» — твоя форма. Три вопроса — три секунды. Через неделю это станет привычкой.</p>
     <div class="st-treebox st-card" data-tree>
       <svg class="st-tree__svg" viewBox="0 0 360 380" aria-hidden="true">
-        <path id="st-t1y" d="M180 56C120 70 80 76 70 104" fill="none" stroke="#1b1b1b" stroke-width="4"/>
-        <path id="st-t1n" d="M180 56C230 80 260 96 260 130" fill="none" stroke="#e52e3a" stroke-width="4"/>
-        <path id="st-t2y" d="M260 130C220 160 180 176 170 202" fill="none" stroke="#1b1b1b" stroke-width="4"/>
-        <path id="st-t2n" d="M260 130C290 170 300 200 300 232" fill="none" stroke="#e52e3a" stroke-width="4"/>
-        <path id="st-t3y" d="M300 232C260 270 220 290 200 316" fill="none" stroke="#1b1b1b" stroke-width="4"/>
-        <path id="st-t3n" d="M300 232C320 270 330 300 320 330" fill="none" stroke="#e52e3a" stroke-width="4"/>
+        <path id="st-t1y" d="M180 64C120 72 80 80 70 104" fill="none" stroke="#1b1b1b" stroke-width="4"/>
+        <path id="st-t1n" d="M180 64C230 76 260 90 260 112" fill="none" stroke="#e52e3a" stroke-width="4"/>
+        <path id="st-t2y" d="M260 156C220 166 130 172 118 202" fill="none" stroke="#1b1b1b" stroke-width="4"/>
+        <path id="st-t2n" d="M260 156C290 170 300 190 300 214" fill="none" stroke="#e52e3a" stroke-width="4"/>
+        <path id="st-t3y" d="M300 258C260 272 220 290 200 316" fill="none" stroke="#1b1b1b" stroke-width="4"/>
+        <path id="st-t3n" d="M300 258C318 276 326 300 320 322" fill="none" stroke="#e52e3a" stroke-width="4"/>
         <rect x="50" y="20" width="260" height="44" rx="22" fill="#1b1b1b"/>
         <rect x="6" y="104" width="128" height="50" rx="14" fill="#f8d9cc"/>
         <rect x="170" y="112" width="184" height="44" rx="22" fill="#1b1b1b"/>
-        <rect x="104" y="202" width="134" height="50" rx="14" fill="#f8d9cc"/>
+        <rect x="52" y="202" width="134" height="50" rx="14" fill="#f8d9cc"/>
         <rect x="210" y="214" width="146" height="44" rx="22" fill="#1b1b1b"/>
         <rect x="130" y="316" width="140" height="50" rx="14" fill="#e52e3a"/>
         <rect x="276" y="322" width="80" height="50" rx="14" fill="#e52e3a"/>
-        <g data-tree-dot><circle r="10" fill="#fff" stroke="#e52e3a" stroke-width="5"/></g>
+        <g data-tree-dot><circle r="8" fill="#fff" stroke="#e52e3a" stroke-width="4"/></g>
       </svg>
       <div class="st-tree__labels">
         <span class="t1">Это было на самом деле?</span>
@@ -1554,7 +1580,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), sbTrack = $('[data-sb-track]'), sbStar = $('.st-sb__thumb svg');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

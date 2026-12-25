@@ -281,6 +281,7 @@ html:not(.anim) .city{height:45%}
   .bub{max-width:46vw;font-size:13px;padding:6px 10px}
   .bub--l{left:-2%;bottom:100%}
   .bub--r{right:-2%;bottom:132%}
+  html:not(.anim) .actor{width:min(44%,238px)} /* верхнее облачко не уходит за кадр с 640 до 767 */
   .actors{height:80%}
   .phone6{gap:2%}
   .avatars{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,300px)}
@@ -294,6 +295,30 @@ html:not(.anim) .city{height:45%}
   .reel__head{left:-3px;right:-3px;top:0;bottom:auto;width:auto;height:4px}
   .own{grid-template-columns:1fr 1fr;align-items:center}
 }
+/* layout fix, same as in the ru page */
+.chip:not([class*="chip--"]){color:#2F2F35;background:rgba(255,255,255,.66)}
+.screen{grid-template-columns:minmax(0,1fr)}
+.poster__big{right:2%;top:.1em}
+.poster h2{position:relative}
+.msg{overflow-wrap:break-word}
+.phone--mini{width:min(38%,244px)}
+.phone--mini .ak-say{gap:6px}
+.room{top:9%}
+.title__hero{animation:heroIn 1.1s .15s cubic-bezier(.2,.9,.25,1.2) both,heroBob 5.4s 1.6s ease-in-out infinite}
+@keyframes heroBob{50%{translate:0 10px}}
+@media (max-width:767.98px){
+  .bub--l{left:5%}.bub--r{right:5%}
+  .phone6 .phone{aspect-ratio:auto;min-height:250px}
+  .pull{flex:1 1 0;min-width:0;max-width:52%}
+  .pull .word{font-size:clamp(18px,5.8vw,30px)}
+  .vs div{padding:8px 10px;overflow-wrap:break-word}
+  .phone--mini{width:min(82%,238px)}
+  .room{left:14%;top:12%}
+  .screen{padding:14px}
+  .screen .word{font-size:clamp(20px,6.6vw,34px)}
+}
+@media (max-width:359.98px){.screen .word{font-size:18px}.phone6 .phone__in{padding-inline:6px}.msg{padding:6px 7px}}
+@media (prefers-reduced-motion:reduce){.title__hero{animation:none}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1281,6 +1306,8 @@ addEventListener('DOMContentLoaded', () => {
       if (i < ps.length - 1) tl.to(p, { y: -16, autoAlpha: 0, duration: .3 }, at[i + 1] - .35);
     });
   }
+  /* layout fix, same as in the ru page */
+  const openShutter = (el, stage, y) => G.fromTo(el, { yPercent: 0 }, { yPercent: y, ease: 'power1.in', scrollTrigger: { trigger: stage, start: 'top 72%', end: 'top 10%', scrub: true } });
   const pinCfg = (stage, desk) => ({ trigger: stage, start: 'top top', end: desk ? '+=210%' : '+=130%', pin: true, scrub: desk ? .8 : .55, anticipatePin: 1, invalidateOnRefresh: true });
 
   /* кадр подгоняется под высоту экрана: на коротком телефоне всё уменьшается, а не вылезает */
@@ -1308,7 +1335,8 @@ addEventListener('DOMContentLoaded', () => {
     {
       const s = $('#s1'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: -101, duration: .7, ease: 'power2.inOut' }, 0)
+      openShutter($('.shutter', s), stage, -101);
+      tl.to({}, { duration: .01 }, 0)
         .fromTo($('.cam', s), { scale: 1.35, transformOrigin: '50% 30%' }, { scale: 1, duration: 3, ease: 'power1.out' }, 0)
         .fromTo($('.big', s), { yPercent: 40 }, { yPercent: -10, duration: 9 }, 0)
         .fromTo($$('.cloud', s), { x: (i) => -40 - i * 30 }, { x: (i) => 60 + i * 40, duration: 9 }, 0)
@@ -1322,11 +1350,11 @@ addEventListener('DOMContentLoaded', () => {
         .fromTo($('.a-deniz .e1', s), { opacity: 1 }, { opacity: 0, duration: .2 }, 6.6)
         .fromTo($('.a-deniz .e2', s), { opacity: 0 }, { opacity: 1, duration: .2 }, 6.6)
         .fromTo($('.a-deniz .bub', s), { scale: .3, y: 30, transformOrigin: '100% 100%' }, { scale: 1, y: 0, duration: .6, ease: 'back.out(2.5)' }, 6.7)
-        .to($('.cam', s), { scale: 1.12, transformOrigin: '75% 70%', duration: 1.2, ease: 'power2.inOut' }, 6.6)
+        .to($('.cam', s), { scale: desk ? 1.12 : 1, transformOrigin: '75% 70%', duration: 1.2, ease: 'power2.inOut' }, 6.6)
         .addLabel('beat', 8)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
         .to($('.cam', s), { scale: 1, duration: .8 }, 8.2)
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.5, 1.5, 3.8, 6.6]);
     }
 
@@ -1334,7 +1362,8 @@ addEventListener('DOMContentLoaded', () => {
     {
       const s = $('#s2'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: 101, duration: .7, ease: 'power2.inOut' }, 0)
+      openShutter($('.shutter', s), stage, 101);
+      tl.to({}, { duration: .01 }, 0)
         .fromTo($('.big', s), { scale: 1.6, yPercent: 10 }, { scale: 1, yPercent: 0, duration: 3, ease: 'power2.out' }, 0)
         .fromTo($('.scard--a', s), { x: -220, rotation: -8, scale: 1.2 }, { x: 0, rotation: 0, scale: 1, duration: 1, ease: 'power3.out' }, .4)
         .fromTo($('.scard--b', s), { x: 220, rotation: 6 }, { x: 0, rotation: 0, duration: 1, ease: 'power3.out' }, .6)
@@ -1343,10 +1372,10 @@ addEventListener('DOMContentLoaded', () => {
         .fromTo($('.s2-cap', s), { x: 0, y: () => -($('.scard--b', s).offsetTop - $('.scard--a', s).offsetTop), scale: .3, rotation: -180 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: 1.6, ease: 'power2.inOut' }, 3.6)
         .fromTo($('.slot-arrow', s), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1 }, 3.4)
         .fromTo($('.s2-case', s), { y: -60, scale: 2 }, { y: 0, scale: 1, duration: .6, ease: 'back.out(3)' }, 5.4)
-        .to($('.cam', s), { scale: 1.18, transformOrigin: '50% 80%', duration: 1.4, ease: 'power2.inOut' }, 6.2)
+        .to($('.cam', s), { scale: desk ? 1.18 : 1, transformOrigin: '50% 80%', duration: 1.4, ease: 'power2.inOut' }, 6.2)
         .addLabel('beat', 7.8)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.4, 2.6, 4.4, 6.2]);
     }
 
@@ -1355,8 +1384,9 @@ addEventListener('DOMContentLoaded', () => {
       const s = $('#s3'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
       const ws = $$('.s3-word .m', s);
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: -101, duration: .7, ease: 'power2.inOut' }, 0)
-        .fromTo($('.big', s), { xPercent: 30 }, { xPercent: -20, duration: 10 }, 0)
+      openShutter($('.shutter', s), stage, -101);
+      tl.to({}, { duration: .01 }, 0)
+        .fromTo($('.big', s), { xPercent: 12 }, { xPercent: -10, duration: 10 }, 0)
         .fromTo($('.remind', s), { y: 40, scale: .7 }, { y: 0, scale: 1, duration: .8, ease: 'back.out(2)' }, .4)
         .to($('.odul', s), { y: 80, rotation: 30, autoAlpha: 0, duration: .9, ease: 'power2.in' }, 2.4)
         .fromTo(ws, { x: (i) => (i - 1) * -26, scale: .5 }, { x: 0, scale: 1, duration: 1, stagger: .15, ease: 'back.out(2.5)' }, 2.6)
@@ -1367,7 +1397,7 @@ addEventListener('DOMContentLoaded', () => {
         .fromTo($('.s3-g', s), { scale: 3, rotation: -30 }, { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1,.45)' }, 7)
         .addLabel('beat', 7.8)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.4, 2.4, 4.4, 6.4]);
     }
 
@@ -1375,8 +1405,9 @@ addEventListener('DOMContentLoaded', () => {
     {
       const s = $('#s4'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: 101, duration: .7, ease: 'power2.inOut' }, 0)
-        .fromTo($('.big', s), { yPercent: -30 }, { yPercent: 10, duration: 10 }, 0)
+      openShutter($('.shutter', s), stage, 101);
+      tl.to({}, { duration: .01 }, 0)
+        .fromTo($('.big', s), { yPercent: 0 }, { yPercent: 10, duration: 10 }, 0)
         .fromTo($('.s4-cap', s), { y: -120, rotation: -90, scale: .5 }, { y: 0, rotation: 0, scale: 1, duration: 1.2, ease: 'bounce.out' }, .4)
         .fromTo($('.s4-word', s), { scale: .5, y: 30 }, { scale: 1, y: 0, duration: .7, ease: 'back.out(2)' }, 1.2)
         .fromTo($('.s4-own', s), { scale: 2.4, rotation: -25 }, { scale: 1, rotation: 0, duration: .8, ease: 'elastic.out(1,.45)' }, 2)
@@ -1386,7 +1417,7 @@ addEventListener('DOMContentLoaded', () => {
         .fromTo($('.cam', s), { scale: 1.1 }, { scale: 1, duration: 6, ease: 'power1.inOut' }, 1)
         .addLabel('beat', 7.6)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.4, 3.6, 5.6]);
     }
 
@@ -1396,8 +1427,9 @@ addEventListener('DOMContentLoaded', () => {
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
       const rail = $('#rail3');
       const len = rail.getTotalLength ? rail.getTotalLength() : 300;
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: -101, duration: .7, ease: 'power2.inOut' }, 0)
-        .fromTo($('.big', s), { xPercent: -25 }, { xPercent: 15, duration: 10 }, 0)
+      openShutter($('.shutter', s), stage, -101);
+      tl.to({}, { duration: .01 }, 0)
+        .fromTo($('.big', s), { xPercent: -10 }, { xPercent: 8, duration: 10 }, 0)
         .fromTo($('.board', s), { y: 80, rotationX: 50, transformPerspective: 800 }, { y: 0, rotationX: 0, duration: 1, ease: 'power3.out' }, .4)
         .fromTo($$('.row', s), { rotationX: -90, transformPerspective: 600 }, { rotationX: 0, duration: .5, stagger: .4, ease: 'back.out(2)' }, 1.4)
         .fromTo(rail, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4 }, 3.4)
@@ -1405,11 +1437,11 @@ addEventListener('DOMContentLoaded', () => {
       if (window.MotionPathPlugin) tl.fromTo($('.runner', s), { scale: .6 }, { scale: 1, immediateRender: true, motionPath: { path: rail, align: rail, alignOrigin: [0.5, 0.5] }, duration: 2.2, ease: 'power1.inOut' }, 4.4);
       else tl.fromTo($('.runner', s), { yPercent: -400 }, { yPercent: 0, duration: 2.2 }, 4.4);
       tl.fromTo($('.r3', s), { scale: 1 }, { scale: 1.05, duration: .3, yoyo: true, repeat: 1 }, 6.6)
-        .to($('.cam', s), { scale: 1.12, transformOrigin: '80% 75%', duration: 1, ease: 'power2.inOut' }, 6.4)
+        .to($('.cam', s), { scale: desk ? 1.12 : 1, transformOrigin: '80% 75%', duration: 1, ease: 'power2.inOut' }, 6.4)
         .addLabel('beat', 7.8)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
         .to($('.cam', s), { scale: 1, duration: .6 }, 8)
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.4, 2.6, 5.4]);
     }
 
@@ -1417,7 +1449,8 @@ addEventListener('DOMContentLoaded', () => {
     {
       const s = $('#s6'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: -101, duration: .7, ease: 'power2.inOut' }, 0)
+      openShutter($('.shutter', s), stage, -101);
+      tl.to({}, { duration: .01 }, 0)
         .fromTo($('.phone', s), { y: 200, rotation: -8, scale: .8 }, { y: 0, rotation: 0, scale: 1, duration: 1.2, ease: 'power3.out' }, .2)
         .fromTo($('.m1', s), { x: -60, scale: .6 }, { x: 0, scale: 1, duration: .5, ease: 'back.out(2.5)' }, 1)
         .fromTo($('.m2', s), { x: -60, scale: .6 }, { x: 0, scale: 1, duration: .5, ease: 'back.out(2.5)' }, 1.6)
@@ -1429,7 +1462,7 @@ addEventListener('DOMContentLoaded', () => {
         .fromTo($('.big', s), { scale: .8, yPercent: 20 }, { scale: 1.1, yPercent: -10, duration: 10 }, 0)
         .addLabel('beat', 7.6)
         .fromTo($('.beat', s), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power2.out' }, 'beat')
-        .fromTo($('.wipe', s), { scale: 0 }, { scale: 1, duration: 1.2, ease: 'power2.in' }, 9.6);
+        .to({}, { duration: .5 }, 9.6);
       subs(tl, s, [0.4, 2.8, 4.4, 5.8]);
     }
 
@@ -1437,7 +1470,8 @@ addEventListener('DOMContentLoaded', () => {
     {
       const s = $('#s7'), stage = $('.stage', s);
       const tl = G.timeline({ defaults: { ease: 'none' }, scrollTrigger: pinCfg(stage, desk) });
-      tl.fromTo($('.shutter', s), { yPercent: 0 }, { yPercent: 101, duration: .7, ease: 'power2.inOut' }, 0)
+      openShutter($('.shutter', s), stage, 101);
+      tl.to({}, { duration: .01 }, 0)
         .fromTo($('.clap', s), { y: -120, rotation: -20 }, { y: 0, rotation: 0, duration: .8, ease: 'back.out(2)' }, .3)
         .fromTo($('.cam', s), { scale: 1.25, transformOrigin: '50% 50%' }, { scale: 1, duration: 2.4, ease: 'power2.out' }, .6)
         .fromTo($('.a-nika', s), { xPercent: -120 }, { xPercent: 0, duration: 1, ease: 'power2.out' }, 1)

@@ -265,14 +265,6 @@ h2 em,h1 em{font-style:italic}
 .dp-sb__mark.is-read::after{width:8px;height:8px;border-radius:50%;background:var(--blue)}
 @media (min-width:768px){
   main{padding-top:40px;padding-right:72px}
-  .dp-sb{left:auto;right:16px;top:50%;translate:0 -50%;width:44px;height:min(66dvh,560px);padding:0;background:none;box-shadow:none}
-  .dp-sb__txt{left:50%;top:-30px;translate:-50% 0;letter-spacing:.1em;white-space:nowrap}
-  .dp-sb__track{left:50%;right:auto;top:0;bottom:0;width:4px;height:auto;translate:-50% 0}
-  .dp-sb__track::before{left:-14px;right:-14px;top:0;bottom:0}
-  .dp-sb__fill{right:0;width:auto;bottom:auto;height:calc(var(--p,0) * 100%)}
-  .dp-sb__thumb{left:50%;top:calc(var(--p,0) * 100%);translate:-50% -50%;width:28px;height:28px}
-  .dp-sb__mark{left:50%;top:calc(var(--at,0) * 100%)}
-  .dp-sb__mark::after{width:10px;height:2px}
   .dp-top small{display:block}
   .dp-feats{grid-template-columns:repeat(4,minmax(0,1fr));margin:-40px 30px 0}
   .dp-feat:nth-child(3),.dp-feat:nth-child(4){border-top:0}
@@ -281,6 +273,16 @@ h2 em,h1 em{font-style:italic}
   .dp-hero__grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:end}
   .dp-hero__grid > div:first-child{padding-bottom:72px}
   .dp-hero__art{margin:0 -48px 0 0;height:440px}
+}
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
+  .dp-sb{left:auto;right:16px;top:50%;translate:0 -50%;width:44px;height:min(66dvh,560px);padding:0;background:none;box-shadow:none}
+  .dp-sb__txt{left:50%;top:-30px;translate:-50% 0;letter-spacing:.1em;white-space:nowrap}
+  .dp-sb__track{left:50%;right:auto;top:0;bottom:0;width:4px;height:auto;translate:-50% 0}
+  .dp-sb__track::before{left:-14px;right:-14px;top:0;bottom:0}
+  .dp-sb__fill{right:0;width:auto;bottom:auto;height:calc(var(--p,0) * 100%)}
+  .dp-sb__thumb{left:50%;top:calc(var(--p,0) * 100%);translate:-50% -50%;width:28px;height:28px}
+  .dp-sb__mark{left:50%;top:calc(var(--at,0) * 100%)}
+  .dp-sb__mark::after{width:10px;height:2px}
 }
 @media (min-width:1024px){section{padding-top:96px}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
@@ -914,7 +916,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), trackSb = $('.dp-sb__track', bar), sbTxt = $('#sbTxt');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'dp-sb__mark'; b.dataset.key = s.dataset.section;

@@ -20,7 +20,7 @@
 @font-face{font-family:'Onest';font-weight:300 700;font-display:swap;src:url(media/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
 --ak-bg:#1a1b1d;--ak-surface:#222326;--ak-ink:#f6f6f6;--ak-muted:#9a9ea4;--ak-line:#34373a;--ak-accent:#e59136;--ak-accent-ink:#131415;--ak-accent-soft:#3a2a17;
---ak-good:#8fb27a;--ak-good-soft:#24301d;--ak-bad:#e5675a;--ak-bad-soft:#3a1d19;--ak-radius:20px;--ak-radius-sm:12px;
+--ak-good:#8fb27a;--ak-answer-ink: #fff; --ak-good-soft:#24301d;--ak-bad:#e5675a;--ak-bad-soft:#3a1d19;--ak-radius:20px;--ak-radius-sm:12px;
 --ak-font:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;--ak-font-display:'Unbounded','Onest',sans-serif;
 --bg:#131415;--bg2:#1a1b1d;--gr:#34373a;--snow:#f6f6f6;--amber:#e59136;--mist:#9fb0bf;--moss:#8fb27a;--muted:#8d9198;--line:#2b2d30;
 }
@@ -263,7 +263,7 @@ html.cine .hz__track{overflow:visible;width:max-content}
 .sb__m{position:absolute;left:12px;width:16px;height:16px;top:calc(var(--at,0) * (100% - 16px));border:0;padding:0;background:none;cursor:pointer}
 .sb__m::after{content:"";display:block;width:8px;height:2px;margin:7px auto;background:#5d6166}
 .sb__m.is-read::after{background:var(--snow);width:12px}
-@media (max-width:767px){
+/* ленты идут от края до края, поэтому шкала лежит полосой сверху на всех ширинах */
 .sb{left:0;right:0;top:0;bottom:auto;width:auto;height:30px;background:linear-gradient(var(--bg),rgba(19,20,21,0))}
 .sb__t{inset:0 12px}
 .sb__rail,.sb__fill{left:0;right:0;top:13px;bottom:auto;width:auto;height:2px}
@@ -272,7 +272,6 @@ html.cine .hz__track{overflow:visible;width:max-content}
 .sb__pct{display:none}
 .sb__m{top:2px;left:calc(var(--at,0) * (100% - 16px));height:26px}
 .sb__m::after{width:2px;height:8px;margin:9px auto}
-}
 /* упражнение «Договор» */
 .deal{display:grid;gap:12px}
 .deal__doc{padding:18px;border-radius:18px;background:#f6f6f6;color:#131415;display:grid;gap:6px}
@@ -287,6 +286,7 @@ html.cine .hz__track{overflow:visible;width:max-content}
 [data-pair="0"]{background:#2a2418;border-color:#e59136}[data-pair="1"]{background:#1f2a1b;border-color:#8fb27a}[data-pair="2"]{background:#1d252c;border-color:#9fb0bf}
 [data-pair="3"]{background:#2a1f2a;border-color:#c49ad6}[data-pair="4"]{background:#2e1c1a;border-color:#e5675a}[data-pair="5"]{background:#1c2a2a;border-color:#7cc4c0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+@media (min-width:768px){.nav{padding-top:38px}}
 </style>
 </head>
 <body>
@@ -1142,7 +1142,7 @@ if (ST) ScrollTrigger.batch('.brk, .lbl', { start: 'top 92%', once: true, onEnte
 /* ---------- скроллбар: шкала с солнцем ---------- */
 const bar = $('[data-scrollbar]'), trk = $('[data-sb-t]'), pct = $('[data-sb-pct]'), secs = $$('[data-section]');
 const maxS = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-const vert = () => matchMedia('(min-width: 768px)').matches;
+const vert = () => false; /* полоса сверху на всех ширинах */
 const marks = secs.map((s) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'sb__m'; b.dataset.key = s.dataset.section;
   b.setAttribute('aria-label', `К разделу «${(s.querySelector('h1, h2')?.textContent || s.dataset.section).trim()}»`);

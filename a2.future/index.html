@@ -187,13 +187,13 @@
   .fu-sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; }
   .fu-sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--coral-d); }
   .fu-sb__mark.is-read::after { background: var(--coral-d); }
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .fu-sb { left: auto; right: 10px; top: 50%; translate: 0 -50%; width: 30px; height: min(62dvh, 540px); }
     .fu-sb__track { left: 12px; right: auto; top: 0; bottom: 0; width: 6px; height: auto; background: repeating-linear-gradient(180deg, rgba(217,85,78,.22) 0 8px, transparent 8px 13px); }
     .fu-sb__fill { right: 0; width: auto; bottom: auto; height: calc(var(--p, 0) * 100%); background: repeating-linear-gradient(180deg, var(--coral-d) 0 8px, transparent 8px 13px); }
     .fu-sb__needle { left: -14px; top: calc(var(--p, 0) * 100%); translate: 0 -11px; rotate: 90deg; }
     .fu-sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-  }
+}
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -749,7 +749,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.fu-sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'fu-sb__mark'; b.dataset.key = s.dataset.section;

@@ -116,13 +116,15 @@
   @media (min-width: 768px) {
     .bm-top__sb { display: none; }
     html { scroll-padding-top: 64px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .bm-sb { top: 92px; bottom: 32px; left: auto; right: 14px; width: 44px; height: auto; }
     .bm-sb__line { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dotted #93cfd8; }
     .bm-sb__fill { left: calc(50% - 2px); top: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--sea), var(--orange)); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
     .bm-sb__mark { left: 50%; top: calc(var(--m, 0) * 100%); }
     .bm-sb__thumb { left: 50%; top: calc(var(--p, 0) * 100%); width: 42px; height: 42px; }
     .bm-sb__thumb svg { width: 30px; height: 30px; }
-  }
+}
   @media (min-width: 768px) and (max-width: 1279px) { .bm-wrap { padding-right: 70px; } }
 
   /* ---------- первый экран ---------- */
@@ -377,6 +379,23 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+/* === края A8 === */
+/* абзацы под заголовком стоят по центру, как и сам заголовок */
+p.bm-center { margin-left: auto; margin-right: auto; }
+.bm-form .bm-note { margin-left: auto; margin-right: auto; width: fit-content; }
+.bm-msg small, .bm-kz__lab { font-size: 12px; }
+.bm-game__opts button i { font-size: 12px; }
+@media (max-width: 639px) {
+  /* карточки банды и ловушек: рисунок рядом со словом, без пустой половины */
+  .bm-flip, .bm-traps .bm-flip { min-height: 150px; }
+  .bm-gang .bm-flip__f { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; row-gap: 2px; align-items: center; }
+  .bm-gang .bm-flip__f .face { width: 84px; height: 84px; grid-row: 1 / span 2; }
+  .bm-gang .bm-flip__f .big { align-self: end; }
+  .bm-gang .bm-flip__f small { align-self: start; }
+  .bm-throw svg text { font-size: 24px; }
+  .bm-game svg text { font-size: 26px; }
+}
+/* === /края A8 === */
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -545,7 +564,7 @@
   <!-- 3. Форма -->
   <section class="bm-sec bm-form" data-section="form" data-words="56">
     <div class="bm-divider" aria-hidden="true"><svg viewBox="0 0 1440 34" preserveAspectRatio="none"><path d="M0 0 H1440 V14 Q1380 30 1320 14 T1200 14 T1080 14 T960 14 T840 14 T720 14 T600 14 T480 14 T360 14 T240 14 T120 14 T0 14Z" fill="#fff"/></svg></div>
-    <span class="bm-ghost" aria-hidden="true" style="top:60px;left:-2%">n</span>
+    <span class="bm-ghost" aria-hidden="true" style="top:60px;left:2%">n</span>
     <div class="bm-wrap" style="position:relative;z-index:1">
       <div class="bm-center">
         <span class="bm-tile bm-pop" aria-hidden="true"><svg class="ic"><use href="#i-link"/></svg></span>
@@ -579,7 +598,7 @@
 
   <!-- 4. Банда -l- -->
   <section class="bm-sec" data-section="lverbs" data-words="54">
-    <span class="bm-ghost" aria-hidden="true" style="top:30px;right:-2%">l</span>
+    <span class="bm-ghost" aria-hidden="true" style="top:30px;right:3%">l</span>
     <div class="bm-wrap" style="position:relative;z-index:1">
       <div class="bm-center">
         <span class="bm-tile bm-tile--g bm-pop" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span>
@@ -909,7 +928,7 @@ addEventListener('DOMContentLoaded', () => {
     track.insertBefore(b, thumb);
     marks.set(k, b);
   });
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   function sbLayout() {
     const m = maxY();
@@ -1023,6 +1042,19 @@ addEventListener('DOMContentLoaded', () => {
   }
   $$('[data-mode]').forEach((b) => b.addEventListener('click', () => throwMode(b.dataset.mode)));
   showStars(THROW.other.stars);
+  /* правило в движении: сцена один раз сама бросает бумеранг другому, потом себе, пока ученик не нажал сам */
+  if (anim && 'IntersectionObserver' in window) {
+    let own = false, t = 0;
+    $$('[data-mode]').forEach((b) => b.addEventListener('click', () => { own = true; clearTimeout(t); }));
+    const seen = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      if (own) return;
+      throwMode('other');
+      t = setTimeout(() => { if (!own) throwMode('self'); }, 3600);
+    }, { threshold: .6 });
+    seen.observe(tsvg);
+  }
 
   /* -ся ↔ n: карточки подпрыгивают */
   $$('[data-ru] button').forEach((b) => b.addEventListener('click', () => {

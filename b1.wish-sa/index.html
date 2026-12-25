@@ -364,7 +364,7 @@ a-say{font-weight:600}
 .k-sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:50%;translate:-50% -50%;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}
 .k-sb__mark::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--coral)}
 .k-sb__mark.is-read::after{background:var(--mint);box-shadow:inset 0 0 0 2px var(--mint-d)}
-@media (min-width:768px){
+@media (min-width:1280px){ /* вертикальная шкала только там, где ей есть место */
   .k-sb{left:auto;right:12px;top:50%;translate:0 -50%;width:34px;height:min(62dvh,540px)}
   .k-sb__track{left:14px;right:auto;top:0;bottom:0;width:6px;height:auto;background:repeating-linear-gradient(180deg,#d8d8de 0 8px,transparent 8px 14px)}
   .k-sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
@@ -389,6 +389,27 @@ a-say{font-weight:600}
 .k-balctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .k-ripple{position:absolute;border-radius:50%;border:2px solid var(--coral);pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* края: сетки сжимаются под экран, капсулы переносятся, подписи от 12px, гласные в два ряда */
+.k-typer .k,.k-mlist i,.k-mlab{font-size:12px}
+.k-ava[style*="11px"]{font-size:12px!important}
+.k-ring .cap{font-size:15px}
+@media (max-width:899px){.k-stage{height:505px}}
+.k-bgrid>*,.k-duo>*,.k-metrics>*{min-width:0}
+.k-tabs{flex-wrap:wrap;overflow:visible}
+.k-txt b,.k-lead b{white-space:normal}
+.k-stick.sun{bottom:auto;top:270px;right:2%}
+@media (min-width:900px){.k-stick.sun{top:300px;right:0}}
+@media (max-width:480px){
+  .k-grow button{margin-left:calc(var(--l)*.62);max-width:calc(100% - var(--l)*.62);white-space:normal;text-align:left}
+  .k-evt{flex-wrap:wrap}.k-evt>span:not(.k-ava):not(.now){flex:1 1 8em;min-width:0}
+  .k-vbtns{display:grid;grid-template-columns:repeat(4,minmax(44px,58px))}
+}
+@media (max-width:359px){
+  .k-pill{white-space:normal}
+  .k-phone{scale:.82;transform-origin:50% 0}
+  .k-stage{height:425px}
+  .k-stick.sun{top:220px}
+}
 </style>
 </head>
 <body>
@@ -1160,7 +1181,7 @@ addEventListener('DOMContentLoaded', function () {
   (function () {
     var bar = $('[data-scrollbar]'), track = $('.k-sb__track', bar), secs = $$('[data-section]');
     var maxScroll = function () { return Math.max(1, document.documentElement.scrollHeight - innerHeight); };
-    var vertical = function () { return matchMedia('(min-width: 768px)').matches; };
+    var vertical = function () { return matchMedia('(min-width: 1280px)').matches; };
     var marks = secs.map(function (s) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'k-sb__mark'; b.dataset.key = s.dataset.section;
@@ -1272,8 +1293,11 @@ addEventListener('DOMContentLoaded', function () {
       gsap.to(sp, { opacity: 0, duration: 1, delay: 3.2 });
     }
     if (G) whenVisible($('.k-stage'), function () { if (!iv) iv = setInterval(puff, 900); }, function () { clearInterval(iv); iv = null; }, .2);
-    if (G) gsap.to('#heroPhone', { rotation: 8, y: -40, ease: 'none', scrollTrigger: { trigger: '.k-stage', start: 'top 30%', end: 'bottom top', scrub: true } });
-    if (G) gsap.to('.k-stick', { y: -60, rotation: '+=20', ease: 'none', stagger: .1, scrollTrigger: { trigger: '.k-stage', start: 'top 30%', end: 'bottom top', scrub: true } });
+    /* край: твины ждут конца CSS-въезда, иначе GSAP запоминает сдвиг посреди полёта: телефон стоял на 130px ниже, наклейка «Вздох» оставалась за кадром */
+    if (G) Promise.allSettled($('.k-stage').getAnimations({ subtree: true }).filter(function (a) { return a.effect.getTiming().iterations !== Infinity; }).map(function (a) { return a.finished; })).then(function () {
+      gsap.to('#heroPhone', { rotation: 8, y: -40, ease: 'none', scrollTrigger: { trigger: '.k-stage', start: 'top 30%', end: 'bottom top', scrub: true } });
+      gsap.to('.k-stick', { y: -60, rotation: '+=20', ease: 'none', stagger: .1, scrollTrigger: { trigger: '.k-stage', start: 'top 30%', end: 'bottom top', scrub: true } });
+    });
   })();
 
   /* ===== wow: every sigh you play adds +1 to the counter ===== */

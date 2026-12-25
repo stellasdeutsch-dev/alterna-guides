@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 
 /* ---------- типографика ---------- */
-.s { position: relative; padding: clamp(72px, 13vw, 150px) 16px 0; }
+.s { overflow-x: clip; /* круги, листья и перо не растягивают страницу */ position: relative; padding: clamp(72px, 13vw, 150px) 16px 0; }
 .s__in { position: relative; max-width: 1120px; margin: 0 auto; }
 .kicker { display: inline-flex; gap: 10px; align-items: center; margin: 0 0 14px; font: 700 12px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .kicker b { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: #fff; letter-spacing: 0; }
@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- боксы (камеры хранения) ---------- */
 .box { position: relative; display: grid; align-content: space-between; min-height: 120px; padding: 12px; border: 0; border-radius: 12px; color: #fff; text-align: left; overflow: hidden; cursor: pointer; transform-style: preserve-3d; box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); }
-.box__tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--ink); font: 700 9px/1.05 var(--sans); text-align: center; }
+.box__tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--ink); font: 700 12px/1 var(--sans); letter-spacing: -.02em; text-align: center; }
 .box svg { width: 54px; height: 54px; justify-self: center; }
 .box__lbl { font-weight: 800; font-size: 14px; line-height: 1.2; }
 .box.is-skip { filter: grayscale(.85) brightness(.9); }
@@ -111,7 +111,18 @@ button { font: inherit; color: inherit; }
 .hero__lockers { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; animation: rise 1s .2s cubic-bezier(.2,.8,.2,1) both; }
 .hero__lockers .box { min-height: clamp(100px, 22vw, 150px); }
 .hero__phone { position: absolute; right: -6px; bottom: -40px; width: min(210px, 46vw); z-index: 3; }
-@media (min-width: 960px) { .hero__lockers { margin-right: 120px; } .hero__phone { right: -20px; bottom: -70px; width: 200px; } }
+@media (min-width: 960px) { .hero__lockers { margin-right: 160px; } .hero__phone { right: -16px; bottom: -70px; width: 176px; } }
+/* планшет: телефон стоит справа от боксов и не закрывает их */
+@media (min-width: 600px) and (max-width: 959px) { .hero__grid { margin-bottom: 70px; } .hero__lockers { margin-right: 212px; } .hero__phone { right: 0; top: -60px; bottom: auto; width: 198px; } }
+/* телефон: боксы целиком, список дел под ними; меню в две строки */
+@media (max-width: 599px) {
+  .nav { padding: 10px 14px; gap: 2px 12px; } .nav__links { order: 3; width: 100%; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 22px; } .nav__links button { text-align: left; padding-inline: 0; }
+  .nav + .hero__grid > .leaf { display: none; }
+  .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hero .stat { min-width: 0; padding: 10px; } .hero .stat b { font-size: 28px; } .hero .stat > span { display: block; font-size: 12.5px; line-height: 1.25; }
+  .s.hero { padding-top: 42px; } .nav__logo { letter-spacing: .3em; }
+  .hero__lockers .box { padding: 9px; } .box__lbl { font-size: 13.5px; }
+  .hero__phone { position: relative; right: auto; bottom: auto; width: min(290px, 100%); margin: 16px 0 26px auto; } .hero__phone .phone { aspect-ratio: auto; } .hero__phone .phone__screen { height: auto; } .hero__phone .todo { padding: 38px 14px 20px; }
+}
 .phone { position: relative; aspect-ratio: 9 / 18.5; padding: 7px; border-radius: 36px; background: #141414; box-shadow: 0 40px 70px -30px rgba(0,0,0,.6); }
 .phone__screen { position: relative; height: 100%; overflow: hidden; border-radius: 30px; background: #fff; }
 .phone__island { position: absolute; z-index: 2; top: 8px; left: 50%; width: 34%; height: 18px; translate: -50% 0; border-radius: 12px; background: #141414; }
@@ -152,7 +163,7 @@ button { font: inherit; color: inherit; }
 .chat__msgs { display: grid; gap: 8px; margin-top: 30px; }
 .msg { max-width: 86%; padding: 8px 11px; border-radius: 14px 14px 14px 4px; background: #fff; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
 .msg--me { justify-self: end; border-radius: 14px 14px 4px 14px; background: #d6f7e3; }
-.msg small { display: block; color: var(--muted); font-size: 11px; }
+.msg small { display: block; color: var(--muted); font-size: 12px; }
 .story { display: grid; gap: 30px; }
 @media (min-width: 900px) { .story { grid-template-columns: 1.1fr .9fr; align-items: start; } }
 .story__lines p { margin: 0 0 12px; font-size: clamp(17px, 2.2vw, 20px); }
@@ -172,7 +183,7 @@ button { font: inherit; color: inherit; }
 .pair { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; padding: 12px; }
 .pair .box { min-height: 54px; padding: 8px; display: grid; place-items: center; }
 .pair .box svg { width: 34px; height: 34px; }
-.pair button { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: 800 clamp(20px, 4.8vw, 28px)/1.1 var(--sans); letter-spacing: -.02em; }
+.pair button:not(.box) { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: 800 clamp(20px, 4.8vw, 28px)/1.1 var(--sans); letter-spacing: -.02em; }
 .pair .ru { display: block; font: 500 13px/1.3 var(--sans); }
 .cut { display: inline-block; }
 .is-cut .cut { margin: 0 .12em; }
@@ -222,7 +233,7 @@ button { font: inherit; color: inherit; }
 .tree { padding: clamp(14px, 3vw, 26px); }
 .tree svg.map { display: block; width: 100%; height: auto; max-height: 520px; }
 .t-node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
-.t-node text { fill: var(--ink); font: 800 12.5px var(--sans); }
+.t-node text { fill: var(--ink); font: 800 14px var(--sans); }
 .t-path { fill: none; stroke: #c9d6c8; stroke-width: 2; stroke-dasharray: 5 6; }
 .t-path.is-on { stroke: var(--green); stroke-width: 3.5; stroke-dasharray: none; }
 .t-leaf rect { fill: var(--soft); stroke: #c9d6c8; transition: fill .3s; }
@@ -315,12 +326,12 @@ button { font: inherit; color: inherit; }
 .sb { position: fixed; z-index: 60; top: env(safe-area-inset-top); left: 0; right: 0; height: 6px; pointer-events: none; }
 .sb__track { position: absolute; inset: 0; background: #e3ebe2; pointer-events: auto; touch-action: none; cursor: pointer; }
 .sb__fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); background: var(--green); }
-.sb__knob { position: absolute; top: 9px; left: clamp(36px, calc(var(--p, 0) * 100%), calc(100% - 36px)); translate: -50% 0; display: inline-flex; gap: 4px; align-items: center; height: 24px; padding: 0 9px 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 12px/1 var(--sans); white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.sb__knob { position: absolute; top: 9px; left: calc(var(--p, 0) * 100%); translate: calc(var(--p, 0) * -100%) 0; /* ярлык целиком у обоих краёв */ display: inline-flex; gap: 4px; align-items: center; height: 24px; padding: 0 9px 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 12px/1 var(--sans); white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .sb__knob svg { width: 14px; height: 14px; color: var(--green); }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
 .sb__mark.is-read::after { background: var(--c, var(--green)); box-shadow: none; }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 10px; height: min(62dvh, 560px); }
   .sb__track { border-radius: 10px; }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 10px; }
@@ -1602,7 +1613,7 @@ addEventListener('DOMContentLoaded', () => {
   const COLORS = ['#FBC35B', '#994DAC', '#8BCC58', '#5BC4CB', '#715DE9', '#E45F90', '#6FB5F6', '#FB955B'];
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

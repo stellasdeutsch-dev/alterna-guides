@@ -282,7 +282,7 @@ main>*{position:relative;z-index:1}
 .sb__mark{position:absolute;left:calc(var(--at,0)*100%);top:-11px;width:28px;height:28px;translate:-50% 0;padding:0;border:0;background:none;cursor:pointer}
 .sb__mark::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pink2)}
 .sb__mark.is-read::after{background:var(--rose);box-shadow:0 0 0 2px var(--rose)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
 .sb{left:auto;right:18px;top:50%;translate:0 -50%;width:40px;height:min(64dvh,560px)}
 .sb__track{left:50%;right:auto;width:4px;height:100%;translate:-50% 0;border-radius:4px}
 .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%);border-radius:4px;background:linear-gradient(180deg,var(--pink2),var(--rose))}
@@ -311,6 +311,39 @@ main>*{position:relative;z-index:1}
 [data-pairs]{grid-template-columns:repeat(3,1fr)!important;gap:10px}
 [data-pairs] .card{padding:14px 6px}
 .lab__out{background-size:200% 100%}
+/* === края A8 === */
+/* цветные полосы идут от края до края экрана, а не обрываются коробкой */
+main{overflow-x:clip}
+.bg-pink,.bg-blue{left:50%;right:auto;width:100vw;margin-left:-50vw}
+.wave{left:50%;right:auto;width:100vw;margin-left:-50vw}
+@media (min-width:1024px){.bg-pink,.bg-blue,.wave{margin-left:calc(-50vw + 24px)}}
+h2{text-wrap:balance}
+.stat span,.press small,.award span,.ph__f small,.badge small,.line .who,.grp>span,.km__lab{font-size:12px}
+.stat span{color:#9c5a66;letter-spacing:.03em}
+.press small{color:var(--blue2)}
+.mod h3 span{color:var(--rose2)}
+.mod .res b{color:var(--blue2)}
+.plan .old{color:#3f9fc6}
+.portrait text{font-size:13px}
+.award b{font-size:clamp(14px,3.8vw,18px)}
+/* до и после: ручка ниже слов, İstanbul'dan целиком */
+.circ__dot{top:80%}
+.circ .lbl{width:46%}
+.circ__a b,.circ__b b{font-size:clamp(14px,3.8vw,16px);overflow-wrap:normal}
+@media (min-width:760px){.plan .new{font-size:30px}.plan .old{font-size:18px}}
+@media (min-width:720px){.trap:last-child:nth-child(odd){grid-column:1/-1;min-height:120px}}
+@media (max-width:430px){
+  /* три примера строками: otobüsten больше не выходит за край */
+  [data-pairs]{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+  [data-pairs] .card{padding:12px 14px}
+}
+@media (max-width:599px){
+  .tree text{font-size:22px}
+  /* точки на рисунке меньше, область нажатия прежняя */
+  .hot{border:8px solid transparent;background-clip:padding-box;box-shadow:none;font-size:15px}
+  .hot::after{inset:-4px}
+}
+/* === /края A8 === */
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -649,9 +682,9 @@ main>*{position:relative;z-index:1}
       <rect width="340" height="170" rx="10" fill="#fff"/>
       <path d="M30 140H310" stroke="#f0d7dc" stroke-width="4" stroke-dasharray="6 8"/>
       <path d="M34 140V40" stroke="#2a2a30" stroke-width="3"/><path d="M34 40h44l-10 14 10 14H34z" fill="#f15c7d" data-fl/>
-      <text x="56" y="100" text-anchor="middle" font-family="Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="24" fill="#f15c7d">evden</text>
+      <text x="46" y="104" font-family="Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="26" fill="#f15c7d">evden</text>
       <path d="M300 140V60M286 60h28" stroke="#16a5d9" stroke-width="3"/>
-      <text x="290" y="100" text-anchor="middle" font-family="Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="24" fill="#16a5d9">okula</text>
+      <text x="288" y="104" text-anchor="end" font-family="Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="26" fill="#0b82bd">okula</text>
       <circle cx="56" cy="128" r="10" fill="#f6879c" data-run/>
     </svg>
     <p style="margin-top:14px">Жалауша үйдің жанында, лента — мектептің жанында. Жүгіруші әрқашан -DAn-нан старт алады.</p>
@@ -939,7 +972,7 @@ addEventListener('DOMContentLoaded', () => {
     gsap.to(o, { v: 0, duration: tl.duration(), ease: 'none', onUpdate: () => { tm[1].textContent = String(Math.round(o.v)).padStart(2, '0'); } });
   }
   $('[data-vplay]').addEventListener('click', playStory);
-  if (ST) ScrollTrigger.batch('.story p', { start: 'top 90%', once: true, onEnter: (b) => gsap.from(b, { x: -40, duration: .6, ease: 'power3.out', stagger: .15 }) });
+  if (ST) ScrollTrigger.batch('.story p', { start: 'top 90%', once: true, onEnter: (b) => gsap.from(b, { x: -14, duration: .6, ease: 'power3.out', stagger: .15 }) });
   const hookR = $('[data-hook-r]');
   $$('[data-hook] button').forEach((b) => b.addEventListener('click', () => {
     const ok = b.dataset.ok === '1';
@@ -1186,7 +1219,7 @@ addEventListener('DOMContentLoaded', () => {
   }));
   if (ST) {
     ScrollTrigger.batch('[data-mods] .mod', { start: 'top 90%', once: true, onEnter: (b) => gsap.from(b, { y: 80, rotation: (k) => (k % 2 ? 2 : -2), duration: .8, ease: 'back.out(1.6)', stagger: .12 }) });
-    gsap.from('.badge', { scale: .4, rotation: -10, duration: .7, ease: 'back.out(2.6)', scrollTrigger: { trigger: '.badge', start: 'top 90%' } });
+    gsap.from('.badge', { y: 34, rotation: -10, duration: .7, ease: 'back.out(2.6)', scrollTrigger: { trigger: '.badge', start: 'top 90%' } });
   }
 
   /* ---------- 10. алгоритм ---------- */
@@ -1479,7 +1512,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), brush = $('[data-sbbrush]');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

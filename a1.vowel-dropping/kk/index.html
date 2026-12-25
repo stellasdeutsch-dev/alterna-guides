@@ -103,7 +103,7 @@ h3{margin:0 0 8px;font-weight:500;font-size:clamp(20px,5.4vw,24px);letter-spacin
 .vd-sb__mark{position:absolute;top:50%;left:calc(var(--at,0)*100%);translate:-50% -50%;width:28px;height:28px;padding:0}
 .vd-sb__mark:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #0a0a0a}
 .vd-sb__mark.is-read:after{background:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .vd-sb{top:50%;right:14px;left:auto;translate:0 -50%;width:40px;height:min(62dvh,500px);flex-direction:column;padding:12px 0}
   .vd-sb__w{flex-direction:column;align-items:center;line-height:1.1}
   .vd-sb__track{width:100%}
@@ -156,6 +156,9 @@ h3{margin:0 0 8px;font-weight:500;font-size:clamp(20px,5.4vw,24px);letter-spacin
 .vd-kt-eq{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:8px auto 0;background:#fff;box-shadow:var(--sh);font-size:22px;font-weight:600;color:var(--green)}
 .vd-kt-eq.ne{color:var(--drop)}
 .vd-kt .vd-res{font-size:clamp(18px,5vw,24px)}
+/* края (kk): «Ешқайсында» помещается в переключатель */
+@media (max-width:379px){.vd-toggle button{padding:8px 8px;font-size:13px}}
+.vd-kt-lbl{font-size:12px}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -640,7 +643,7 @@ $('#toLab').addEventListener('click', () => $('#lab').scrollIntoView({ behavior:
 (() => {
   const bar = $('[data-scrollbar]'), track = $('.vd-sb__track', bar), fill = $('.vd-sb__fill', bar), u2 = $('.u2', bar);
   const secs = $$('[data-section]'), maxS = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const m = document.createElement('button'); m.type = 'button'; m.className = 'vd-sb__mark'; m.dataset.key = s.dataset.section;
     m.setAttribute('aria-label', 'Бөлімге «' + (s.dataset.title || s.dataset.section) + '»');

@@ -24,7 +24,7 @@
   --orange: #F2A65A; --orange2: #E08A3A; --gold: #C9A97A; --mute: #9C958A; --concrete: #8D8780; --cond: #F2A65A; --res: #9FC8C0; --green: #7FC59B; --red: #E07A5F;
   --ak-bg: #1D1C1A; --ak-surface: #26241F; --ak-ink: #F2EEE7; --ak-muted: #B3AB9E; --ak-line: #3A3833;
   --ak-accent: #F2A65A; --ak-accent-ink: #0E0E0E; --ak-accent-soft: #3A2C1E;
-  --ak-good: #7FC59B; --ak-good-soft: #1E3328; --ak-bad: #E07A5F; --ak-bad-soft: #3A221C;
+  --ak-good: #7FC59B; --ak-answer-ink: #fff; --ak-good-soft: #1E3328; --ak-bad: #E07A5F; --ak-bad-soft: #3A221C;
   --ak-radius: 18px; --ak-radius-sm: 12px;
   --ak-font: 'Inter', Alterna Sans, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ak-font-display: Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -230,7 +230,7 @@ a-exercise, a-quiz { display: block; max-width: 780px; margin: 0 auto 18px; }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; left: 13px; top: 6px; width: 2px; height: 16px; background: #6E6A63; }
 .sb__mark.is-read::after { background: var(--orange); }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 4px; height: min(64dvh, 560px); }
   .sb__track { border-radius: 2px; background: #2A2826; }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); background: linear-gradient(180deg, var(--trav), var(--orange)); }
@@ -365,6 +365,28 @@ a-exercise, a-quiz { display: block; max-width: 780px; margin: 0 auto 18px; }
 .lift__status { min-height: 1.6em; margin-top: 10px; }
 
 
+/* === края A8 === */
+/* значок уровня в блоке с замком не раздувается и не выталкивает подпись за край */
+.mn svg.lvl { width: 46px; margin: 0; overflow: visible; }
+/* светлая карточка на тёмном и тёмная на светлом: текст читается */
+.card--trav .tr, .card--trav .c-cond { color: #2B2116; }
+.card--trav .num, .card--trav .note, .acc__item.is-open .tr-ru { color: #5D5447; }
+.trav-bg .card:not(.card--trav) .note, .trav-bg .card:not(.card--trav) .num, .trav-bg .card:not(.card--trav) .lab-lbl { color: #B5AEA3; }
+.trav-bg .card:not(.card--trav) .chip { color: var(--bone); border-color: #5B564E; }
+.trav-bg .card:not(.card--trav) .chip[aria-pressed="true"] { background: var(--bone); color: #111; border-color: var(--bone); }
+.tree-ui .pill--ghost { color: var(--bone); box-shadow: inset 0 0 0 1.5px var(--bone); }
+.bcell.is-special .end { color: #A04A12; }
+.doc__n, .doc__sign .note { color: #6E675F; font-size: 12px; }
+.lvl-t, .lab-lbl, .phone__bar { font-size: 12px; }
+.lvl-t { letter-spacing: .12em; }
+/* пятая ловушка на компьютере занимает всю строку, дыры справа нет */
+@media (min-width: 860px) { .trap:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* упражнения стоят по центру, как видео и шпаргалка */
+.wrap > a-exercise, .wrap > a-quiz { margin-left: auto; margin-right: auto; }
+@media (max-width: 600px) { .floor-tag { font-size: 18px; letter-spacing: .06em; } .tree text { font-size: 15.5px; } }
+.poll .poll__opt.is-wrong { background: #F2CDBE !important; color: #141210 !important; }
+.poll .poll__opt.is-right { background: #CFE3C4 !important; color: #141210 !important; }
+/* === /края A8 === */
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1055,7 +1077,7 @@ addEventListener('DOMContentLoaded', () => {
     });
   }
   if (ST) {
-    ST.batch('.card, .trap, .pbox, .bcell', { start: 'top 92%', once: true, onEnter: (els) => G.from(els, { y: 46, scale: 0.96, duration: 0.8, ease: 'power3.out', stagger: 0.06 }) });
+    ST.batch('.card:not([data-poll]):not(.aor-grid > .card), .trap, .pbox, .bcell', { start: 'top 92%', once: true, onEnter: (els) => G.from(els, { y: 46, scale: 0.96, duration: 0.8, ease: 'power3.out', stagger: 0.06 }) });
     ST.batch('.kicker, .bracket', { start: 'top 92%', once: true, onEnter: (els) => G.fromTo(els, { letterSpacing: '0.2em' }, { letterSpacing: '0em', duration: 0.9, ease: 'power3.out', stagger: 0.08 }) });
   }
   $$('.ticker__in').forEach((t) => {
@@ -1166,7 +1188,7 @@ addEventListener('DOMContentLoaded', () => {
   const secs = $$('[data-section]');
   const DEPTH = Number(bar.dataset.depth || 40);
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

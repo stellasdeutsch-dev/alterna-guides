@@ -64,7 +64,8 @@
   /* ---------- hero ---------- */
   .kx-hero { display: grid; gap: 24px; align-items: center; }
   .kx-hero__copy { position: relative; z-index: 2; }
-  .kx-h1 .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+  /* запас под хвосты й, у, р: шторка строки их больше не режет */
+  .kx-h1 .ln { display: block; overflow: hidden; padding-block: .1em .2em; margin-block: -.1em -.2em; }
   .kx-h1 .ln > span { display: inline-block; animation: kxUp .9s cubic-bezier(.2,.8,.2,1) both; }
   .kx-h1 .ln:nth-child(2) > span { animation-delay: .08s; }
   .kx-h1 .ln:nth-child(3) > span { animation-delay: .16s; color: var(--blue); }
@@ -237,6 +238,7 @@
   .kx-blocks { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
   .kx-blk { display: inline-block; padding: 10px 16px; border-radius: 16px; background: #fff; border: 2px solid var(--ink); font: 850 clamp(24px, 6vw, 34px)/1 var(--disp); letter-spacing: -.02em; }
   .kx-blk.b { background: var(--blue2); }
+  .kx-blk.b .kx-hl { color: #B4471F; } /* жёлтый на голубом не читался */
   .kx-blk.suf { background: var(--ink); color: #fff; }
   .kx-plus { font: 850 28px var(--disp); }
   .kx-glue { font: 700 15px var(--ak-font); padding: 6px 12px; border-radius: 999px; background: var(--peach); }
@@ -328,13 +330,13 @@
   .kx-sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .kx-sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 2px var(--tea); rotate: 45deg; }
   .kx-sb__mark.is-read::after { background: var(--tea); }
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .kx-sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 12px; height: min(62dvh, 540px); }
     .kx-sb__track { border-radius: 12px; }
     .kx-sb__fill { width: auto; right: 0; top: auto; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 12px; background: linear-gradient(180deg, #E3923F, var(--tea) 60%, #5A1A0A); }
     .kx-sb__glass { top: calc(var(--p, 0) * 100%); left: auto; right: 16px; translate: 0 -50%; width: 26px; height: 36px; }
     .kx-sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-  }
+}
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -1514,7 +1516,7 @@ addEventListener('DOMContentLoaded', () => {
   const btrack = $('.kx-sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'kx-sb__mark'; b.dataset.key = s.dataset.section;

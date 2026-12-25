@@ -369,6 +369,36 @@ html:not(.is-film) .he-spots { display: flex; gap: 10px; justify-content: center
 .finale .bub { max-width: 92%; }
 .finale__end { font-size: clamp(17px, 2vw, 21px); }
 .finale__end b { font-family: var(--display); }
+/* === края A8 === */
+.scene-tag b, .slot small { font-size: 12px; }
+@media (min-width: 900px) {
+  .strip { display: grid; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .take { width: auto; }
+  .is-film .traps { height: auto; padding-top: 72px; padding-bottom: 72px; }
+}
+@media (min-width: 1200px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.take__face .take__line { max-width: 100%; }
+@media (max-width: 379px) { .is-film .subs { height: 8.9em; } } /* самая длинная фраза целиком */
+.opening h1 .dim { color: #9b9b9b; }
+/* карточки не лежат на плашке с номером сцены */
+@media (max-width: 767px) { .is-film .al-rule, .is-film .demo--gibi { top: 54px; } .is-film .demo--ol { top: 40%; } }
+/* низкий телефон: кадру больше места */
+@media (max-width: 767px) and (max-height: 700px) {
+  .is-film .stage { gap: 6px; padding-top: 54px; padding-bottom: 6px; }
+  .is-film .subs { height: 7.7em; padding: 10px 14px; font-size: 14px; }
+  .is-film .subs p { top: 10px; left: 14px; right: 14px; }
+  .is-film .act { padding-left: 46px; gap: 6px; }
+  .is-film .act .btn { min-height: 40px; padding: 0 10px; font-size: 13.5px; }
+  .is-film .fx .segs { flex-wrap: nowrap; }
+  .is-film .fx .seg { min-height: 32px; padding: 0 8px; font-size: 16px; border-radius: 9px; }
+  .is-film .se-meter { padding: 6px 10px; gap: 3px; bottom: 3%; }
+  .is-film .al-rule { gap: 4px; padding: 8px 10px; }
+}
+@media (max-width: 339px) and (max-height: 700px) { .is-film .subs { height: 8.7em; } }
+/* точки над İ в заголовке шпаргалки не срезаны */
+.poster__title .w { padding: .14em .04em .06em 0; margin: -.1em 0 -.06em; }
+.poster__title .vh { font-size: 1px; } /* спрятанная O больше не торчит из-под иллюминатора */
+/* === /края A8 === */
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -1195,7 +1225,8 @@ addEventListener('DOMContentLoaded', () => {
   function sceneTraps(desk) {
     const box = $('[data-traps]');
     const strip = $('[data-strip]');
-    if (desk && innerWidth >= 900) {
+    /* четыре дубля стоят в ряд целиком: ехать вбок нечему, закреплять экран незачем */
+    if (desk && innerWidth >= 900 && strip.scrollWidth > box.clientWidth) {
       const dist = () => Math.max(0, strip.scrollWidth - (box.clientWidth - 32 - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar') || 0)));
       G.timeline({ scrollTrigger: { trigger: box, pin: true, start: 'top top', end: () => `+=${Math.max(innerHeight * 0.6, dist() * 1.4)}`, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } })
         .from($$('.take', box), { y: 80, rotation: (i) => [-4, 3, -2, 4][i], stagger: 0.15, duration: 0.6 }, 0)

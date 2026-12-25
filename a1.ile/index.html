@@ -331,13 +331,15 @@
   .pb-sb__mark::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--pb-ink); }
   .pb-sb__mark.is-read::after { background: var(--pb-coral); box-shadow: none; width: 11px; height: 11px; }
   @media (min-width: 768px) {
+    main { padding-right: 46px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .pb-sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 20px; height: min(64dvh, 560px); }
     .pb-sb__rope { left: 50%; right: auto; top: 10px; bottom: 10px; width: 4px; height: auto; translate: -50% 0; }
     .pb-sb__fill { left: 50%; top: 10px; width: 4px; translate: -50% 0; height: calc(var(--p, 0) * (100% - 20px)); }
     .pb-sb__thumb { left: 50%; top: calc(10px + var(--p, 0) * (100% - 20px)); }
     .pb-sb__mark { left: 50%; top: calc(10px + var(--at, 0) * (100% - 20px)); }
-    main { padding-right: 46px; }
-  }
+}
 
   /* wow-слой */
   .pb-paw { position: fixed; left: 0; top: 0; z-index: 80; width: 22px; height: 22px; pointer-events: none; color: var(--pb-coral); }
@@ -347,6 +349,30 @@
   .pb-toast svg { width: 16px; height: 16px; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* === края A8 === */
+/* рукописное слово стоит через пробел, а не впритык */
+.pb-h1 .pb-hand, .pb-h2 .pb-hand { margin-left: .02em; }
+.pb-minicard--ink { flex: 0 1 auto; min-width: 0; }
+.pb-minicard small, .pb-km__lab, .pb-msg small, .pb-mode small { font-size: 12px; }
+.pb-map text { font-size: 13px; }
+/* мелкие белые и коралловые буквы читаются */
+.pb-btn:not(.pb-btn--dark):not(.pb-btn--ghost) { background: #e24d3f; }
+.pb-row[aria-pressed="true"], .pb-mode[aria-pressed="true"], .pb-opt[aria-pressed="true"] { background: #e24d3f; }
+.pb-opt[aria-pressed="true"]::after { background: #e24d3f; }
+.pb-rev__more, .pb-type small { color: #cf4234; }
+.pb-chain .g { color: #4a84db; }
+.pb-card--ink .pb-cap { color: #9aa6b6; }
+.pb-msg small { color: #55606f; }
+.pb-thanks p { margin-left: auto; margin-right: auto; }
+@media (max-width: 899px) {
+  .pb-hero > .pb-minicard--blue { margin-top: 16px; }
+  /* снимки над словом «спасибо», буквы открыты */
+  .pb-thanks { padding-top: 27vw; }
+  .pb-thanks__pic { margin-top: 0; top: 14px !important; }
+}
+@media (max-width: 599px) { .pb-map text { font-size: 14px; } }
+@media (max-width: 359px) { .pb-map text { font-size: 16.5px; } .pb-hero__side { flex-direction: column; align-items: stretch; } .pb-hero__foot { max-width: none; } }
+/* === /края A8 === */
 </style>
 </head>
 <body>
@@ -881,7 +907,7 @@ addEventListener('DOMContentLoaded', () => {
   if (G) {
     ST.create({ trigger: '[data-merge]', start: 'top 85%', once: true, onEnter: () => {
       const tr = $('[data-merge] .pb-tr');
-      G.timeline().from(RUW, { x: -40, duration: .5, stagger: .15, ease: 'back.out(2)' }).fromTo(RUW, { x: 0 }, { x: () => 20, duration: .3, stagger: .05 }).fromTo(tr, { scale: .3, rotation: -20 }, { scale: 1, rotation: 0, duration: .8, ease: 'elastic.out(1, .4)' });
+      G.timeline().from(RUW, { x: -40, duration: .5, stagger: .15, ease: 'back.out(2)' }).fromTo(RUW, { x: 0 }, { x: 20, duration: .25, stagger: .05, yoyo: true, repeat: 1 }).fromTo(tr, { scale: .3, rotation: -20 }, { scale: 1, rotation: 0, duration: .8, ease: 'elastic.out(1, .4)' });
     } });
     ST.batch('.pb-polaroid', { start: 'top 90%', once: true, onEnter: (b) => G.from(b, { y: 80, rotation: 20, duration: .9, stagger: .1, ease: 'back.out(1.6)' }) });
     G.from('.pb-fear', { scale: .5, duration: .8, ease: 'back.out(2)', scrollTrigger: { trigger: '.pb-collage', start: 'top 70%', once: true } });
@@ -1040,7 +1066,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = bar.querySelector('.pb-sb__track');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pb-sb__mark'; b.dataset.key = s.dataset.section;

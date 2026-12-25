@@ -372,21 +372,21 @@ b{font-weight:700}
 .rm-sb__coin{position:absolute;width:28px;height:28px;pointer-events:none}
 .rm-sb__mark{position:absolute;padding:0;border-radius:50%;border:2px solid var(--teal);background:#fff;cursor:pointer}
 .rm-sb__mark.is-read{background:var(--teal)}
-@media (max-width:767.98px){
+@media (max-width: 1279.98px) {
   .rm-sb{left:56px;right:10px;top:8px;height:14px}
   .rm-sb__track{height:10px;margin-top:2px}
   .rm-sb__fill{left:0;top:0;height:10px;width:calc(100% * var(--p))}
   .rm-sb__coin{left:calc((100% - 24px) * var(--p));top:-7px;width:24px;height:24px}
   .rm-sb__mark{display:none}
 }
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .rm-sb{right:14px;top:12vh;bottom:12vh;width:12px}
   .rm-sb__track{height:100%;width:100%}
   .rm-sb__fill{left:0;top:0;width:12px;height:calc(100% * var(--p))}
   .rm-sb__coin{left:-8px;top:calc((100% - 28px) * var(--p))}
   .rm-sb__mark{left:-3px;width:18px;height:18px;top:calc(var(--at) * 100% - 9px)}
 }
-@media (max-width:767.98px){.rm-hero{padding-top:40px}}
+@media (max-width:1279.98px){.rm-hero{padding-top:40px}}
 @media (max-width:859.98px){
   .rm-hero__stage{grid-template-columns:1fr 1fr}
   .rm-glass{grid-column:1/-1;order:-1}
@@ -396,6 +396,19 @@ b{font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 @supports not (color: color-mix(in srgb, red, blue)){body::before{content:"Обновите браузер: гайд может отображаться неправильно.";display:block;padding:10px;background:#fde;text-align:center}}
+/* края: ленты уходят за край внутри main, значки не лежат на словах, подписи не мельче 12px */
+main{overflow-x:clip}
+.rm-route__ab .lab,.rm-res-card__ab .lab{font-size:12px}
+.rm-step .n::after{left:-9px;top:-9px;width:18px;height:18px}
+.rm-trap__bad,.rm-trap__good{padding-right:44px}
+@media (max-width:859.98px){.rm-obj.o2{top:auto;bottom:29%;right:auto;left:calc(50% - 20px);width:40px}}
+@media (max-width:599.98px){
+  .rm-h1 .rm-h1__tr{font-size:.42em}
+  .rm-kicker{padding-right:76px}
+  .rm-deco{top:4px;right:46px;width:24px}
+  .rm-h2{padding-top:6px}
+  .rm-persp__svg text{font-size:31px}
+}
 </style>
 </head>
 <body>
@@ -1811,7 +1824,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('[data-sb-track]');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

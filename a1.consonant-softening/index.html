@@ -399,7 +399,7 @@ html.gs .track{animation:none}
 .sb__mark.is-read .k-open{display:none}
 .sb__mark.is-read .k-done{display:block}
 @media (hover:hover){.sb__mark:hover svg.k{scale:1.25}}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:12px;top:50%;translate:0 -50%;width:30px;height:min(70dvh,560px)}
   .sb__track::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin:0 0 0 -1px;background:repeating-linear-gradient(180deg,#8d2c14 0 7px,transparent 7px 12px)}
   .sb__fill{left:50%;top:0;width:3px;margin:0 0 0 -1.5px;height:calc(var(--p,0)*100%)}
@@ -408,6 +408,23 @@ html.gs .track{animation:none}
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* края: крупные слова помещаются на узком экране, пуговицы первого экрана видны и нажимаются, лента не наезжает сама на себя, подписи от 12px */
+.track>span{flex:none}
+.track svg.k{max-width:none;flex:none}
+.hero .row{bottom:44px}
+.hero .hint{bottom:150px}
+@media (max-width:759px){.hero{padding-bottom:230px}.hero .bal.b4{bottom:210px}}
+.eyebrow,.lab .lk,.letter .lk,.rvc .lbl,.kdh .lbl,.blk .bl-k{font-size:12px}
+.eyebrow{letter-spacing:.14em;flex-wrap:wrap}
+.rvc .lbl,.kdh .lbl{letter-spacing:.06em}
+.note,.note>.np,.club>*,.exc>*,.pcs>*{min-width:0}
+@media (max-width:359px){
+  .h2{font-size:28px}.h3{font-size:25px}
+  .club h3,.exc .np h3{font-size:24px}
+  .ylc,.ink{overflow-wrap:break-word;hyphens:auto}
+  .fcf .tw,.fcb .tw{font-size:18px}
+  .pc .np{padding-left:12px;padding-right:12px}.pc .ph{flex-wrap:wrap}.pc .pt{flex:1 1 120px}
+}
 </style>
 </head>
 <body>
@@ -1385,7 +1402,7 @@ addEventListener('DOMContentLoaded', () => {
     const colors = ['#E2531D', '#5A8ED2', '#7D9442', '#F2B33D', '#EE8C95', '#2B211B', '#D8451B', '#5A8ED2', '#7D9442', '#E2531D', '#F2B33D', '#5A8ED2', '#D8451B'];
     const titles = { story: 'Сцена', what: 'Правило', pairs: 'Четыре пары', lab: 'Лаборатория', verbs: 'Глаголы', algo: 'Алгоритм', russian: 'Как в русском', traps: 'Ловушки', except: 'Исключения', video: 'Видео', practice: 'Практика', check: 'Мини-проверка', cheat: 'Шпаргалка' };
     const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vertical = () => matchMedia('(min-width: 768px)').matches;
+    const vertical = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

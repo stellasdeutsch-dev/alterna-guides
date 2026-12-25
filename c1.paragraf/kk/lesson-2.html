@@ -31,7 +31,7 @@
   --sans:'Inter Tight', Alterna Sans,system-ui,-apple-system,'Segoe UI',sans-serif;--scr:Alterna Sans, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;--osw:'Oswald', Alterna Sans,'Arial Narrow',sans-serif;
   --ak-bg:#17181b;--ak-surface:#202227;--ak-ink:#f3f2ee;--ak-muted:#9a9ea7;--ak-line:rgba(255,255,255,.14);
   --ak-accent:#cdb984;--ak-accent-ink:#1c1709;--ak-accent-soft:rgba(205,185,132,.18);
-  --ak-good:#a7d6a2;--ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
+  --ak-good:#a7d6a2;--ak-answer-ink: #fff; --ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
   --ak-radius:14px;--ak-radius-sm:10px;--ak-font:var(--sans);--ak-font-display:var(--sans);
 }
 *{box-sizing:border-box}
@@ -129,7 +129,7 @@ h3{margin:0 0 10px;font-weight:600;font-size:clamp(22px,6vw,28px);letter-spacing
 .pg-sb__mark:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#16171a;box-shadow:inset 0 0 0 2px #9a9ea7}
 .pg-sb__mark.is-read:after{background:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .pg-sb__t{font-size:11px;color:var(--mut);width:30px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .pg-sb{top:50%;right:12px;left:auto;translate:0 -50%;width:34px;height:min(62dvh,520px);flex-direction:column;padding:10px 0}
   .pg-sb__track{width:100%}
   .pg-sb__bars{inset:2px 8px;flex-direction:column;justify-content:space-between;align-items:center}
@@ -302,7 +302,20 @@ main>section>*{position:relative;z-index:1}
 .pg-four{min-height:150px}
 .pg-qk .pg-k{align-self:flex-start}
 @media (min-width:768px){#fourCards{grid-template-columns:repeat(4,1fr)}.pg-four{min-height:130px}}
-
+/* края: камни уходят за край внутри main, грани карточек растут под текст, подписи не мельче 12px */
+main{overflow-x:clip}
+.pg-flip{display:grid}
+.pg-flip__in{display:grid;min-width:0}
+.pg-flip__f,.pg-flip__b{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.pg-slot b,.pg-tag,.pg-sb__t,.pg-final small{font-size:12px}
+.pg-slot b{letter-spacing:.12em}
+.pg-algo .node text.s{font-size:13.6px}
+.pg-ghost{writing-mode:vertical-rl;font-size:12px;line-height:1.1}
+a.pg-btn{color:inherit;text-decoration:none}a.pg-btn.w{color:#0a0a0a}
+.pg-card>p+.pg-mini{margin-top:12px}
+#fourCards{margin-bottom:28px}
+html[lang=kk] .pg-scr{line-height:1.12} /* в казахской шрифт без росчерка, ниже строки хвосты қ и ң */
+@media (max-width:380px){.pg-algo{padding:14px 4px}.pg-algo .pg-ctrl{padding:0 10px}.pg-algo .node text,.pg-algo .node text.s{font-size:15.2px}.pg-scr{font-size:36px}.pg-hero .pg-scr,.pg-outro .pg-scr{font-size:48px}}
 </style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
@@ -572,7 +585,7 @@ function initScrollbar() {
   }
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const m = document.createElement('button');
     m.type = 'button'; m.className = 'pg-sb__mark'; m.dataset.key = s.dataset.section;

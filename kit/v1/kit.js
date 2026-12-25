@@ -23,12 +23,12 @@ const UI = {
     'Обычно': 'Normal', 'как в жизни': 'natural speed', 'Медленно': 'Slow', 'по слогам': 'syllable by syllable',
     'Озвучка: {0}, {1}': 'Voice: {0}, {1}', 'Озвучка': 'Voice', 'Голос': 'Voice', 'Скорость': 'Speed',
     'Послушать: {0}': 'Listen: {0}', 'Видео': 'Video', 'Смотреть: {0}': 'Watch: {0}',
-    'Видео не загрузилось — открыть на YouTube': 'The video did not load — open it on YouTube',
+    'Видео не загрузилось — открыть на YouTube': 'The video did not load. Open it on YouTube',
     'Верно': 'Correct', 'Неверно': 'Wrong', 'Пропуск {0}': 'Gap {0}', 'Турецкие буквы': 'Turkish letters',
     'Как правильно?': 'What is correct?', 'Нажми на слово с ошибкой': 'Tap the word with the mistake', 'Послушай': 'Listen',
-    'Нет связи — упражнение не загрузилось.': 'No connection — the exercise did not load.', 'Повторить': 'Retry',
+    'Нет связи — упражнение не загрузилось.': 'No connection. The exercise did not load.', 'Повторить': 'Retry',
     'Проверить': 'Check', 'Не совсем': 'Not quite', 'Правильно: ': 'Correct answer: ', 'Дальше': 'Next', 'Результат': 'Result',
-    'Проверка пройдена': 'Check passed', 'Нужно {0}% — попробуй ещё раз': 'You need {0}% — try again',
+    'Проверка пройдена': 'Check passed', 'Нужно {0}% — попробуй ещё раз': 'You need {0}%. Try again',
     'Без ошибок': 'No mistakes', 'Готово': 'Done', 'Ещё раз': 'Again', '{0} из {1}': '{0} of {1}',
     'прочитано': 'read', 'проверка': 'check', ' мин': ' min', 'в уроке': 'in the lesson', 'Продолжить': 'Continue',
     'Урок {0} пройден': 'Lesson {0} complete', 'Урок пройден!': 'Lesson complete!',
@@ -203,6 +203,13 @@ function mountPicker() {
   document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !picker.contains(e.target)) toggle(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); fab.focus(); } });
   picker = h('div', { class: 'ak-voice' }, panel, fab);
+  /* на телефоне кнопка не закрывает строки: читаешь вниз, она уходит за край, чуть вверх или в начале и конце страницы возвращается */
+  let y0 = scrollY; const box = picker;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - y0; if (Math.abs(d) < 12) return; y0 = y;
+    const end = y < 200 || y + innerHeight > document.documentElement.scrollHeight - 120;
+    box.classList.toggle('is-away', d > 0 && !end && panel.hidden && !box.contains(document.activeElement));
+  }, { passive: true });
   picker._fab = fab;
   document.body.append(picker);
   syncPicker();

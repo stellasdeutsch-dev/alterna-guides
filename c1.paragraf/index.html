@@ -31,7 +31,7 @@
   --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--scr:'Marck Script','Segoe Script',cursive;--osw:'Oswald','Arial Narrow',sans-serif;
   --ak-bg:#17181b;--ak-surface:#202227;--ak-ink:#f3f2ee;--ak-muted:#9a9ea7;--ak-line:rgba(255,255,255,.14);
   --ak-accent:#cdb984;--ak-accent-ink:#1c1709;--ak-accent-soft:rgba(205,185,132,.18);
-  --ak-good:#a7d6a2;--ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
+  --ak-good:#a7d6a2;--ak-answer-ink: #fff; --ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
   --ak-radius:14px;--ak-radius-sm:10px;--ak-font:var(--sans);--ak-font-display:var(--sans);
 }
 *{box-sizing:border-box}
@@ -129,7 +129,7 @@ h3{margin:0 0 10px;font-weight:600;font-size:clamp(22px,6vw,28px);letter-spacing
 .pg-sb__mark:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#16171a;box-shadow:inset 0 0 0 2px #9a9ea7}
 .pg-sb__mark.is-read:after{background:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .pg-sb__t{font-size:11px;color:var(--mut);width:30px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .pg-sb{top:50%;right:12px;left:auto;translate:0 -50%;width:34px;height:min(62dvh,520px);flex-direction:column;padding:10px 0}
   .pg-sb__track{width:100%}
   .pg-sb__bars{inset:2px 8px;flex-direction:column;justify-content:space-between;align-items:center}
@@ -278,7 +278,20 @@ main>section>*{position:relative;z-index:1}
 .pg-rain i{position:absolute;top:-20px;width:1.5px;height:16px;background:linear-gradient(transparent,#8fb2ee);animation:pgDrop 1s linear infinite;opacity:0}
 .pg-ust.rainy .pg-rain i{opacity:.9}
 @keyframes pgDrop{to{transform:translateY(290px)}}
-
+/* края: камни уходят за край внутри main, грани карточек растут под текст, подписи не мельче 12px */
+main{overflow-x:clip}
+.pg-flip{display:grid}
+.pg-flip__in{display:grid;min-width:0}
+.pg-flip__f,.pg-flip__b{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.pg-slot b,.pg-tag,.pg-sb__t,.pg-final small{font-size:12px}
+.pg-slot b{letter-spacing:.12em}
+.pg-algo .node text.s{font-size:13.6px}
+.pg-ghost{writing-mode:vertical-rl;font-size:12px;line-height:1.1}
+a.pg-btn{color:inherit;text-decoration:none}a.pg-btn.w{color:#0a0a0a}
+.pg-card>p+.pg-mini{margin-top:12px}
+#fourCards{margin-bottom:28px}
+html[lang=kk] .pg-scr{line-height:1.12} /* в казахской шрифт без росчерка, ниже строки хвосты қ и ң */
+@media (max-width:380px){.pg-algo{padding:14px 4px}.pg-algo .pg-ctrl{padding:0 10px}.pg-algo .node text,.pg-algo .node text.s{font-size:15.2px}.pg-scr{font-size:36px}.pg-hero .pg-scr,.pg-outro .pg-scr{font-size:48px}}
 </style>
 </head>
 <body>
@@ -412,7 +425,7 @@ main>section>*{position:relative;z-index:1}
       <g class="node" data-n="2"><rect x="20" y="128" width="320" height="70" rx="12"/><text x="40" y="157">2. Где маячок или поворот?</text><text class="s" x="40" y="179">oysa, ama, bu yüzden → дальше позиция</text></g>
       <g class="node" data-n="3"><rect x="20" y="252" width="320" height="70" rx="12"/><text x="40" y="281">3. Накрывает ли всё?</text><text class="s" x="40" y="303">тест зонтиком → не узко, не широко</text></g>
       <g class="node" data-n="4"><rect x="98" y="368" width="164" height="56" rx="28" class="out"/><text class="o" x="180" y="401" text-anchor="middle">ANA DÜŞÜNCE</text></g>
-      <circle class="dot" id="algoDot" cx="180" cy="40" r="7"/>
+      <circle class="dot" id="algoDot" cx="180" cy="74" r="7"/>
     </svg>
     <div class="pg-ctrl" data-ui><button class="pg-st" type="button" data-a="1">1</button><button class="pg-st" type="button" data-a="2">2</button><button class="pg-st" type="button" data-a="3">3</button><span class="pg-sp"></span><button class="pg-mini" type="button" id="algoPlay">Пустить точку</button></div>
   </div>
@@ -588,7 +601,7 @@ function initHeadings() {
   $$('main > section:not(.pg-hero) .pg-scr').forEach((s) => {
     gsap.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 -10% 0 0)', duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: s, start: 'top 90%' } });
   });
-  ScrollTrigger.batch('.pg-rv', { start: 'top 92%', once: true, onEnter: (b) => gsap.from(b, { y: 46, rotation: 1.5, duration: 0.85, ease: 'back.out(1.6)', stagger: 0.1 }) });
+  ScrollTrigger.batch('.pg-rv:not(#morph)' /* у #morph свой въезд, двойной оставлял его со сдвигом */, { start: 'top 92%', once: true, onEnter: (b) => gsap.from(b, { y: 46, rotation: 1.5, duration: 0.85, ease: 'back.out(1.6)', stagger: 0.1 }) });
   $$('.pg-no').forEach((n) => gsap.from(n, { rotation: -25, scale: 0.5, duration: 0.9, ease: 'elastic.out(1,.45)', scrollTrigger: { trigger: n, start: 'top 92%' } }));
   gsap.from('.pg-cheat .pg-card', { y: 40, rotation: -1.5, duration: 0.8, ease: 'back.out(1.8)', stagger: 0.08, scrollTrigger: { trigger: '.pg-cheat', start: 'top 85%' } });
   gsap.from('.pg-outro .pg-scr', { scale: 0.6, rotation: -12, duration: 1.1, ease: 'elastic.out(1,.45)', scrollTrigger: { trigger: '.pg-outro', start: 'top 80%' } });
@@ -630,7 +643,7 @@ function initScrollbar() {
   }
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const m = document.createElement('button');
     m.type = 'button'; m.className = 'pg-sb__mark'; m.dataset.key = s.dataset.section;
@@ -991,7 +1004,7 @@ if (G) {
 
 /* ---------- алгоритм: точка бежит по трём вопросам ---------- */
 (() => {
-  const a = $('#algo'), dot = $('#algoDot'), nodes = $$('.node', a), Y = { 1: 40, 2: 164, 3: 288, 4: 396 };
+  const a = $('#algo'), dot = $('#algoDot'), nodes = $$('.node', a), Y = { 1: 74, 2: 198, 3: 322, 4: 366 } /* точка стоит на выходе из блока, а не на тексте */;
   const light = (n) => { nodes.forEach((g) => g.classList.toggle('on', +g.dataset.n <= n)); ['e1', 'e2', 'e3'].forEach((id, i) => $('#' + id).classList.toggle('on', n > i + 1)); $$('[data-a]', a).forEach((b) => b.classList.toggle('on', +b.dataset.a === n)); };
   function go(n) {
     light(n);
