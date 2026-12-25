@@ -348,6 +348,7 @@ html:not(.motion) #s-traps .take { height: 460px; }
 .motion .st-c2 { animation-duration: 6.4s; animation-delay: -2s; } .motion .st-c3 { animation-duration: 5.8s; animation-delay: -3.6s; }
 @keyframes st-float { 50% { translate: 0 -2.6cqw; } }
 </style>
+<style data-phone>@media (max-width: 719px) { .lx-tabs, .st-toc__l { flex-wrap: wrap !important; overflow: visible !important; justify-content: center !important; -webkit-mask: none !important; mask: none !important; height: auto !important; max-height: none !important; row-gap: 4px !important; } .lx-tabs .lx-tab { flex: 0 1 auto !important; min-width: 0 !important; } .lx-tabs .lx-tabs__line { display: none !important; } .st-toc { border-radius: 26px !important; } .tabs, .l-ltabs, .desk__tabs, .yb-tabs, .kp-tabs, .mm-tabs, .cp-tabs, .cp-filters, .b-tabs, .pg-tabs, .lab__tabs, .z-tabs, .z-filter, .pp-tabs, .market__btns, .map__btns, .cafe__btns, .l-sit, .b-sit, .z-sit, .hd-words, .vw-words, .chips, .pm-chips, .op-chips, .ob-pick__row, .builder__row, .scroller, .guess { flex-wrap: wrap !important; overflow-x: visible !important; -webkit-mask: none !important; mask: none !important; } .b-sit > *, .z-sit > *, .cp-tabs > *, .guess > *, .pm-chips > * { max-width: 100%; white-space: normal !important; } }</style>
 <link rel="stylesheet" href="../../kit/v1/sans.css">
 </head>
 <body>
@@ -644,7 +645,7 @@ html:not(.motion) #s-traps .take { height: 460px; }
         <div class="mon__out">
           <div class="mon__word" data-say="güzel mi güzel!"><span class="w1">güzel</span><span class="c-mi mon-mi">mi</span><span class="w2">güzel!</span></div>
           <p class="mon__ru">really, really beautiful</p>
-          <p class="mon__why">Last vowel is e – so mi. Written separately.</p>
+          <p class="mon__why">Last vowel is e, so mi. Written separately.</p>
         </div>
       </div>
       <div class="ctrl">
@@ -856,7 +857,7 @@ addEventListener('DOMContentLoaded', () => {
     const c = /[fstkçşhp]$/.test(s) ? 't' : 'd';
     return s + c + v + ({ ben: 'm', sen: 'n', o: '', biz: 'k' })[p];
   };
-  const whyMi = (w) => `Last vowel is ${lastV(w)} – so ${mI(w)}. Written separately.`;
+  const whyMi = (w) => `Last vowel is ${lastV(w)}, so ${mI(w)}. Written separately.`;
   const ADJ = { güzel: 'beautiful', pahalı: 'expensive', soğuk: 'cold', büyük: 'big', kalabalık: 'crowded', tatlı: 'sweet', yorgun: 'tired', ilginç: 'interesting', uzun: 'long', üzgün: 'sad', sıcak: 'hot' };
 
   /* ---------- сцены по скроллу ---------- */
@@ -1191,10 +1192,10 @@ addEventListener('DOMContentLoaded', () => {
   });
   const FIX = [
     { bad: 'Hava güzelmi güzel!', ok: 'Hava güzel mi güzel!', opts: ['Hava güzel mı güzel!', 'Hava güzel mi güzel!', 'Hava güzel mi güzel?'], why: 'mi is written separately, the vowel e gives mi, exclamation mark at the end.' },
-    { bad: 'Deniz soğuk mı soğuk!', ok: 'Deniz soğuk mu soğuk!', opts: ['Deniz soğuk mu soğuk!', 'Deniz soğuk mü soğuk!', 'Deniz soğukmu soğuk!'], why: 'Last vowel is o – so mu.' },
+    { bad: 'Deniz soğuk mı soğuk!', ok: 'Deniz soğuk mu soğuk!', opts: ['Deniz soğuk mu soğuk!', 'Deniz soğuk mü soğuk!', 'Deniz soğukmu soğuk!'], why: 'Last vowel is o, so mu.' },
     { bad: 'Kargo gelmesine geldi ve kutular kırık.', ok: 'Kargo gelmesine geldi ama kutular kırık.', opts: ['Kargo gelmesine rağmen kutular kırık.', 'Kargo gelmesine geldi ama kutular kırık.', 'Kargo geldi mi geldi ama kutular kırık.'], why: 'The construction needs a “but”: ama and the bad news.' },
     { bad: 'Okumasını okudum ama anlamadım.', ok: 'Okumasına okudum ama anlamadım.', opts: ['Okumasına okudum ama anlamadım.', 'Okumaya okudum ama anlamadım.', 'Okumama okudum ve anlamadım.'], why: 'The first part is in the dative: -mAsInA.' },
-    { bad: 'Ekran büyük mu büyük!', ok: 'Ekran büyük mü büyük!', opts: ['Ekran büyük mi büyük!', 'Ekran büyük mü büyük!', 'Ekran büyükmü büyük!'], why: 'Last vowel is ü – so mü.' },
+    { bad: 'Ekran büyük mu büyük!', ok: 'Ekran büyük mü büyük!', opts: ['Ekran büyük mi büyük!', 'Ekran büyük mü büyük!', 'Ekran büyükmü büyük!'], why: 'Last vowel is ü, so mü.' },
   ];
   let fi = 0;
   const optsBox = $('.lab-opts', lab);
@@ -1273,7 +1274,7 @@ addEventListener('DOMContentLoaded', () => {
     $('.pb__slot', pb).textContent = right;
     if (ok) score++;
     tr('answer', { exerciseId: EXID, itemId: 'r' + (ri + 1), correct: ok, answer: pick, timeMs: Math.round(performance.now() - t0) });
-    $('.pb__msg', pb).textContent = ok ? `Yes: ${r.w} ${right} ${r.w} – ${r.ru}.` : `No: the last vowel is ${lastV(r.w)}, so ${right}. ${r.w} ${right} ${r.w}!`;
+    $('.pb__msg', pb).textContent = ok ? `Yes: ${r.w} ${right} ${r.w}, ${r.ru}.` : `No: the last vowel is ${lastV(r.w)}, so ${right}. ${r.w} ${right} ${r.w}!`;
     if (ok) say(`${r.w} ${right} ${r.w}`); else shake(segs[i]);
     const next = () => {
       ri++;
