@@ -186,7 +186,7 @@ p{margin:0 0 12px}
 .sb__knob svg{width:22px;height:22px}
 .sb__lbl{position:absolute;right:50px;top:0;translate:0 -50%;white-space:nowrap;font:800 12px/1 var(--fb);color:#fff;background:var(--ink);padding:6px 9px;border-radius:8px;opacity:0;pointer-events:none}
 .sb:hover .sb__lbl{opacity:1}
-@media (max-width:767px){
+@media (max-width:1439.98px){
   .sb{right:auto;left:0;top:0;translate:none;width:100%;height:32px;background:linear-gradient(180deg,rgba(15,127,232,.95),rgba(15,127,232,0))}
   .sb__track{left:12px;right:12px;top:14px;bottom:auto;width:auto;height:5px;translate:none}
   .sb__fill{height:100%;width:0}
@@ -1162,6 +1162,7 @@ addEventListener('DOMContentLoaded', () => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const speak = (t) => { if (window.AlternaKit) window.AlternaKit.speak(t); };
   const mobile = () => innerWidth < 768;
+  const barTop = () => innerWidth < 1440; /* шкала лежит полосой сверху */
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const EX = 'b1.must-past.ex5';
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -2053,12 +2054,12 @@ addEventListener('DOMContentLoaded', () => {
     const H = document.documentElement.scrollHeight;
     marks.forEach((m, i) => {
       const f = Math.min(1, secs[i].offsetTop / H);
-      if (mobile()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; } else { m.style.left = ''; m.style.top = `${f * 100}%`; }
+      if (barTop()) { m.style.top = ''; m.style.left = `calc(12px + ${f} * (100% - 24px))`; } else { m.style.left = ''; m.style.top = `${f * 100}%`; }
     });
   }
   function sbUpdate() {
     const p = Math.min(1, Math.max(0, scrollY / maxY()));
-    if (mobile()) { sbFill.style.width = `${p * 100}%`; sbFill.style.height = ''; sbKnob.style.left = `calc(12px + ${p} * (100% - 24px))`; sbKnob.style.top = ''; }
+    if (barTop()) { sbFill.style.width = `${p * 100}%`; sbFill.style.height = ''; sbKnob.style.left = `calc(12px + ${p} * (100% - 24px))`; sbKnob.style.top = ''; }
     else { sbFill.style.height = `${p * 100}%`; sbFill.style.width = ''; sbKnob.style.top = `${p * 100}%`; sbKnob.style.left = ''; }
     sbKnob.style.transform = `rotate(${p * 180}deg)`;
     sbKnob.setAttribute('aria-valuenow', String(Math.round(p * 100)));
@@ -2075,7 +2076,7 @@ addEventListener('DOMContentLoaded', () => {
     if (G) G.fromTo(m, { scale: 2.2 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
   });
   let drag = false;
-  const toY = (cx, cy) => { const r = sbTrack.getBoundingClientRect(); const f = mobile() ? (cx - r.left) / r.width : (cy - r.top) / r.height; scrollTo(0, Math.min(1, Math.max(0, f)) * maxY()); };
+  const toY = (cx, cy) => { const r = sbTrack.getBoundingClientRect(); const f = barTop() ? (cx - r.left) / r.width : (cy - r.top) / r.height; scrollTo(0, Math.min(1, Math.max(0, f)) * maxY()); };
   sbKnob.addEventListener('pointerdown', (e) => { drag = true; sbKnob.setPointerCapture(e.pointerId); e.preventDefault(); });
   sbKnob.addEventListener('pointermove', (e) => { if (drag) toY(e.clientX, e.clientY); });
   sbKnob.addEventListener('pointerup', () => { drag = false; });

@@ -361,15 +361,17 @@ html:not(.gs) #qGhost{display:none}
   .ds-hero{margin:-100px -32px 0}
   .outro{margin:70px -32px -100px}
   .colorstrip{margin:0 -32px}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .pal{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .stories{justify-content:center}
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:14px;top:50%;translate:0 -50%;width:8px;height:min(60dvh,520px)}
   .sb__track{border-radius:8px}
   .sb__fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%);border-radius:8px;background:linear-gradient(180deg,var(--green),var(--purple),var(--pink))}
   .sb__thumb{top:calc(var(--p,0)*100%);left:auto;right:16px;translate:0 -50%}
   .sb__mark{left:50%;top:calc(var(--at,0)*100%)}
-  .tiles{grid-template-columns:repeat(3,1fr)}
-  .pal{grid-template-columns:repeat(3,1fr)}
-  .cards{grid-template-columns:repeat(4,1fr)}
-  .stories{justify-content:center}
 }
 /* en ↔ tr */
 .kz-card{background:#fff;border-radius:30px;padding:18px 14px 16px;color:var(--ink)}
@@ -1338,7 +1340,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), thumb = $('#sbThumb');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

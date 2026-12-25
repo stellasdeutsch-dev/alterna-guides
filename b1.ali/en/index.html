@@ -326,7 +326,7 @@ p [lang="tr"],li [lang="tr"],small [lang="tr"]{font-weight:700}
 .v-sb__mark{position:absolute;left:calc(var(--at,0) * 100%);top:50%;translate:-50% -50%;width:28px;height:28px;padding:0;border:0;background:none}
 .v-sb__mark::after{content:'';position:absolute;left:12px;top:7px;width:4px;height:14px;border-radius:2px;background:var(--ink)}
 .v-sb__mark.is-read::after{background:var(--or)}
-@media (min-width:768px){
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .v-sb{left:auto;right:10px;top:50%;translate:0 -50%;width:34px;height:min(62dvh,540px)}
   .v-sb__track{left:13px;right:auto;top:0;bottom:0;width:8px;height:auto;background:repeating-linear-gradient(180deg,rgba(14,14,14,.28) 0 1px,transparent 1px 6px)}
   .v-sb__fill{left:0;right:0;top:0;bottom:auto;width:auto;height:calc(var(--p,0) * 100%);background:repeating-linear-gradient(180deg,var(--or) 0 1px,transparent 1px 6px),rgba(238,78,18,.18)}
@@ -370,7 +370,7 @@ p [lang="tr"],li [lang="tr"],small [lang="tr"]{font-weight:700}
 @media (min-width:768px) and (max-width:1240px){.v-wrap{padding-right:64px} .v-word{font-size:clamp(78px,22.4vw,240px)}}
 @media (min-width:900px) and (max-width:1240px){.v-thumbs{grid-template-columns:1fr 1fr}} /* шкала не лежит на карточках */
 @media (min-width:900px) and (max-width:1100px){.v-hero__grid{grid-template-columns:1fr 336px 1fr}} /* карточки шире, GÖRMEYELİ целиком */
-@media (max-width:767px){
+@media (max-width: 1279.98px) {
   .v-sb__tc{font-size:12px;left:clamp(22px,calc(var(--p,0) * 100%),calc(100% - 22px))}
 }
 </style>
@@ -1142,7 +1142,7 @@ addEventListener('DOMContentLoaded', () => {
   const bar = $('[data-scrollbar]'), track = $('.v-sb__track', bar), tc = $('.v-sb__tc', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'v-sb__mark'; b.dataset.key = s.dataset.section;
     b.setAttribute('aria-label', `To section “${(s.querySelector('h1, h2') || {}).textContent || s.dataset.section}”`);

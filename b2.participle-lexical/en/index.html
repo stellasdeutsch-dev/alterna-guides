@@ -298,7 +298,7 @@ html.cine .fin-sc{min-height:100svh}
 .sb__m{position:absolute;left:14px;width:16px;height:16px;top:calc(var(--at,0) * (100% - 16px));border:0;padding:0;border-radius:4px;background:#1a1c26;box-shadow:0 0 0 1.5px #3a3d50;cursor:pointer}
 .sb__m.is-read{background:#fff}
 .sb__m.is-here{box-shadow:0 0 0 2px var(--neon)}
-@media (max-width:767px){
+/* ленты идут от края до края, поэтому шкала лежит полосой сверху на всех ширинах */
 .sb{left:0;right:0;top:0;bottom:auto;width:auto;height:36px;padding-top:env(safe-area-inset-top);background:linear-gradient(#060609,rgba(6,6,9,0))}
 .sb__track{inset:0 10px}
 .sb__rail,.sb__fill{left:0;right:0;top:15px;bottom:auto;height:4px;width:auto}
@@ -308,7 +308,6 @@ html.cine .fin-sc{min-height:100svh}
 .sb__m{top:4px;left:calc(var(--at,0) * (100% - 16px));width:16px;height:26px;background:transparent;box-shadow:none}
 .sb__m::after{content:"";display:block;width:6px;height:6px;margin:auto;border-radius:50%;background:#4a4e63}
 .sb__m.is-read{background:transparent}.sb__m.is-read::after{background:#fff}
-}
 .glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(138,77,255,.16),rgba(138,77,255,0) 65%);display:none}
 @media (hover:hover) and (min-width:1024px){.glow{display:block}}
 .port{display:grid;gap:12px}
@@ -1647,7 +1646,7 @@ scene($('[data-finsc]'), () => (mob() ? 900 : 1100), (tl) => {
 const bar = $('[data-scrollbar]'), track = $('[data-sb-track]'), ringC = $('[data-sb-ring]'), num = $('[data-sb-n]');
 const secs = $$('[data-section]');
 const maxS = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-const vert = () => matchMedia('(min-width: 768px)').matches;
+const vert = () => false; /* полоса сверху на всех ширинах */
 const marks = secs.map((s) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'sb__m'; b.dataset.key = s.dataset.section;
   b.setAttribute('aria-label', `To the section “${(s.querySelector('h1, h2')?.textContent || s.dataset.section).trim()}”`);

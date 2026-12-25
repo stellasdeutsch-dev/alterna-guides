@@ -261,15 +261,17 @@ b, strong { color: var(--ink); }
 .sb__mark::after { content: ''; position: absolute; inset: 9px 8px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 2px #22202b; }
 .sb__mark.is-read::after { background: #ffb347; }
 @media (min-width: 768px) {
+  .duo { grid-template-columns: 1fr 1fr; }
+  .why, .traps { grid-template-columns: 1fr 1fr; }
+  .cheat-grid { grid-template-columns: 1fr 1fr; }
+  .lab-head { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 14px; height: min(62dvh, 540px); }
   .sb__track { border-radius: 4px; background-size: 14px 12px; background-position: 50% 0; }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); }
   .sb__eye { left: 50%; top: clamp(10px, calc(var(--p, 0) * 100%), calc(100% - 10px)); translate: -50% -50%; }
   .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-  .duo { grid-template-columns: 1fr 1fr; }
-  .why, .traps { grid-template-columns: 1fr 1fr; }
-  .cheat-grid { grid-template-columns: 1fr 1fr; }
-  .lab-head { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1024px) { section { padding-top: 96px; } }
 @media (max-width: 420px) { .seg button { padding: 0 11px; font-size: 14px; gap: 5px; } }
@@ -619,7 +621,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

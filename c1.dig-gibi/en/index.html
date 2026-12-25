@@ -356,7 +356,7 @@ button:focus-visible, [role="button"]:focus-visible, [tabindex]:focus-visible { 
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; left: 12px; right: 12px; top: 4px; bottom: 4px; background: var(--cream); border-radius: 1px; }
 .sb__mark.is-read::after { background: var(--or); }
-@media (min-width: 768px) {
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 34px; height: min(64dvh, 560px); }
   .sb__track { left: 50%; right: auto; top: 0; bottom: 0; width: 14px; height: auto; translate: -50% 0; background: repeating-linear-gradient(180deg, #6d6a64 0 2px, transparent 2px 4px, #6d6a64 4px 5px, transparent 5px 8px); }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); background: repeating-linear-gradient(180deg, var(--or) 0 2px, transparent 2px 4px, var(--or) 4px 5px, transparent 5px 8px); }
@@ -1966,7 +1966,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- свой скроллбар: штрихкод билета ---------- */
   const bar = $('[data-scrollbar]'), track = $('.sb__track', bar), secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

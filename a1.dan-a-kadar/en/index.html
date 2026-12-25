@@ -158,7 +158,7 @@ p{margin:0 0 12px}
 .fb__m i{position:absolute;inset:8px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--grey)}
 .fb__m:first-of-type i{box-shadow:inset 0 0 0 3px var(--or)}
 .fb__m.is-read i{background:var(--li);box-shadow:inset 0 0 0 3px var(--li)}
-@media (min-width:768px){
+@media (min-width:1440px){ /* вертикальная шкала только там, где ей есть место */
 .fb{left:auto;right:12px;top:50%;translate:0 -50%;width:26px;height:min(64dvh,560px);border-radius:14px}
 .fb__track{border-radius:14px}
 .fb__track::before{left:50%;right:auto;top:12px;bottom:12px;height:auto;width:4px;margin:0 0 0 -2px}
@@ -317,6 +317,8 @@ html:not([lang="ru"]) .hero .hw{font-size:clamp(36px,5vw,70px)}
   .qr{width:48px;top:12px;right:14px}.poster h3{padding-right:64px}
 }
 @media (max-width:374px){.stop{padding:0 10px 0 26px;font-size:14px}.stop::before{left:8px}.tree__n text,.tree__n--a text{font-size:20px}}
+/* шкала лежит полосой сверху: сцены начинаются под ней, поле справа ей больше не нужно */
+@media (min-width:768px) and (max-width:1439.98px){.fb__cam{top:1px;filter:none}}
 </style>
 <link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
@@ -897,7 +899,7 @@ if (ST) ST.config({ ignoreMobileResize: true });
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn(`[guide] ${name}:`, e); } };
 const say = (t) => { try { window.AlternaKit && AlternaKit.speak(t); } catch (e) { /* без озвучки */ } };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const isDesk = () => matchMedia('(min-width: 768px)').matches;
+const isDesk = () => matchMedia('(min-width: 1440px)').matches;
 const whenVisible = (el, onIn, onOut) => {
   if (!el || !('IntersectionObserver' in window)) { onIn && onIn(); return; }
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? onIn && onIn() : onOut && onOut())), { threshold: 0.15 }).observe(el);

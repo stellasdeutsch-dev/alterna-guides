@@ -172,14 +172,16 @@ main{display:block}
   .x-poster{grid-template-columns:1fr}
   .x-frame{height:min(46vh,420px)}
   .x-m-hide{display:none}
+  .x-dials{grid-template-columns:1fr}
+  .x-dial{flex-direction:row;flex-wrap:wrap}
+  .x-pol__in{height:310px}
+}
+@media (max-width:1279.98px){
   .x-bar{top:8px;left:12px;right:12px;width:auto;height:34px;transform:none}
   .x-bar__track{left:0;right:0;top:50%;bottom:auto;width:auto;height:4px;margin:-2px 0 0;background:repeating-linear-gradient(90deg,#5d5163 0 7px,transparent 7px 11px)}
   .x-bar__fill{transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--x-also),var(--x-link))}
   .x-bar__lock{left:0;top:50%;width:24px;height:32px;margin:-16px 0 0 -12px}
   .x-bar__mark{top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px}
-  .x-dials{grid-template-columns:1fr}
-  .x-dial{flex-direction:row;flex-wrap:wrap}
-  .x-pol__in{height:310px}
 }
 @media (prefers-reduced-motion:reduce){ .x-opt,.x-chip{transition:none} }
 /* === края A4 */
@@ -195,8 +197,6 @@ main{display:block}
 .x-film .x-subs{flex:none}
 .x-still .s1-mis{display:none}
 @media (max-width:767px){
-  /* цепь-прокрутка на своей полосе, текст под ней не просвечивает */
-  .x-bar::before{content:'';position:absolute;inset:-8px -12px -4px;z-index:-1;background:#0c0910}
   .s3 g[font-size="15"]{font-size:21px}
   .s5 g[font-size="16"]{font-size:24px;letter-spacing:0}
   .s4 g[font-size="22"]{font-size:25px} .s1-mis text{font-size:24px} .s8-s{font-size:26px} .s1 .s1-bubble text,.s2 .s2-tag text{font-size:26px}
@@ -207,7 +207,13 @@ main{display:block}
   .s6 g[font-size="16"]{font-size:20px}
   .s8 text[font-size="12"]{font-size:21px;letter-spacing:4px}
 }
+@media (max-width:1279.98px){
+  /* цепь-прокрутка на своей полосе, текст под ней не просвечивает */
+  .x-bar::before{content:'';position:absolute;inset:-8px -12px -4px;z-index:-1;background:#0c0910}
+}
 /* === конец краёв A4 */
+/* шкала лежит полосой сверху: сцены начинаются под ней, поле справа ей больше не нужно */
+@media (min-width:768px) and (max-width:1279.98px){.x-stage{padding-top:58px}}
 </style>
 <link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
@@ -1415,7 +1421,7 @@ addEventListener('DOMContentLoaded', () => {
   const fill = $('.x-bar__fill', bar);
   const lock = $('.x-bar__lock', bar);
   const secs = $$('[data-section]');
-  const isMob = () => matchMedia('(max-width: 767px)').matches;
+  const isMob = () => matchMedia('(max-width: 1279.98px)').matches;
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const marks = secs.map((s) => {
     const b = document.createElement('button');

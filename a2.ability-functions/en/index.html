@@ -431,16 +431,19 @@ i[data-ui], .ru { font-style: normal; color: var(--muted); font-size: .92em; dis
 .sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--sea); }
 .sb__mark.is-read::after { background: var(--green); box-shadow: inset 0 0 0 2px #fff; }
 @media (min-width: 768px) {
+  main { padding-right: 52px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
   .sb { left: auto; right: 12px; top: 50%; translate: 0 -50%; width: 30px; height: min(64dvh, 560px); }
   .sb__track { left: 11px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; background: repeating-linear-gradient(180deg, #fff 0 12px, var(--red) 12px 24px); }
   .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); }
   .sb__buoy { left: 50%; top: calc(var(--p, 0) * 100%); width: 30px; height: 30px; }
   .sb__mark { left: 50%; top: calc(var(--at, 0) * 100%); }
-  main { padding-right: 52px; }
 }
 @media (min-width: 768px) { .sb__mark .sb__tip { position: absolute; right: 34px; top: 50%; translate: 0 -50%; white-space: nowrap; padding: 3px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; visibility: hidden; } }
 @media (hover: hover) and (min-width: 768px) { .sb__mark:hover .sb__tip { visibility: visible; } }
-@media (max-width: 767px) { .sb__tip { display: none; } }
+@media (max-width: 1279.98px) { .sb__tip { display: none; }
+}
 
 @media (max-width: 767px) { [data-drift] { display: none; } .pcard { padding: 14px; } }
 /* old browsers */
@@ -2205,7 +2208,7 @@ addEventListener('DOMContentLoaded', () => {
   const secs = $$('[data-section]');
   const TITLES = { hero: 'Start', story: 'Hook', guess: 'Guess', form: 'Form', izin: 'Can I?', ihtimal: 'Maybe', tavsiye: 'My advice', compare: 'Comparison', 'en-diff': 'Mirror', bento: 'Table', tree: 'Algorithm', mnemo: 'Mnemonic', scene: 'Kordon', gallery: 'Gallery', lab: 'Lab', traps: 'Traps', video: 'Video', practice: 'Practice', check: 'Check', cheat: 'Cheat sheet' };
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = el('button', { type: 'button', class: 'sb__mark', 'data-key': s.dataset.section, 'aria-label': `Go to “${TITLES[s.dataset.section] || s.dataset.section}”` }, el('span', { class: 'sb__tip', 'data-ui': '', text: TITLES[s.dataset.section] || '' }));
     b.addEventListener('click', (e) => { e.stopPropagation(); s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });

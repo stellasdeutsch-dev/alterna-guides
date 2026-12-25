@@ -334,13 +334,15 @@
   .pb-sb__mark::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--pb-ink); }
   .pb-sb__mark.is-read::after { background: var(--pb-coral); box-shadow: none; width: 11px; height: 11px; }
   @media (min-width: 768px) {
+    main { padding-right: 46px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .pb-sb { left: auto; right: 14px; top: 50%; translate: 0 -50%; width: 20px; height: min(64dvh, 560px); }
     .pb-sb__rope { left: 50%; right: auto; top: 10px; bottom: 10px; width: 4px; height: auto; translate: -50% 0; }
     .pb-sb__fill { left: 50%; top: 10px; width: 4px; translate: -50% 0; height: calc(var(--p, 0) * (100% - 20px)); }
     .pb-sb__thumb { left: 50%; top: calc(10px + var(--p, 0) * (100% - 20px)); }
     .pb-sb__mark { left: 50%; top: calc(10px + var(--at, 0) * (100% - 20px)); }
-    main { padding-right: 46px; }
-  }
+}
 
   .pb-paw { position: fixed; left: 0; top: 0; z-index: 80; width: 22px; height: 22px; pointer-events: none; color: var(--pb-coral); }
   .pb-heart { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; font-size: 18px; color: var(--pb-coral); }
@@ -1154,7 +1156,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = bar.querySelector('.pb-sb__track');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'pb-sb__mark'; b.dataset.key = s.dataset.section;

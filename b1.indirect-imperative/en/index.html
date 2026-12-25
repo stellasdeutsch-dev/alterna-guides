@@ -254,13 +254,15 @@ p{margin:0 0 .55em;max-width:62ch}
 .s-sb-mark::after{content:"";position:absolute;inset:10px;background:var(--s-corn)}
 .s-sb-mark.is-read::after{background:var(--s-orange)}
 @media (min-width:768px){
+  .s-pgrid{grid-template-columns:repeat(3,1fr)}
+  .s-tgrid,.s-cg{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1280px){ /* вертикальная шкала только там, где ей есть место */
   .s-sb{left:auto;right:12px;top:50%;translate:0 -50%;width:30px;height:min(62dvh,540px)}
   .s-sb-track{left:13px;right:auto;top:0;bottom:0;width:4px;height:auto}
   .s-sb-fill{width:auto;right:0;bottom:auto;height:calc(var(--p,0)*100%)}
   .s-sb-dot{left:50%;top:calc(var(--p,0)*100%)}
   .s-sb-mark{left:50%;top:calc(var(--at,0)*100%)}
-  .s-pgrid{grid-template-columns:repeat(3,1fr)}
-  .s-tgrid,.s-cg{grid-template-columns:1fr 1fr}
 }
 @media (hover:hover){.s-opt:hover{background:var(--ak-accent-soft)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -819,7 +821,7 @@ addEventListener('DOMContentLoaded', () => {
   (() => {
     const bar = $('[data-scrollbar]'), track = $('#sbTrack'), secs = $$('[data-section]');
     const max = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const vert = () => matchMedia('(min-width: 768px)').matches;
+    const vert = () => matchMedia('(min-width: 1280px)').matches;
     const marks = secs.map((s) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 's-sb-mark'; b.dataset.key = s.dataset.section;

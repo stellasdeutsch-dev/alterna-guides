@@ -297,7 +297,7 @@ b.tr{white-space:nowrap;border-bottom:2px solid currentColor}
 .sb__mark::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;translate:-50% -50%;rotate:45deg;background:var(--paper);box-shadow:0 0 0 1.5px #111}
 .sb__mark.is-read::after{background:var(--c-buy);box-shadow:0 0 0 1.5px var(--c-buy)}
 .sb__lbl{display:none}
-@media(min-width:768px){
+@media (min-width: 1800px) { /* вертикальная шкала только там, где ей есть место */
   .sb{left:auto;right:12px;top:50%;translate:0 -50%;width:40px;height:min(72dvh,620px)}
   .sb__track{left:12px;right:auto;top:0;bottom:0;width:16px;height:auto;background:repeating-linear-gradient(180deg,#111 0 3px,transparent 3px 7px);background-size:6px 7px;background-repeat:repeat-y;background-position:5px 0}
   .sb__done{left:5px;top:0;width:6px;height:calc(var(--p,0)*100%)}
@@ -1411,7 +1411,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- скроллбар: молния ---------- */
   const bar = $('[data-scrollbar]'); const track = $('#sb-track'); const lbl = $('#sb-lbl');
   const secs = $$('[data-section]');
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1800px)').matches;
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const marks = secs.map((s) => { const b = make('button', 'sb__mark'); b.type = 'button'; b.dataset.key = s.dataset.section; b.setAttribute('aria-label', `To the section “${(s.querySelector('h1, h2, .banner__title')?.textContent || s.dataset.section).trim()}”`); b.addEventListener('click', (e) => { e.stopPropagation(); s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); track.append(b); return b; });
   const layout = () => marks.forEach((b, k) => b.style.setProperty('--at', Math.min(1, secs[k].offsetTop / maxScroll()).toFixed(4)));

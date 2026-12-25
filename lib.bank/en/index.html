@@ -351,13 +351,13 @@
   .sb__mark { position: absolute; left: calc(14px + var(--at, 0) * (100% - 28px)); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
   .sb__mark::after { content: ''; position: absolute; inset: 10px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--mint-d); }
   .sb__mark.is-read::after { background: var(--mint); }
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .sb { left: auto; right: 16px; top: 50%; translate: 0 -50%; width: 8px; height: min(62dvh, 540px); }
     .sb__track { border-radius: 8px; }
     .sb__fill { width: auto; right: 0; bottom: auto; height: calc(var(--p, 0) * 100%); border-radius: 8px; }
     .sb__thumb { top: calc(var(--p, 0) * 100%); left: auto; right: 16px; translate: 0 -50%; }
     .sb__mark { left: 50%; top: calc(14px + var(--at, 0) * (100% - 28px)); }
-  }
+}
 
   @media (min-width: 640px) {
     .words { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1379,7 +1379,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.sb__track', bar), thumb = $('#sbThumb');
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sb__mark'; b.dataset.key = s.dataset.section;

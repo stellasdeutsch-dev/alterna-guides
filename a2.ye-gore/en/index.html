@@ -80,8 +80,8 @@ button{font:inherit;color:inherit}
 .reel__marks button.is-read{background:var(--lime);color:var(--maroon)}
 .reel__marks button.is-on{background:var(--orange);color:#fff;transform:scale(1.14)}
 .reel__marks button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-@media (min-width:768px) and (max-height:700px){.reel__marks button{width:32px;height:32px}.reel__marks button .ic{width:15px;height:15px}}
-@media (max-width:767px){
+@media (min-width:1280px) and (max-height:700px){.reel__marks button{width:32px;height:32px}.reel__marks button .ic{width:15px;height:15px}}
+@media (max-width:1279.98px){
   .reel{top:0;left:0;right:0;transform:none;width:auto;height:46px;border-radius:0 0 18px 18px;padding:0 8px 6px;cursor:default}
   .reel::before,.reel::after{display:none}
   .reel__track{left:12px;right:12px;top:auto;bottom:6px;width:auto;height:3px;margin:0}
@@ -468,6 +468,8 @@ html:not(.film) .tk{font-size:20px}
 .badge{display:block;width:100%;height:100%}
 
 @media (prefers-reduced-motion:reduce){.take__in{transition:none}}
+/* шкала лежит полосой сверху: сцены начинаются под ней, поле справа ей больше не нужно */
+@media (min-width:768px) and (max-width:1279.98px){.stage{padding:62px 30px 26px}html:not(.film) .stage{padding:30px}}
 </style>
 <link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
@@ -1136,7 +1138,7 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- скроллбар: плёнка с главами ---------- */
   const reel = $('[data-scrollbar]'), fill = $('.reel__fill', reel), marks = $$('[data-goto]', reel);
   const secs = marks.map((m) => sec(m.dataset.goto));
-  const narrow = matchMedia('(max-width: 767px)');
+  const narrow = matchMedia('(max-width: 1279.98px)');
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
   const progress = () => {
     const p = maxY() > 0 ? Math.min(1, Math.max(0, scrollY / maxY())) : 0;

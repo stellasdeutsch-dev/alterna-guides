@@ -273,13 +273,15 @@
   .sb__mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; border: 2px solid #111; }
   .sb__mark.is-read::after { background: var(--lime); }
   @media (min-width: 768px) {
+    .wrap { padding-right: 56px; }
+}
+@media (min-width: 1280px) { /* вертикальная шкала только там, где ей есть место */
     .sb { top: 80px; bottom: 80px; left: auto; right: 10px; height: auto; width: 40px; }
     .sb__track { top: 0; bottom: 0; left: 16px; right: auto; width: 8px; height: auto; background: repeating-linear-gradient(180deg, #fff 0 10px, #111 10px 20px); }
     .sb__fill { width: auto; right: 0; height: calc(var(--p, 0) * 100%); }
     .sb__car { left: -19px; top: calc(var(--p, 0) * 100%); margin: -8px 0 0; transform: rotate(90deg); }
     .sb__mark { left: -10px; top: calc(var(--at, 0) * 100%); margin: -14px 0 0; }
-    .wrap { padding-right: 56px; }
-  }
+}
   @media (min-width: 1200px) { .wrap { padding-right: 16px; } }
   @media (prefers-reduced-motion: reduce) {
     .speed i, .ribbon div, .mega .l { animation: none; }
@@ -1140,7 +1142,7 @@ addEventListener('DOMContentLoaded', () => {
   const track = $('.sb__track', bar);
   const secs = $$('[data-section]');
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const vertical = () => matchMedia('(min-width: 768px)').matches;
+  const vertical = () => matchMedia('(min-width: 1280px)').matches;
   const marks = secs.map((s) => {
     const b = document.createElement('button');
     b.type = 'button';

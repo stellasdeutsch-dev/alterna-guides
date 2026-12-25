@@ -163,7 +163,7 @@ p{margin:0 0 12px}
 .fb__m{position:absolute;left:calc(var(--at,0)*100%);top:50%;translate:-50% -50%;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}
 .fb__m::after{content:'';position:absolute;inset:8px 9px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px #1e1f26}
 .fb__m.is-read::after{background:#c48cff}
-@media (min-width:768px){
+@media (min-width:1280px){ /* вертикальная шкала только там, где ей есть место */
 .fb{left:auto;right:10px;top:50%;translate:0 -50%;width:26px;height:min(64dvh,560px);border-radius:8px}
 .fb__track{border-radius:8px;background:#1e1f26 repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 7px 11px,transparent 11px 18px) 3px 0/3px 100% no-repeat}
 .fb__track::after{left:auto;right:3px;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.55) 7px 11px,transparent 11px 18px)}
@@ -404,14 +404,16 @@ mark{background:var(--g-violet);color:#fff;border-radius:8px;padding:0 4px}
 .vm,.vm__tx,.vm__re{grid-template-columns:minmax(0,1fr)}
 @media (min-width:860px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:767px){
-  /* хлопушка едет внутри плёнки и не закрывает заголовки */
-  .fb__cam{top:1px;width:26px;height:22px;padding:2px 3px;border-radius:6px;background:#fff;filter:none}
   .tree__n text{font-size:17px}
   .tree__n[data-n="1"] rect{x:14px;width:332px}
   /* кубики стоят на полях, а не под строками */
   .float.cube{left:auto!important;right:10px!important;top:16px!important;bottom:auto!important;width:32px!important;height:32px!important}
   @media (min-width:481px){.tree__n text{font-size:14px}}
   .hero .float.cube:not(:nth-of-type(2)){display:none}
+}
+@media (max-width:1279.98px){
+  /* хлопушка едет внутри плёнки и не закрывает заголовки */
+  .fb__cam{top:1px;width:26px;height:22px;padding:2px 3px;border-radius:6px;background:#fff;filter:none}
 }
 /* === конец краёв A4 */
 </style>
@@ -988,7 +990,7 @@ if (ST) ST.config({ ignoreMobileResize: true });
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn(`[guide] ${name}:`, e); } };
 const say = (t) => { try { window.AlternaKit && AlternaKit.speak(t); } catch (e) { /* без озвучки */ } };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const isDesk = () => matchMedia('(min-width: 768px)').matches;
+const isDesk = () => matchMedia('(min-width: 1280px)').matches;
 const whenVisible = (el, onIn, onOut) => {
   if (!el || !('IntersectionObserver' in window)) { onIn && onIn(); return; }
   new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? onIn && onIn() : onOut && onOut())), { threshold: 0.15 }).observe(el);
