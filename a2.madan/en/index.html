@@ -9,7 +9,7 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>Without doing: -mAdAn</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(../media/cormorant-garamond-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 600;font-display:swap;src:url(../media/cormorant-garamond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 
 /* ---------- typography ---------- */
-.s { position: relative; padding: clamp(72px, 13vw, 150px) 16px 0; }
+.s { overflow-x: clip; /* круги, листья и перо не растягивают страницу */ position: relative; padding: clamp(72px, 13vw, 150px) 16px 0; }
 .s__in { position: relative; max-width: 1120px; margin: 0 auto; }
 .kicker { display: inline-flex; gap: 10px; align-items: center; margin: 0 0 14px; font: 700 12px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .kicker b { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: #fff; letter-spacing: 0; }
@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- boxes (lockers) ---------- */
 .box { position: relative; display: grid; align-content: space-between; min-height: 120px; padding: 12px; border: 0; border-radius: 12px; color: #fff; text-align: left; overflow: hidden; cursor: pointer; transform-style: preserve-3d; box-shadow: 0 18px 30px -18px rgba(0,0,0,.35); }
-.box__tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--ink); font: 700 9px/1.05 var(--sans); text-align: center; }
+.box__tag { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--ink); font: 700 12px/1 var(--sans); letter-spacing: -.02em; text-align: center; }
 .box svg { width: 54px; height: 54px; justify-self: center; }
 .box__lbl { font-weight: 800; font-size: 14px; line-height: 1.2; }
 .box.is-skip { filter: grayscale(.85) brightness(.9); }
@@ -111,7 +111,18 @@ button { font: inherit; color: inherit; }
 .hero__lockers { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; animation: rise 1s .2s cubic-bezier(.2,.8,.2,1) both; }
 .hero__lockers .box { min-height: clamp(100px, 22vw, 150px); }
 .hero__phone { position: absolute; right: -6px; bottom: -40px; width: min(210px, 46vw); z-index: 3; }
-@media (min-width: 960px) { .hero__lockers { margin-right: 120px; } .hero__phone { right: -20px; bottom: -70px; width: 200px; } }
+@media (min-width: 960px) { .hero__lockers { margin-right: 160px; } .hero__phone { right: -16px; bottom: -70px; width: 176px; } }
+/* планшет: телефон стоит справа от боксов и не закрывает их */
+@media (min-width: 600px) and (max-width: 959px) { .hero__grid { margin-bottom: 70px; } .hero__lockers { margin-right: 212px; } .hero__phone { right: 0; top: -60px; bottom: auto; width: 198px; } }
+/* телефон: боксы целиком, список дел под ними; меню в две строки */
+@media (max-width: 599px) {
+  .nav { padding: 10px 14px; gap: 2px 12px; } .nav__links { order: 3; width: 100%; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 22px; } .nav__links button { text-align: left; padding-inline: 0; }
+  .nav + .hero__grid > .leaf { display: none; }
+  .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hero .stat { min-width: 0; padding: 10px; } .hero .stat b { font-size: 28px; } .hero .stat > span { display: block; font-size: 12.5px; line-height: 1.25; }
+  .s.hero { padding-top: 42px; } .nav__logo { letter-spacing: .3em; }
+  .hero__lockers .box { padding: 9px; } .box__lbl { font-size: 13.5px; }
+  .hero__phone { position: relative; right: auto; bottom: auto; width: min(290px, 100%); margin: 16px 0 26px auto; } .hero__phone .phone { aspect-ratio: auto; } .hero__phone .phone__screen { height: auto; } .hero__phone .todo { padding: 38px 14px 20px; }
+}
 .phone { position: relative; aspect-ratio: 9 / 18.5; padding: 7px; border-radius: 36px; background: #141414; box-shadow: 0 40px 70px -30px rgba(0,0,0,.6); }
 .phone__screen { position: relative; height: 100%; overflow: hidden; border-radius: 30px; background: #fff; }
 .phone__island { position: absolute; z-index: 2; top: 8px; left: 50%; width: 34%; height: 18px; translate: -50% 0; border-radius: 12px; background: #141414; }
@@ -152,7 +163,7 @@ button { font: inherit; color: inherit; }
 .chat__msgs { display: grid; gap: 8px; margin-top: 30px; }
 .msg { max-width: 86%; padding: 8px 11px; border-radius: 14px 14px 14px 4px; background: #fff; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
 .msg--me { justify-self: end; border-radius: 14px 14px 4px 14px; background: #d6f7e3; }
-.msg small { display: block; color: var(--muted); font-size: 11px; }
+.msg small { display: block; color: var(--muted); font-size: 12px; }
 .story { display: grid; gap: 30px; }
 @media (min-width: 900px) { .story { grid-template-columns: 1.1fr .9fr; align-items: start; } }
 .story__lines p { margin: 0 0 12px; font-size: clamp(17px, 2.2vw, 20px); }
@@ -172,7 +183,7 @@ button { font: inherit; color: inherit; }
 .pair { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; padding: 12px; }
 .pair .box { min-height: 54px; padding: 8px; display: grid; place-items: center; }
 .pair .box svg { width: 34px; height: 34px; }
-.pair button { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: 800 clamp(20px, 4.8vw, 28px)/1.1 var(--sans); letter-spacing: -.02em; }
+.pair button:not(.box) { justify-self: start; min-height: 44px; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: 800 clamp(20px, 4.8vw, 28px)/1.1 var(--sans); letter-spacing: -.02em; }
 .pair .ru { display: block; font: 500 13px/1.3 var(--sans); }
 .cut { display: inline-block; }
 .is-cut .cut { margin: 0 .12em; }
@@ -222,7 +233,7 @@ button { font: inherit; color: inherit; }
 .tree { padding: clamp(14px, 3vw, 26px); }
 .tree svg.map { display: block; width: 100%; height: auto; max-height: 520px; }
 .t-node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
-.t-node text { fill: var(--ink); font: 800 12.5px var(--sans); }
+.t-node text { fill: var(--ink); font: 800 14px var(--sans); }
 .t-path { fill: none; stroke: #c9d6c8; stroke-width: 2; stroke-dasharray: 5 6; }
 .t-path.is-on { stroke: var(--green); stroke-width: 3.5; stroke-dasharray: none; }
 .t-leaf rect { fill: var(--soft); stroke: #c9d6c8; transition: fill .3s; }
@@ -315,7 +326,7 @@ button { font: inherit; color: inherit; }
 .sb { position: fixed; z-index: 60; top: env(safe-area-inset-top); left: 0; right: 0; height: 6px; pointer-events: none; }
 .sb__track { position: absolute; inset: 0; background: #e3ebe2; pointer-events: auto; touch-action: none; cursor: pointer; }
 .sb__fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); background: var(--green); }
-.sb__knob { position: absolute; top: 9px; left: clamp(36px, calc(var(--p, 0) * 100%), calc(100% - 36px)); translate: -50% 0; display: inline-flex; gap: 4px; align-items: center; height: 24px; padding: 0 9px 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 12px/1 var(--sans); white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.sb__knob { position: absolute; top: 9px; left: calc(var(--p, 0) * 100%); translate: calc(var(--p, 0) * -100%) 0; /* ярлык целиком у обоих краёв */ display: inline-flex; gap: 4px; align-items: center; height: 24px; padding: 0 9px 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font: 800 12px/1 var(--sans); white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .sb__knob svg { width: 14px; height: 14px; color: var(--green); }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
 .sb__mark::after { content: ''; position: absolute; inset: 9px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
@@ -345,7 +356,7 @@ button { font: inherit; color: inherit; }
 .cmpn li { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -431,7 +442,7 @@ button { font: inherit; color: inherit; }
               <button type="button" class="is-done" data-t="kahve iç" data-tr="Kahve içiyorum." data-ru="I drink coffee." data-ui><i></i><span lang="tr">kahve iç</span></button>
               <button type="button" data-t="kahvaltı yap" data-tr="Kahvaltı yapmadan çıkıyorum." data-ru="I'm leaving without having breakfast." data-ui><i></i><span lang="tr">kahvaltı yap</span></button>
               <button type="button" class="is-done" data-t="çık" data-tr="Çıkıyorum." data-ru="I'm leaving." data-ui><i></i><span lang="tr">çık</span></button>
-              <div class="todo__out" lang="tr" data-todo-out data-ui>Skip a task — see the sentence</div>
+              <div class="todo__out" lang="tr" data-todo-out data-ui>Skip a task – see the sentence</div>
             </div>
           </div></div>
         </div>
@@ -497,10 +508,10 @@ button { font: inherit; color: inherit; }
     <div class="grid2">
       <div class="card" style="padding:clamp(18px,4vw,30px)" data-quiz>
         <p class="p">Mistakes here are free. Like museum entry on Wednesdays.</p>
-        <p class="p"><b lang="tr" data-say="yemek">yemek</b> — to eat. How do you say “without eating”? Hint: look at the vowel in ye.</p>
+        <p class="p"><b lang="tr" data-say="yemek">yemek</b> – to eat. How do you say “without eating”? Hint: look at the vowel in ye.</p>
         <div class="opts">
           <button type="button" lang="tr" data-ok data-fb="Guessed it. Or knew it. Works the same.">yemeden</button>
-          <button type="button" lang="tr" data-fb="Almost. The vowel in ye is e — so the tail is on e too.">yemedan</button>
+          <button type="button" lang="tr" data-fb="Almost. The vowel in ye is e – so the tail is on e too.">yemedan</button>
           <button type="button" lang="tr" data-fb="With önce it's “before eating”. You'll still eat.">yemeden önce</button>
         </div>
         <p class="fb" aria-live="polite" data-ui></p>
@@ -523,9 +534,9 @@ button { font: inherit; color: inherit; }
     <div class="pairs" data-pairs><div class="pair card"><button type="button" class="box c-yellow" aria-label="Box 1"><svg aria-hidden="true"><use href="#i-plate"/></svg></button><button type="button" data-say="kahvaltı yapmadan" lang="tr"><span class="cut">kahvaltı yap</span><span class="cut ma">ma</span><span class="cut dan">dan</span><span class="ru" data-ui>without having breakfast</span></button></div><div class="pair card"><button type="button" class="box c-purple" aria-label="Box 2"><svg aria-hidden="true"><use href="#i-bulb"/></svg></button><button type="button" data-say="düşünmeden" lang="tr"><span class="cut">düşün</span><span class="cut ma">me</span><span class="cut dan">den</span><span class="ru" data-ui>without thinking</span></button></div><div class="pair card"><button type="button" class="box c-lime" aria-label="Box 3"><svg aria-hidden="true"><use href="#i-ticket"/></svg></button><button type="button" data-say="bilet almadan" lang="tr"><span class="cut">bilet al</span><span class="cut ma">ma</span><span class="cut dan">dan</span><span class="ru" data-ui>without buying a ticket</span></button></div><div class="pair card"><button type="button" class="box c-teal" aria-label="Box 4"><svg aria-hidden="true"><use href="#i-water"/></svg></button><button type="button" data-say="su içmeden" lang="tr"><span class="cut">su iç</span><span class="cut ma">me</span><span class="cut dan">den</span><span class="ru" data-ui>without drinking water</span></button></div><div class="pair card"><button type="button" class="box c-violet" aria-label="Box 5"><svg aria-hidden="true"><use href="#i-eye"/></svg></button><button type="button" data-say="bakmadan" lang="tr"><span class="cut">bak</span><span class="cut ma">ma</span><span class="cut dan">dan</span><span class="ru" data-ui>without looking</span></button></div><div class="pair card"><button type="button" class="box c-pink" aria-label="Box 6"><svg aria-hidden="true"><use href="#i-clock"/></svg></button><button type="button" data-say="sıra beklemeden" lang="tr"><span class="cut">sıra bekle</span><span class="cut ma">me</span><span class="cut dan">den</span><span class="ru" data-ui>without waiting in line</span></button></div></div>
     <div class="row">
       <button type="button" class="btn" data-cutbtn data-ui>Cut the words</button>
-      <p class="p" style="margin:0">The verb is whole. Then <b class="ma">ma</b> — “not”. Then <b class="dan">dan</b> — “from”.</p>
+      <p class="p" style="margin:0">The verb is whole. Then <b class="ma">ma</b> – “not”. Then <b class="dan">dan</b> – “from”.</p>
     </div>
-    <p class="p" style="margin-top:14px">English needs “without” plus an -ing form. Turkish just hangs two bricks on the verb. One says “not”, the other says “from”. Together — “without doing”.</p>
+    <p class="p" style="margin-top:14px">English needs “without” plus an -ing form. Turkish just hangs two bricks on the verb. One says “not”, the other says “from”. Together – “without doing”.</p>
   </div>
 </section>
 
@@ -551,8 +562,8 @@ button { font: inherit; color: inherit; }
       </div>
       <ol class="steps" data-f-steps>
         <li><span>Take the verb stem. No <span class="nw" lang="tr">-mak</span>.</span></li>
-        <li><span>Add <b class="ma">ma / me</b> — that's “not”.</span></li>
-        <li><span>Add <b class="dan">dan / den</b> — the “from” ending, as in <span class="nw" lang="tr">evden</span> (from home).</span></li>
+        <li><span>Add <b class="ma">ma / me</b> – that's “not”.</span></li>
+        <li><span>Add <b class="dan">dan / den</b> – the “from” ending, as in <span class="nw" lang="tr">evden</span> (from home).</span></li>
         <li><span>Glue it together and add the main action.</span></li>
       </ol>
       <div class="ctrl">
@@ -578,7 +589,7 @@ button { font: inherit; color: inherit; }
     <svg class="sparkle" style="right:10%;top:30px" aria-hidden="true" data-twinkle><use href="#i-star"/></svg>
     <p class="kicker" data-ui><b>05</b> Harmony</p>
     <h2 class="h2">Just <span class="thin">two forms</span></h2>
-    <p class="p">The tail listens to the verb's last vowel. Two options, like in <span class="nw" lang="tr">-dan / -den</span>. Tap a vowel — it'll ride off to its box.</p>
+    <p class="p">The tail listens to the verb's last vowel. Two options, like in <span class="nw" lang="tr">-dan / -den</span>. Tap a vowel – it'll ride off to its box.</p>
     <p class="p">English has no vowel harmony, so this is the part to drill. Good news: only two forms. Say them right: ç = ch in <i>church</i>, ş = sh, ı = the a in <i>about</i>, ü = say “ee” with rounded lips.</p>
     <div class="tray" data-tray aria-label="Vowels"></div>
     <div class="duo">
@@ -589,7 +600,7 @@ button { font: inherit; color: inherit; }
     <div class="mq" data-quiz>
       <p class="mq__q"><span class="note" data-ui>question:</span> <span lang="tr">gör</span> + “not” + “from” = ?</p>
       <div class="opts">
-        <button type="button" lang="tr" data-fb="The vowel in gör is ö — a front vowel. So the tail is front too.">görmadan</button>
+        <button type="button" lang="tr" data-fb="The vowel in gör is ö – a front vowel. So the tail is front too.">görmadan</button>
         <button type="button" lang="tr" data-ok data-fb="Exactly. ö → meden.">görmeden</button>
         <button type="button" lang="tr" data-fb="After a vowel, d doesn't devoice.">görmeten</button>
       </div>
@@ -628,7 +639,7 @@ button { font: inherit; color: inherit; }
       <div class="opts">
         <button type="button" lang="tr" data-fb="That's “without thinking”. “Before” needs önce.">düşünmeden</button>
         <button type="button" lang="tr" data-ok data-fb="Yes. The “not” stays, önce makes it “before”.">düşünmeden önce</button>
-        <button type="button" lang="tr" data-fb="English has no “not” here — Turkish does. Keep the me.">düşünden önce</button>
+        <button type="button" lang="tr" data-fb="English has no “not” here – Turkish does. Keep the me.">düşünden önce</button>
       </div>
       <p class="fb" aria-live="polite" data-ui></p>
     </div>
@@ -666,7 +677,7 @@ button { font: inherit; color: inherit; }
     <svg class="sparkle" style="left:40%;top:-20px" aria-hidden="true" data-twinkle><use href="#i-star"/></svg>
     <p class="kicker" data-ui><b>07</b> The main trap</p>
     <h2 class="h2">One <span class="thin">önce</span> changes everything</h2>
-    <p class="p">You already know <span class="nw" lang="tr">-madan önce</span> — “before”. Strange but true: English “before leaving” has no “not”, Turkish <span class="nw" lang="tr">gitmeden önce</span> keeps the <b class="ma">me</b>. Drop önce and you get “without leaving”. Turn önce on and off. Watch the timeline.</p>
+    <p class="p">You already know <span class="nw" lang="tr">-madan önce</span> – “before”. Strange but true: English “before leaving” has no “not”, Turkish <span class="nw" lang="tr">gitmeden önce</span> keeps the <b class="ma">me</b>. Drop önce and you get “without leaving”. Turn önce on and off. Watch the timeline.</p>
     <p class="p">This is the very mistake from the story. It's why menemen goes cold all over the country.</p>
     <div class="tl card" data-tl>
       <div class="row" style="justify-content:space-between">
@@ -684,7 +695,7 @@ button { font: inherit; color: inherit; }
     <div class="mq" data-quiz>
       <p class="mq__q"><span class="note" data-ui>question:</span> <span lang="tr">Gitmeden önce kahve içiyorum.</span> Will there be coffee?</p>
       <div class="opts">
-        <button type="button" data-ok data-fb="Yes. önce — “before leaving”. You drink coffee, then you leave.">yes, before leaving</button>
+        <button type="button" data-ok data-fb="Yes. önce – “before leaving”. You drink coffee, then you leave.">yes, before leaving</button>
         <button type="button" data-fb="Without önce it'd be “without leaving”. But here önce is in place.">no</button>
       </div>
       <p class="fb" aria-live="polite" data-ui></p>
@@ -698,7 +709,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui><b>08</b> Algorithm</p>
     <h2 class="h2">Three questions <span class="thin">in order</span></h2>
-    <p class="p">The first “yes” is the answer. Pick a situation — the dot will run the path. The vowel question comes last. First decide whether the action happened at all.</p>
+    <p class="p">The first “yes” is the answer. Pick a situation – the dot will run the path. The vowel question comes last. First decide whether the action happened at all.</p>
     <div class="tree card" data-tree>
       <div class="row" style="margin-bottom:10px" role="group" aria-label="Situation" data-t-btns>
         <button type="button" class="chip" aria-pressed="false" data-tw="yap" data-tonce="0" data-tru="without having breakfast" data-tobj="kahvaltı " lang="tr">kahvaltı yap → without</button>
@@ -732,8 +743,8 @@ button { font: inherit; color: inherit; }
     <p class="kicker" data-ui><b>09</b> Remember</p>
     <div class="mnemo dark" data-mnemo>
       <div>
-        <p class="mnemo__big"><span class="ma" style="color:#ff8fb5">ma</span> <span class="thin">— no.</span><br><span class="dan" style="color:#a99bff">dan</span> <span class="thin">— out.</span></p>
-        <p class="p" style="margin-top:16px">“No — and get out”. The box door never opened, and you're already gone. Remember it like that: didn't do it — and left. A bit rude? Yes. But it works. Save the politeness for Aunt Ayşe.</p>
+        <p class="mnemo__big"><span class="ma" style="color:#ff8fb5">ma</span> <span class="thin">– no.</span><br><span class="dan" style="color:#a99bff">dan</span> <span class="thin">– out.</span></p>
+        <p class="p" style="margin-top:16px">“No – and get out”. The box door never opened, and you're already gone. Remember it like that: didn't do it – and left. A bit rude? Yes. But it works. Save the politeness for Aunt Ayşe.</p>
         <button type="button" class="btn btn--sm" data-mn-replay data-ui>↻ Show again</button>
       </div>
       <div class="door" aria-hidden="true">
@@ -755,7 +766,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui><b>10</b> İzmir</p>
     <h2 class="h2">Kordon. <span class="thin">Nobody waits</span></h2>
-    <p class="p">Morning on the waterfront. Everyone's rushing somewhere and skipping something. Tap the dots. Six dots — six skipped things.</p>
+    <p class="p">Morning on the waterfront. Everyone's rushing somewhere and skipping something. Tap the dots. Six dots – six skipped things.</p>
     <div class="city card" data-city>
       <svg class="scene" viewBox="0 0 800 420" aria-hidden="true">
         <rect width="800" height="420" fill="#e6f6ff"/>
@@ -788,7 +799,7 @@ button { font: inherit; color: inherit; }
     </div>
     <p class="p" style="margin-top:14px">Listen and repeat. People in İzmir talk fast, but they don't swallow the tails.</p>
     <div class="mq" data-quiz>
-      <p class="mq__q"><span class="note" data-ui>question:</span> “gets on without tapping the card” — that's…</p>
+      <p class="mq__q"><span class="note" data-ui>question:</span> “gets on without tapping the card” – that's…</p>
       <div class="opts">
         <button type="button" lang="tr" data-ok data-fb="Yes. bas → basmadan.">Kart basmadan biniyor.</button>
         <button type="button" lang="tr" data-fb="With önce they'll tap the card after all. Later.">Kart basmadan önce biniyor.</button>
@@ -839,10 +850,10 @@ button { font: inherit; color: inherit; }
     <h2 class="h2">The skipping <span class="thin">workshop</span></h2>
     <p class="p">Four modes. Spin until you're bored.</p>
     <ul class="p" style="padding-left:20px;display:grid;gap:4px">
-      <li><b>Build</b> — a verb plus the main action.</li>
-      <li><b>With önce or without</b> — watch the meaning change.</li>
-      <li><b>Sorter</b> — toss the verbs into place, fast.</li>
-      <li><b>Why?</b> — explain it to yourself.</li>
+      <li><b>Build</b> – a verb plus the main action.</li>
+      <li><b>With önce or without</b> – watch the meaning change.</li>
+      <li><b>Sorter</b> – toss the verbs into place, fast.</li>
+      <li><b>Why?</b> – explain it to yourself.</li>
     </ul>
     <div class="lab card" data-lab>
       <div class="tabs" role="tablist" aria-label="Lab modes">
@@ -881,11 +892,11 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui><b>13</b> Traps</p>
     <h2 class="h2">Where <span class="thin">everyone trips</span></h2>
-    <p class="p">That's normal. English pulls you the wrong way here. Tap the green — the mistake fixes itself. No menemen will be harmed.</p>
+    <p class="p">That's normal. English pulls you the wrong way here. Tap the green – the mistake fixes itself. No menemen will be harmed.</p>
     <div class="traps" data-traps>
       <div class="trap card"><span class="trap__bad" lang="tr">yapmadan önce çıkıyorum</span><button type="button" class="trap__good" lang="tr" data-fix data-say="Yapmadan çıkıyorum.">→ yapmadan çıkıyorum</button><p>With önce it's “before”. Want “without doing”? Drop the önce.</p></div>
       <div class="trap card"><span class="trap__bad" lang="tr">çıkıyorum kahvaltı yapmadan</span><button type="button" class="trap__good" lang="tr" data-fix data-say="Kahvaltı yapmadan çıkıyorum.">→ kahvaltı yapmadan çıkıyorum</button><p>English puts “without…” at the end. Normal Turkish puts it first, and the main verb waits at the very end. The flipped order is only for casual speech.</p></div>
-      <div class="trap card"><span class="trap__bad" lang="tr">gelmadan</span><button type="button" class="trap__good" lang="tr" data-fix data-say="gelmeden">→ gelmeden</button><p>English has no vowel harmony, so it's easy to forget. gel has e — so it's meden.</p></div>
+      <div class="trap card"><span class="trap__bad" lang="tr">gelmadan</span><button type="button" class="trap__good" lang="tr" data-fix data-say="gelmeden">→ gelmeden</button><p>English has no vowel harmony, so it's easy to forget. gel has e – so it's meden.</p></div>
       <div class="trap card"><span class="trap__bad" lang="tr">gidmeden</span><button type="button" class="trap__good" lang="tr" data-fix data-say="gitmeden">→ gitmeden</button><p>The t only softens before a vowel: gidiyor. Before m it stays t.</p></div>
       <div class="trap card"><span class="trap__bad" lang="tr">yapmamadan</span><button type="button" class="trap__good" lang="tr" data-fix data-say="yapmadan">→ yapmadan</button><p>The “not” is already inside. A second ma turns the word into mush.</p></div>
     </div>
@@ -897,7 +908,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui><b>14</b> Video</p>
     <h2 class="h2">Listen to <span class="thin">the teacher</span></h2>
-    <p class="p">The video is in Turkish and covers <span class="nw" lang="tr">-madan önce</span>. Notice: it's the same <span class="nw" lang="tr">-madan</span> form. Add önce — “before”. Leave it out — “without”.</p>
+    <p class="p">The video is in Turkish and covers <span class="nw" lang="tr">-madan önce</span>. Notice: it's the same <span class="nw" lang="tr">-madan</span> form. Add önce – “before”. Leave it out – “without”.</p>
     <a-video yt="ZSNlHulPjuk" start="64" end="179" title="-mAdAn Önce / -DIktAn Sonra" channel="Yunus Emre Enstitüsü"></a-video>
   </div>
 </section>
@@ -935,7 +946,7 @@ button { font: inherit; color: inherit; }
     <svg class="ico" style="position:absolute;right:6%;top:-10px" aria-hidden="true" data-bob><use href="#i-recycle"/></svg>
     <p class="kicker" data-ui><b>16</b> Check</p>
     <h2 class="h2">Mini <span class="thin">check</span></h2>
-    <p class="p">Five questions. The cheat sheet is below — no peeking.</p>
+    <p class="p">Five questions. The cheat sheet is below – no peeking.</p>
     <a-quiz ref="a2.madan.check1"></a-quiz>
   </div>
 </section>
@@ -981,7 +992,7 @@ button { font: inherit; color: inherit; }
   <div class="sb__track"><span class="sb__fill"></span><span class="sb__knob" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13 12h9M19 12v4M22 12v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span lang="tr">oku<span class="ma" data-sb-aff style="color:#ff8fb5">madan</span></span></span></div>
 </nav>
 
-<template data-achievement data-title="Menemen saved" data-text="Now you can say what you didn't do — with one -madan tail.">
+<template data-achievement data-title="Menemen saved" data-text="Now you can say what you didn't do – with one -madan tail.">
   <svg viewBox="0 0 120 120" aria-hidden="true">
     <rect x="10" y="10" width="100" height="100" rx="14" fill="#141414"/>
     <rect class="b1" x="20" y="20" width="38" height="38" rx="6" fill="#FBC35B"/>
@@ -992,9 +1003,9 @@ button { font: inherit; color: inherit; }
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
   const G = window.gsap || null;
@@ -1279,7 +1290,7 @@ addEventListener('DOMContentLoaded', () => {
     cmpTr.dataset.say = say;
     cmpWhy.textContent = C.without
       ? `“without” splits into ${a} (not) + ${b} (from). “${d.ger}” moves to the front, “${d.main}” goes last: ${say}`
-      : `“before” becomes ${b} + önce. And ${a} (not) shows up out of nowhere — English has no “not” here. Still “before”: ${say}`;
+      : `“before” becomes ${b} + önce. And ${a} (not) shows up out of nowhere – English has no “not” here. Still “before”: ${say}`;
     cmpNote(C.without ? 1 : 3);
     speak(say);
     if (!A) return;
@@ -1512,7 +1523,7 @@ addEventListener('DOMContentLoaded', () => {
   $$('[data-s-pick]').forEach((b) => b.addEventListener('click', () => {
     const w = SORT[si % SORT.length], ok = (b.dataset.sPick === 'a') === isBack(w);
     sAll++; if (ok) sOk++;
-    sScore.textContent = ok ? `${w}${madan(w)} — right · ${sOk} of ${sAll}` : `No: ${w}${madan(w)} · ${sOk} of ${sAll}`;
+    sScore.textContent = ok ? `${w}${madan(w)} – right · ${sOk} of ${sAll}` : `No: ${w}${madan(w)} · ${sOk} of ${sAll}`;
     if (ok) { spark(b, 12); speak(w + madan(w)); } else shake(b);
     si++; setTimeout(nextSort, RM ? 100 : 500);
   }));
@@ -1585,7 +1596,7 @@ addEventListener('DOMContentLoaded', () => {
     const countEl = $('[data-izb-count]', root), status = $('[data-izb-status]', root);
     const chips = $$('[data-k]', root);
     let items = [];
-    try { ({ items } = await window.AlternaKit.exercise(EX)); } catch (e) { status.textContent = 'No connection — the exercise didn\'t load.'; return; }
+    try { ({ items } = await window.AlternaKit.exercise(EX)); } catch (e) { status.textContent = 'No connection – the exercise didn\'t load.'; return; }
     let i = 0, correct = 0, t0 = performance.now(), locked = false;
     window.AlternaTracker && window.AlternaTracker.start(EX, 'practice');
     function show() {

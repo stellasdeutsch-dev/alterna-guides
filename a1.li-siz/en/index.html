@@ -9,7 +9,7 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>With / without: -lI, -sIz</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500 700;font-display:swap;src:url(../media/caveat-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500 700;font-display:swap;src:url(../media/caveat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -37,7 +37,7 @@
   --r: 22px; --r-sm: 14px;
   --ak-bg: #242423; --ak-surface: #2d2d2b; --ak-ink: var(--ink); --ak-muted: #a8a399; --ak-line: #3c3b38;
   --ak-accent: var(--li); --ak-accent-ink: #1a1917; --ak-accent-soft: #3b3226;
-  --ak-good: var(--good); --ak-good-soft: #1d3a2a; --ak-bad: var(--bad); --ak-bad-soft: #3e2521;
+  --ak-good: var(--good); --ak-answer-ink: #fff; --ak-good-soft: #1d3a2a; --ak-bad: var(--bad); --ak-bad-soft: #3e2521;
   --ak-font: var(--sans); --ak-font-display: var(--serif); --ak-radius: 20px; --ak-radius-sm: 12px;
 }
 [data-pair="0"] { background: #2a3350 !important; border-color: #5f78c4 !important; }
@@ -58,6 +58,7 @@ button { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- типографика ---------- */
+main { overflow-x: clip; } /* росчерки и наклонные ленты не растягивают страницу */
 .s { position: relative; padding: clamp(72px, 13vw, 150px) 16px 0; }
 .s__in { position: relative; max-width: 1120px; margin: 0 auto; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
@@ -162,6 +163,13 @@ button { font: inherit; color: inherit; }
   .stat b { font-size: 28px; }
   .stat--1 { top: 0; left: 0; } .stat--2 { top: 44%; right: 0; } .stat--3 { bottom: 0; left: 0; }
 }
+/* телефон: цифры строкой под чаем, тумблер и подсказка открыты */
+@media (max-width: 599px) {
+  .hero__stage { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 8px; min-height: 0; align-items: stretch; }
+  .hero__phone { grid-column: 1 / -1; order: -1; } .hero__grid { padding-bottom: 24px; } .cube--2 { right: 0; bottom: 34%; }
+  .stat { position: static; min-width: 0; padding: 10px; } .stat span { display: block; font-size: 12.5px; line-height: 1.25; } .stat b span { display: inline; font-size: inherit; line-height: inherit; }
+}
+[data-heart] + text { fill: #5a1d15; }
 
 /* ---------- история ---------- */
 .comic { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin: 22px 0; }
@@ -345,7 +353,7 @@ button { font: inherit; color: inherit; }
 .bufe__chips button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.05); cursor: pointer; font-weight: 700; font-size: 17px; }
 .bufe__chips button[data-k^="l"] { color: var(--li); }
 .bufe__chips button[data-k^="s"] { color: var(--siz); }
-.bufe__chips button small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
+.bufe__chips button small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
 .bufe__status { min-height: 1.6em; margin: 10px 0 0; color: var(--ink-2); }
 
 /* ---------- шпаргалка ---------- */
@@ -368,7 +376,7 @@ button { font: inherit; color: inherit; }
 .sb { position: fixed; z-index: 60; top: env(safe-area-inset-top); left: 0; right: 0; height: 6px; pointer-events: none; }
 .sb__track { position: absolute; inset: 0; background: rgba(255,255,255,.08); pointer-events: auto; touch-action: none; cursor: pointer; }
 .sb__fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--siz), var(--li)); }
-.sb__knob { position: absolute; top: 9px; left: clamp(30px, calc(var(--p, 0) * 100%), calc(100% - 30px)); translate: -50% 0; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--paper); color: var(--on-paper); font: 700 12px/1 var(--sans); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.4); pointer-events: none; }
+.sb__knob { position: absolute; top: 9px; left: calc(var(--p, 0) * 100%); translate: calc(var(--p, 0) * -100%) 0; /* ярлык целиком у краёв */ display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 4px; border-radius: 999px; background: var(--paper); color: var(--on-paper); font: 700 12px/1 var(--sans); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.4); pointer-events: none; }
 .sb__knob svg { width: 16px; height: 16px; }
 .sb__knob .aff--li { color: var(--li-deep); } .sb__knob .aff--siz { color: var(--siz-deep); }
 .sb__mark { position: absolute; left: calc(var(--at, 0) * 100%); top: 50%; translate: -50% -50%; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -405,7 +413,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 1024px) and (hover: hover) { .glass { backdrop-filter: blur(10px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 
@@ -548,7 +556,7 @@ button { font: inherit; color: inherit; }
       <div class="choice__opts">
         <button type="button" lang="tr" data-fb="Another compliment. The waiter is looking for a third cube.">siz şeker</button>
         <button type="button" lang="tr" data-ok data-fb="There. One word. The tail sticks to the word, it doesn't stand next to it.">şekersiz</button>
-        <button type="button" lang="tr" data-fb="Close. But with a space it's still “sugar — you.”">şeker siz</button>
+        <button type="button" lang="tr" data-fb="Close. But with a space it's still “sugar – you.”">şeker siz</button>
       </div>
       <p class="mq__fb" aria-live="polite" data-ui></p>
     </div>
@@ -567,7 +575,7 @@ button { font: inherit; color: inherit; }
         <p class="p">Don't know? Just tap. Mistakes are free here.</p>
         <p class="p">Salt is <b lang="tr">tuz</b>. Soup without salt is… Hint: look at the vowel.</p>
         <div class="mq__opts">
-          <button type="button" lang="tr" data-ok data-fb="Guessed it. Or knew it. Doesn't matter — it works.">tuzsuz</button>
+          <button type="button" lang="tr" data-ok data-fb="Guessed it. Or knew it. Doesn't matter – it works.">tuzsuz</button>
           <button type="button" lang="tr" data-fb="Close. tuz has a u, so the tail has a u too.">tuzsız</button>
           <button type="button" lang="tr" data-fb="That's “you are salt” again. The waiter's used to it by now.">siz tuz</button>
           <button type="button" lang="tr" data-fb="That's the opposite: salty. There's salt, and lots of it.">tuzlu</button>
@@ -607,9 +615,9 @@ button { font: inherit; color: inherit; }
     </div>
     <div class="notice">
       <button type="button" class="btn" data-notice data-ui>Noticed?</button>
-      <p class="notice__rule glass">The word stays whole. A tail hangs off the end: <b class="aff--li">-lı</b> — with, <b class="aff--siz">-sız</b> — without.</p>
+      <p class="notice__rule glass">The word stays whole. A tail hangs off the end: <b class="aff--li">-lı</b> – with, <b class="aff--siz">-sız</b> – without.</p>
     </div>
-    <p class="p" style="margin-top:16px">English needs a separate word: with, without. Turkish just hangs a tail, like a tag on a suitcase. You already know one tail like this: -less. Homeless — <span lang="tr" data-say="evsiz">evsiz</span>. Sugarless — <span lang="tr" data-say="şekersiz">şekersiz</span>. Turkish just uses it with almost any noun.</p>
+    <p class="p" style="margin-top:16px">English needs a separate word: with, without. Turkish just hangs a tail, like a tag on a suitcase. You already know one tail like this: -less. Homeless – <span lang="tr" data-say="evsiz">evsiz</span>. Sugarless – <span lang="tr" data-say="şekersiz">şekersiz</span>. Turkish just uses it with almost any noun.</p>
   </div>
 </section>
 
@@ -638,7 +646,7 @@ button { font: inherit; color: inherit; }
       <ol class="steps" data-pl-steps>
         <li><span>Take the whole word. Don't touch it.</span></li>
         <li><span>Find the last vowel.</span></li>
-        <li><span>Attach the tail: with — <b>l</b>, without — <b>s</b>.</span></li>
+        <li><span>Attach the tail: with – <b>l</b>, without – <b>s</b>.</span></li>
         <li><span>The tail's vowel repeats the word's last vowel.</span></li>
       </ol>
       <div class="player__ctrl">
@@ -655,7 +663,7 @@ button { font: inherit; color: inherit; }
     <div class="mq" data-mq>
       <p class="mq__q"><span class="hand" data-ui>question:</span> “with sugar” is <span lang="tr">şeker</span> + ?</p>
       <div class="mq__opts">
-        <button type="button" lang="tr" data-ok data-fb="Yes. There is sugar — so l. Vowel e → li.">-li</button>
+        <button type="button" lang="tr" data-ok data-fb="Yes. There is sugar – so l. Vowel e → li.">-li</button>
         <button type="button" lang="tr" data-fb="That's “without.” The sugar would vanish.">-siz</button>
         <button type="button" lang="tr" data-fb="Wrong vowel. The last one in şeker is e.">-lı</button>
       </div>
@@ -671,7 +679,7 @@ button { font: inherit; color: inherit; }
     <p class="kicker" data-ui>05 · Eight forms</p>
     <h2 class="h2">Eight forms. <em>One logic.</em></h2>
     <p class="p">The tail's vowel is an echo of the word's last vowel. Just like four-way harmony.</p>
-    <p class="p">Same four-way harmony as before. Only the tail is new. English -less never changes; this tail does. Four vowels, two tails — eight forms. Sounds scary, works simply.</p>
+    <p class="p">Same four-way harmony as before. Only the tail is new. English -less never changes; this tail does. Four vowels, two tails – eight forms. Sounds scary, works simply.</p>
     <div class="bento" data-bento>
       <div class="bento__head glass">
         <span class="hand" data-ui>look only at the last one!</span>
@@ -701,7 +709,7 @@ button { font: inherit; color: inherit; }
       <p class="kicker" data-ui>06 · The apartment</p>
       <h2 class="h2">The listing <em>speaks in tails</em></h2>
       <p class="p">You're looking for an apartment in Moda. The app keeps it short: what's there, what's not.</p>
-      <p class="p">Here the tails work like filters. Has a balcony — <span lang="tr">balkonlu</span>. No elevator — <span lang="tr">asansörsüz</span>.</p>
+      <p class="p">Here the tails work like filters. Has a balcony – <span lang="tr">balkonlu</span>. No elevator – <span lang="tr">asansörsüz</span>.</p>
       <p class="p">Flip the switches. The apartment changes. The rent doesn't.</p>
       <p class="hand" data-home-joke>asansörsüz. fifth floor. your legs will thank you. later.</p>
     </div>
@@ -734,8 +742,8 @@ button { font: inherit; color: inherit; }
     <svg class="pen pen--tr" viewBox="0 0 600 160" aria-hidden="true" data-pen><path d="M10 80 C 60 10, 140 10, 160 60 C 180 110, 120 140, 100 100 C 80 60, 200 30, 300 70 S 520 120, 590 40"/></svg>
     <svg class="deco" style="right:4%;top:60px;width:30px" viewBox="0 0 60 60" aria-hidden="true" data-bob><path d="M30 4 54 17v26L30 56 6 43V17z" fill="#f4f1ea"/><path d="M6 17l24 13v26L6 43z" fill="#d9d3c6"/><path d="M54 17 30 30v26l24-13z" fill="#bfb8aa"/></svg>
     <p class="kicker" data-ui>07 · The algorithm</p>
-    <h2 class="h2">Two questions — <em>done</em></h2>
-    <p class="p">Ask yourself in order. With or without? What's the last vowel? Pick a word — the dot will run the path.</p>
+    <h2 class="h2">Two questions – <em>done</em></h2>
+    <p class="p">Ask yourself in order. With or without? What's the last vowel? Pick a word – the dot will run the path.</p>
     <p class="p">Order matters: meaning first, then the vowel. Word ends in a vowel? Add nothing. The tail attaches right away.</p>
     <div class="tree glass" data-tree>
       <div class="row" data-tree-words role="group" aria-label="Word for the algorithm" style="margin-bottom:10px">
@@ -815,8 +823,8 @@ button { font: inherit; color: inherit; }
     <p class="kicker" data-ui>09 · Remember</p>
     <div class="mnemo glass">
       <div>
-        <p class="mnemo__big"><b class="aff--li">L</b> — loaded.<br><b class="aff--siz">S</b> — swiped.</p>
-        <p class="p" style="margin-top:16px"><span lang="tr" data-say="şekerli">şekerli</span> — the glass is loaded with sugar. <span lang="tr" data-say="şekersiz">şekersiz</span> — someone swiped the sugar. Before you got there.</p>
+        <p class="mnemo__big"><b class="aff--li">L</b> – loaded.<br><b class="aff--siz">S</b> – swiped.</p>
+        <p class="p" style="margin-top:16px"><span lang="tr" data-say="şekerli">şekerli</span> – the glass is loaded with sugar. <span lang="tr" data-say="şekersiz">şekersiz</span> – someone swiped the sugar. Before you got there.</p>
         <p class="p">Silly? Yes. But in a week it'll pop up on its own. Tested on sugar. The letter L looks like a spoon in a glass. S looks like the tail of a runaway sugar cube.</p>
         <button type="button" class="btn btn--ghost btn--sm" data-mn-replay data-ui>↻ Show again</button>
       </div>
@@ -841,7 +849,7 @@ button { font: inherit; color: inherit; }
     <p class="kicker" data-ui>10 · Kadıköy</p>
     <h2 class="h2">The pier. <em>Everyone wants something.</em></h2>
     <p class="p">Morning. The ferry honks. Seagulls split a simit. Everyone's ordering something.</p>
-    <p class="p">Tap the dots. Five dots — five tails. The sixth one is about you.</p>
+    <p class="p">Tap the dots. Five dots – five tails. The sixth one is about you.</p>
     <div class="city glass" data-city>
       <svg viewBox="0 0 800 420" aria-hidden="true">
         <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset="1" stop-color="#23252a"/></linearGradient></defs>
@@ -889,7 +897,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui>11 · Gallery</p>
     <h2 class="h2">Twenty phrases <em>for every day</em></h2>
-    <p class="p">Flip. Listen. Repeat out loud — the neighbors will get used to it.</p>
+    <p class="p">Flip. Listen. Repeat out loud – the neighbors will get used to it.</p>
     <p class="p">One side is a word. The other is a ready phrase. Take it and order.</p>
     <div class="gal" data-gal>
       <button type="button" class="card" data-flip data-say="Şekerli bir çay lütfen."><span class="card__f"><svg aria-hidden="true"><use href="#i-tea"/></svg><span><span class="card__w" lang="tr">şekerli çay</span><br><span class="ru" data-ui>sweet tea</span></span><span class="card__turn" data-ui>↻ flip</span></span><span class="card__b"><span class="card__w" lang="tr">Şekerli bir çay lütfen.</span><span class="ru" data-ui>A sweet tea, please.</span></span></button>
@@ -926,10 +934,10 @@ button { font: inherit; color: inherit; }
     <h2 class="h2">The <em>tail</em> workshop</h2>
     <p class="p">Four modes. Play until you're bored. That usually doesn't happen.</p>
     <ul class="p" style="padding-left:20px;display:grid;gap:4px">
-      <li><b>Build</b> — pick a word and a switch.</li>
-      <li><b>Flip</b> — “with” turns into “without.”</li>
-      <li><b>Menu</b> — the whole order.</li>
-      <li><b>Why?</b> — explain it to yourself.</li>
+      <li><b>Build</b> – pick a word and a switch.</li>
+      <li><b>Flip</b> – “with” turns into “without.”</li>
+      <li><b>Menu</b> – the whole order.</li>
+      <li><b>Why?</b> – explain it to yourself.</li>
     </ul>
     <div class="lab glass" data-lab>
       <div class="tabs" role="tablist" aria-label="Lab modes">
@@ -991,7 +999,7 @@ button { font: inherit; color: inherit; }
     <svg class="pen pen--tr" viewBox="0 0 600 160" aria-hidden="true" data-pen><path d="M10 120 C 90 20, 170 20, 210 80 S 300 150, 360 70 S 480 10, 590 60"/></svg>
     <p class="kicker" data-ui>13 · Traps</p>
     <h2 class="h2">Where <em>English speakers trip</em></h2>
-    <p class="p">Your English brain wants three words and a fixed tail. Tap a card — the mistake fixes itself.</p>
+    <p class="p">Your English brain wants three words and a fixed tail. Tap a card – the mistake fixes itself.</p>
     <div class="traps" data-traps>
       <div class="trap glass"><span class="trap__bad" lang="tr">siz şeker</span><button type="button" class="trap__good" lang="tr" data-fix data-say="şekersiz">→ şekersiz</button><p>“Without” is not a word before the noun. It's a tail after it. A separate <span lang="tr">siz</span> means “you.”</p></div>
       <div class="trap glass"><span class="trap__bad" lang="tr">çay ile şeker</span><button type="button" class="trap__good" lang="tr" data-fix data-say="şekerli çay">→ şekerli çay</button><p><span lang="tr">ile</span> means “and” or “together with”: tea and sugar, two things on the table. A feature is a tail, and it goes first.</p></div>
@@ -999,7 +1007,7 @@ button { font: inherit; color: inherit; }
       <div class="trap glass"><span class="trap__bad" lang="tr">limonli</span><button type="button" class="trap__good" lang="tr" data-fix data-say="limonlu">→ limonlu</button><p>Only the last vowel counts. Here it's o; the first i stays quiet.</p></div>
     </div>
     <div class="mq" data-mq>
-      <p class="mq__q"><span class="hand" data-ui>question:</span> “lemonade without ice” — which one is right?</p>
+      <p class="mq__q"><span class="hand" data-ui>question:</span> “lemonade without ice” – which one is right?</p>
       <div class="mq__opts">
         <button type="button" lang="tr" data-fb="English order. In Turkish the feature goes first, as a tail.">limonata siz buz</button>
         <button type="button" lang="tr" data-fb="Right order, wrong vowel: buz has u.">buzsiz limonata</button>
@@ -1015,7 +1023,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui>14 · Listen</p>
     <h2 class="h2">Train <em>your ear</em></h2>
-    <p class="p">No video this time — the only good one is in Russian. Just your ears. Tap each word. Hear how the tail echoes the last vowel.</p>
+    <p class="p">No video this time – the only good one is in Russian. Just your ears. Tap each word. Hear how the tail echoes the last vowel.</p>
     <div class="pairs" data-listen>
       <div class="pairs__head" data-ui><span></span><span>with</span><span>without</span></div>
       <div class="pair glass"><svg aria-hidden="true"><use href="#i-gas"/></svg>
@@ -1069,7 +1077,7 @@ button { font: inherit; color: inherit; }
   <div class="s__in">
     <p class="kicker" data-ui>16 · Check</p>
     <h2 class="h2">Quick <em>check</em></h2>
-    <p class="p">Five questions. No cheat sheet — it's below, no peeking.</p>
+    <p class="p">Five questions. No cheat sheet – it's below, no peeking.</p>
     <a-quiz ref="a1.li-siz.check1"></a-quiz>
   </div>
 </section>
@@ -1105,7 +1113,7 @@ button { font: inherit; color: inherit; }
             <li>One word, no “with”: <span lang="tr">şekersiz</span>.</li>
             <li>Look at the last vowel.</li>
             <li>The feature goes before the noun: <span lang="tr" data-say="sütlü kahve">sütlü kahve</span>.</li>
-            <li>Word ends in a vowel — no extra letters: <span lang="tr" data-say="sulu">sulu</span>.</li>
+            <li>Word ends in a vowel – no extra letters: <span lang="tr" data-say="sulu">sulu</span>.</li>
           </ol>
         </div>
       </div>
@@ -1127,7 +1135,7 @@ button { font: inherit; color: inherit; }
   <div class="sb__track"><span class="sb__fill"></span><span class="sb__knob" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 4 54 17v26L30 56 6 43V17z" fill="#f4f1ea" stroke="#9b958a" stroke-width="3"/><path d="M6 17l24 13 24-13M30 30v26" fill="none" stroke="#9b958a" stroke-width="3"/></svg><span lang="tr">bilgi<span class="aff aff--siz" data-sb-aff>siz</span></span></span></div>
 </nav>
 
-<template data-achievement data-title="Sugar under control" data-text="Now you can order anything — with anything and without anything.">
+<template data-achievement data-title="Sugar under control" data-text="Now you can order anything – with anything and without anything.">
   <svg viewBox="0 0 120 120" aria-hidden="true">
     <circle cx="60" cy="60" r="54" fill="#232322"/>
     <circle cx="60" cy="60" r="54" fill="none" stroke="#e8b56b" stroke-width="3" class="ring" stroke-dasharray="340" stroke-dashoffset="0"/>
@@ -1139,9 +1147,9 @@ button { font: inherit; color: inherit; }
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
   const G = window.gsap || null;
@@ -1431,7 +1439,7 @@ addEventListener('DOMContentLoaded', () => {
 
   /* ================= COMPARE: English → Turkish, tiles jump into Turkish order ================= */
   const cmp = $('[data-cmp]'), line = $('[data-cmp-line]'), cmpHasBtn = $('[data-cmp-has]'), cmpPairs = $('[data-cmp-pairs]');
-  /* full English phrases per mode — nothing glued from bare nouns */
+  /* full English phrases per mode – nothing glued from bare nouns */
   const CP = {
     çay: { en: ['tea', 'sugar'], tr: ['çay', 'şeker'] },
     kahve: { en: ['coffee', 'milk'], tr: ['kahve', 'süt'] },
@@ -1558,8 +1566,8 @@ addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') { tabs[(i + tabs.length - 1) % tabs.length].focus(); tabs[(i + tabs.length - 1) % tabs.length].click(); }
   });
 
-  /* режим 1 — сборка */
-  /* full English phrases [with, without] — articles differ per noun, so nothing is glued */
+  /* режим 1 – сборка */
+  /* full English phrases [with, without] – articles differ per noun, so nothing is glued */
   const NOUNS = { şeker: ['with sugar', 'without sugar'], tuz: ['salty', 'without salt'], süt: ['with milk', 'without milk'], limon: ['with lemon', 'without lemon'], gaz: ['sparkling (with gas)', 'still (without gas)'], peynir: ['with cheese', 'without cheese'], acı: ['spicy (with hot pepper)', 'not spicy'], buz: ['with ice', 'without ice'], soğan: ['with onion', 'without onion'], köpük: ['with foam', 'without foam'], asansör: ['with an elevator', 'without an elevator'], şemsiye: ['with an umbrella', 'without an umbrella'], kafein: ['with caffeine', 'decaf (without caffeine)'], susam: ['with sesame', 'without sesame'], çocuk: ['with kids', 'without kids'], bilet: ['with a ticket', 'without a ticket'] };
   const B = { w: 'şeker', has: true };
   const bWord = $('[data-b-word]'), bWhy = $('[data-b-why]'), bTgl = $('[data-b-tgl]');
@@ -1587,7 +1595,7 @@ addEventListener('DOMContentLoaded', () => {
   $('[data-b-rand]').addEventListener('click', () => { const ks = Object.keys(NOUNS); $(`[data-w="${ks[Math.floor(Math.random() * ks.length)]}"]`, bNouns).click(); });
   renderBuild(false);
 
-  /* режим 2 — перевёртыш */
+  /* режим 2 – перевёртыш */
   const FL = [['tuz', true], ['şeker', false], ['süt', true], ['gaz', false], ['limon', true], ['buz', false], ['peynir', true], ['köpük', false], ['soğan', true], ['bilet', false]];
   let fi = 0, fHas = true;
   const fWord = $('[data-fl-word]'), fRu = $('[data-fl-ru]'), fCard = $('[data-fl-card]');
@@ -1609,7 +1617,7 @@ addEventListener('DOMContentLoaded', () => {
   fWord.addEventListener('click', () => speak(fWord.dataset.say));
   fHas = FL[0][1]; renderFlip();
 
-  /* режим 3 — меню */
+  /* режим 3 – меню */
   const MENU = {
     çay: { ru: 'Tea', ex: ['şeker', 'limon'] },
     kahve: { ru: 'Coffee', ex: ['süt', 'şeker', 'köpük', 'kafein'] },
@@ -1650,7 +1658,7 @@ addEventListener('DOMContentLoaded', () => {
   mTgl.setAttribute('aria-checked', 'false');
   renderExtras(); renderMenu(false);
 
-  /* режим 4 — почему? */
+  /* режим 4 – почему? */
   const WHY = ['gözlüklü', 'limonsuz', 'acılı', 'kafeinsiz', 'tuzlu', 'asansörsüz', 'gazsız', 'şemsiyeli'];
   let wi = 0;
   const yWord = $('[data-y-word]'), yQ = $('[data-y-q]'), yOpts = $('[data-y-opts]'), yFb = $('[data-y-fb]');
@@ -1718,7 +1726,7 @@ addEventListener('DOMContentLoaded', () => {
     const countEl = $('[data-bufe-count]', root), statusEl = $('[data-bufe-status]', root);
     const chips = $$('[data-k]', root);
     let items = [];
-    try { ({ items } = await window.AlternaKit.exercise(EX)); } catch (e) { statusEl.textContent = 'No connection — the exercise didn\'t load.'; return; }
+    try { ({ items } = await window.AlternaKit.exercise(EX)); } catch (e) { statusEl.textContent = 'No connection – the exercise didn\'t load.'; return; }
     let i = 0, correct = 0, t0 = performance.now(), locked = false;
     window.AlternaTracker && window.AlternaTracker.start(EX, 'practice');
     function show() {

@@ -8,7 +8,7 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>The passive in official style: yapılmaktadır</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
   @font-face { font-family: 'Unbounded'; font-weight: 600 900; font-display: swap; src: url(../media/unb-cyr.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: 'Unbounded'; font-weight: 600 900; font-display: swap; src: url(../media/unb-latext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -18,7 +18,7 @@
   @font-face { font-family: 'Onest'; font-weight: 400 800; font-display: swap; src: url(../media/onest-lat.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
   /* Палитра по макетам: шалфейная бумага в клетку, коралл, сине-фиолетовый, лаванда, лайм.
-     Один цвет — одна роль: основа графит, пассив коралл, -makta фиолет, -dır лайм. */
+     Один цвет – одна роль: основа графит, пассив коралл, -makta фиолет, -dır лайм. */
   :root {
     color-scheme: light;
     --paper: #eef2e5;
@@ -83,7 +83,7 @@
   .pf-chip { min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--ak-line); background: #fff; font-weight: 800; cursor: pointer; }
   .pf-chip[aria-pressed="true"], .pf-chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
   .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  /* части слова — везде одни цвета */
+  /* части слова – везде одни цвета */
   .p-root, .p-pass, .p-mk, .p-dir, .p-neg { display: inline-block; padding: 0 .16em; border-radius: .22em; }
   .p-root { color: var(--c-root); }
   .p-pass { background: var(--c-pass); color: #fff; }
@@ -164,7 +164,9 @@
   .pf-why { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; min-height: 5.5em; }
   .pf-why li { display: flex; gap: 8px; align-items: baseline; }
   .pf-why i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
-  .pf-guess { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  /* ответы целиком: столбиком, с 768 в ряд */
+  .pf-guess { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 768px) { .pf-guess { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pf-guess button { font-size: 15px !important; } }
   .pf-guess button { min-height: 48px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; font: 800 16px var(--ak-font-display); cursor: pointer; overflow-wrap: anywhere; padding: 6px 8px; }
   .pf-guess button.is-right { background: var(--ak-good-soft); border-color: var(--ak-good); }
   .pf-guess button.is-wrong { background: var(--ak-bad-soft); border-color: var(--ak-bad); }
@@ -181,6 +183,8 @@
   .pf-sent { font: 800 clamp(19px, 5.4vw, 28px)/1.3 var(--ak-font-display); display: flex; flex-wrap: wrap; gap: 0 .32em; perspective: 600px; min-height: 2.6em; align-content: flex-start; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
   .pf-sent span { display: inline-block; transform-origin: 50% 50%; }
   .pf-sent .is-verb { color: var(--coral); }
+  /* узкий телефон: фраза под героем, sürdürülmektedir целиком */
+  @media (max-width: 359px) { .pf-lab__top { grid-template-columns: minmax(0, 1fr); } .pf-lab__top > div { min-width: 0; } .pf-sent { font-size: 19px; } .pf-stop { min-width: 0; padding-inline: 2px; font-size: 12px; } }
   .pf-lab__ru { color: var(--muted); font-weight: 600; min-height: 1.6em; margin: 0; }
   .pf-range { width: 100%; height: 44px; margin: 0; accent-color: var(--violet); cursor: pointer; }
   .pf-stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -273,7 +277,7 @@
   .pf-tree [data-edge].is-on { stroke: var(--coral); stroke-width: 4.5; }
   .pf-tree [data-node] rect { fill: #fff; stroke: var(--ak-line); stroke-width: 2; }
   .pf-tree [data-node].is-on rect { fill: var(--coral-soft); stroke: var(--ink); }
-  .pf-tree text { font: 800 11px var(--ak-font); fill: var(--ink); }
+  .pf-tree text { font: 800 13px var(--ak-font); fill: var(--ink); }
   .pf-room { display: block; width: 100%; height: auto; border-radius: 14px; border: 1.5px solid var(--ak-line); }
   .pf-where__card { display: block; position: relative; }
   .pf-where__card p { margin-bottom: 8px; }
@@ -317,7 +321,7 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 
@@ -723,9 +727,9 @@
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
   const G = window.gsap || null;
@@ -745,7 +749,7 @@ addEventListener('DOMContentLoaded', () => {
     addEventListener('load', refresh);
     document.fonts?.ready.then(refresh);
     addEventListener('orientationchange', () => setTimeout(refresh, 300));
-    /* упражнения kit подгружаются позже и меняют высоту страницы — пересчитываем позиции сцен */
+    /* упражнения kit подгружаются позже и меняют высоту страницы – пересчитываем позиции сцен */
     let rt = 0;
     new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(refresh, 150); }).observe(document.querySelector('main'));
 
@@ -763,7 +767,7 @@ addEventListener('DOMContentLoaded', () => {
     tween.pause();
     ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? tween.resume() : tween.pause()) });
   };
-  /* перевод «из состояния в состояние» с GSAP или без него */
+  /* перевод “из состояния в состояние” с GSAP или без него */
   const put = (el, v, dur = .6, ease = 'back.out(1.8)') => {
     if (anim) { G.to(el, { x: v.x ?? 0, y: v.y ?? 0, scale: v.s ?? 1, rotation: v.r ?? 0, opacity: v.o ?? 1, duration: dur, ease, overwrite: 'auto', transformOrigin: '50% 50%' }); return; }
     el.style.transform = `translate(${v.x ?? 0}px, ${v.y ?? 0}px) rotate(${v.r ?? 0}deg) scale(${v.s ?? 1})`;
@@ -810,7 +814,7 @@ addEventListener('DOMContentLoaded', () => {
       dots.forEach((d, i) => d.classList.toggle('is-on', i === cur));
     }
     addEventListener('scroll', update, { passive: true });
-    /* страховка: в части браузеров событие scroll приходит с опозданием — сверяем позицию сами */
+    /* страховка: в части браузеров событие scroll приходит с опозданием – сверяем позицию сами */
     let lastY = -1;
     setInterval(() => { if (scrollY !== lastY) { lastY = scrollY; update(); } }, 200);
     if (anim) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update });
@@ -824,7 +828,7 @@ addEventListener('DOMContentLoaded', () => {
       d.classList.add('is-read');
       if (anim) G.fromTo($('i', d), { scale: 2 }, { scale: 1, duration: .6, ease: 'elastic.out(1, .4)' });
     });
-    /* тянуть полосу мышью или пальцем, клик по дорожке — переход */
+    /* тянуть полосу мышью или пальцем, клик по дорожке – переход */
     let drag = false;
     const go = (e) => {
       const r = track.getBoundingClientRect();
@@ -861,14 +865,14 @@ addEventListener('DOMContentLoaded', () => {
   /* ---------- слово в заголовке разъезжается на части, пока уходишь вниз ---------- */
   if (anim) G.fromTo('[data-hero-word]', { '--gap': '4px' }, { '--gap': '22px', ease: 'none', scrollTrigger: { trigger: '#story', start: 'top top', end: 'bottom top', scrub: true } });
 
-  /* ---------- карточки правил: по нажатию основа «принимает» хвост ---------- */
+  /* ---------- карточки правил: по нажатию основа “принимает” хвост ---------- */
   $$('.pf-rule').forEach((r) => r.addEventListener('click', () => {
     if (!anim) return;
     G.fromTo($('svg', r), { x: 14, rotation: 6 }, { x: 0, rotation: 0, duration: .7, ease: 'elastic.out(1, .35)' });
     G.fromTo($('b', r), { scale: 1.12 }, { scale: 1, duration: .4, ease: 'back.out(3)' });
   }));
 
-  /* ---------- глагол идёт на госслужбу: шаги «дальше / назад» ---------- */
+  /* ---------- глагол идёт на госслужбу: шаги “дальше / назад” ---------- */
   (() => {
     const box = $('[data-suit]');
     const worker = $('[data-worker]', box);
@@ -977,7 +981,7 @@ addEventListener('DOMContentLoaded', () => {
     }
     function light([b, v]) {
       clearTree();
-      /* x — левый край узла минус отступ: точка не закрывает подпись */
+      /* x – левый край узла минус отступ: точка не закрывает подпись */
       const path = [['root', null, 100, 21], [`b${b}`, `r${b}`, CX1[b] - 64, 81], [`v${v}`, `${b}-${v}`, CX2[v] - 76, 141], [`d${v}`, `d${v}`, CX2[v] - 42, 201]];
       if (!anim) {
         path.forEach(([n, e]) => { nodes[n].classList.add('is-on'); if (e) edges[e].classList.add('is-on'); });
@@ -1305,7 +1309,7 @@ addEventListener('DOMContentLoaded', () => {
     if (ink) timeline.fromTo(ink, { y: -40, scale: 2.2, transformOrigin: '50% 50%' }, { y: 0, scale: 1, duration: .6, ease: 'bounce.out' }, 1.1);
   });
 
-  /* ---------- нестандартное упражнение «Пресс-служба» — ответы в exercises.json (ex3) ---------- */
+  /* ---------- нестандартное упражнение “Пресс-служба” – ответы в exercises.json (ex3) ---------- */
   (async () => {
     const EX = 'c1.passive-formal.ex3';
     const root = document.querySelector(`a-exercise[ref="${EX}"]`);

@@ -8,14 +8,14 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>Country, nationality, language</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
 @font-face { font-family: 'Onest'; src: url(../media/onest-cyrillic.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Onest'; src: url(../media/onest-latin-ext.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Onest'; src: url(../media/onest-latin.woff2) format('woff2'); font-weight: 300 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  /* color roles: green — -lI “from”, yellow — -CA “language”, black — personal ending, coral — mistake */
+  /* color roles: green – -lI “from”, yellow – -CA “language”, black – personal ending, coral – mistake */
   --nx-green: #2BE264; --nx-green-2: #19C24F; --nx-green-soft: #DDFBE6;
   --nx-yellow: #F7C92C; --nx-yellow-soft: #FFF3C4;
   --nx-black: #0F0F0F; --nx-ink: #141414; --nx-muted: #6F6F68;
@@ -116,14 +116,14 @@ svg { overflow: visible; }
 .nx-hud { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nx-hole { display: inline-flex; align-items: center; gap: 6px; background: var(--nx-yellow); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .nx-hole svg { width: 12px; height: 12px; }
-.nx-hud__t { font-size: 14px; color: var(--nx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-hud__t { font-size: 14px; line-height: 1.2; color: var(--nx-muted); min-width: 0; } /* подпись переносится, без многоточия */
 .nx-frame { position: relative; border-radius: 26px; overflow: hidden; background: #79B23A; isolation: isolate; min-height: 0; }
 .nx-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .nx-cam { position: absolute; inset: 0; }
 .nx-subs { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .nx-sub { margin: 0; font-size: clamp(15px, .9rem + .35vw, 20px); line-height: 1.35; }
 .nx-sub--d { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.nx-who { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--nx-black); border-radius: 999px; padding: 2px 8px; }
+.nx-who { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--nx-black); border-radius: 999px; padding: 2px 8px; }
 .nx-who--g { background: var(--nx-green); color: var(--nx-black); }
 .nx-gl { color: var(--nx-muted); }
 .nx-act { background: var(--nx-paper); border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -152,9 +152,12 @@ svg { overflow: visible; }
   .nx-stage { gap: 8px; padding-bottom: 62px; grid-template-rows: auto minmax(150px, 1fr) auto auto; }
   .nx-stage .nx-sub { font-size: 14.5px; line-height: 1.32; }
   .nx-stage .ak-say__btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
-  .nx-anim .nx-stage > .nx-subs { height: clamp(130px, 24svh, 230px); overflow: hidden; display: block; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16px); mask-image: linear-gradient(180deg, transparent 0, #000 16px); }
+  .nx-anim .nx-stage > .nx-subs { height: clamp(140px, 27svh, 250px); overflow: hidden; display: block; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16px); mask-image: linear-gradient(180deg, transparent 0, #000 16px); }
   .nx-anim .nx-stage--strip > .nx-subs { height: auto; }
   .nx-roll { display: flex; flex-direction: column; gap: 5px; position: relative; }
+  .nx-anim .nx-stage:not(.nx-stage--strip) .nx-roll { padding-top: 12px; } /* первая строка не тает под маской */
+  .nx-board { left: 3%; right: 3%; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .nx-pcard { padding: 7px; column-gap: 6px; } .nx-pcard .nx-flip > span { padding-inline: 5px; }
+
   .nx-act { padding: 10px; gap: 6px; border-radius: 18px; }
   .nx-act__row { gap: 6px; }
   .nx-act .nx-btn { min-height: 40px; padding: 0 11px; font-size: 15px; }
@@ -170,7 +173,7 @@ svg { overflow: visible; }
 .nx-face > svg { width: 100%; aspect-ratio: 1; border-radius: 22%; display: block; }
 .nx-face--g > svg { background: var(--nx-green); }
 .nx-face--y > svg { background: var(--nx-yellow); }
-.nx-face figcaption { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; background: #fff; border-radius: 999px; padding: 1px 8px; }
+.nx-face figcaption { position: absolute; left: 6px; bottom: 6px; font-size: 12px; font-weight: 600; background: #fff; border-radius: 999px; padding: 1px 8px; }
 .nx-bub { position: absolute; bottom: 104%; left: 0; background: #fff; border-radius: 16px 16px 16px 4px; padding: 6px 10px; font-weight: 600; font-size: clamp(12px, 1.5vw, 18px); white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
 .nx-bub--r { left: auto; right: 0; border-radius: 16px 16px 4px 16px; }
 .nx-bub--2 { bottom: calc(104% + 2.6em); background: var(--nx-black); color: #fff; }
@@ -216,12 +219,12 @@ svg { overflow: visible; }
 .nx-phone { position: absolute; left: 50%; top: 54%; translate: -50% -50%; width: min(78%, 330px); max-height: 90%; background: var(--nx-black); border-radius: 34px; padding: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
 .nx-phone__scr { height: 100%; border-radius: 27px; background: #fff; padding: 22px 12px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
 .nx-phone__notch { position: absolute; left: 50%; top: 14px; width: 30%; height: 14px; translate: -50% 0; background: var(--nx-black); border-radius: 999px; z-index: 2; }
-.nx-chat__top { font-size: 11px; color: var(--nx-muted); display: flex; align-items: center; gap: 6px; }
+.nx-chat__top { font-size: 12px; color: var(--nx-muted); display: flex; align-items: center; gap: 6px; }
 .nx-chat__top svg { width: 22px; height: 22px; border-radius: 50%; background: var(--nx-yellow); }
 .nx-bub2 { align-self: flex-start; background: var(--nx-paper); border-radius: 16px 16px 16px 4px; padding: 6px 12px; font-weight: 600; font-size: clamp(15px, 1.6vw, 20px); }
 .nx-cut { display: flex; justify-content: center; align-items: flex-start; gap: 4px; font-size: clamp(17px, 2vw, 24px); font-weight: 600; }
 .nx-cut > span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.nx-cut small { font-size: 11px; font-weight: 500; color: var(--nx-muted); }
+.nx-cut small { font-size: 12px; font-weight: 500; color: var(--nx-muted); }
 .nx-persons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: clamp(13px, 1.4vw, 17px); }
 .nx-persons li { display: flex; align-items: center; gap: 1px; background: var(--nx-paper); border-radius: 999px; padding: 2px 10px; }
 .nx-persons li > b:first-child { width: 2.6em; font-weight: 500; color: var(--nx-muted); }
@@ -252,7 +255,7 @@ svg { overflow: visible; }
 .nx-poster1 h3 { margin: 4px 0 6px; font-size: clamp(20px, 3vw, 34px); font-weight: 500; text-transform: uppercase; line-height: 1; }
 .nx-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: clamp(15px, 1.7vw, 21px); }
 .nx-menu li { display: flex; align-items: baseline; gap: 1px; border-top: 1.5px solid rgba(0,0,0,.18); padding-top: 3px; }
-.nx-menu em { margin-left: auto; font-style: normal; font-size: .72em; color: rgba(0,0,0,.6); }
+.nx-menu em { margin-left: auto; font-style: normal; font-size: max(12px, .72em); color: rgba(0,0,0,.6); }
 .nx-menu .nx-suf { background: var(--nx-black); color: var(--nx-yellow); }
 .nx-fist { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; font-size: 12px; align-items: center; }
 .nx-fist i { font-style: normal; font-weight: 700; background: var(--nx-black); color: var(--nx-yellow); border-radius: 6px; width: 22px; height: 22px; display: grid; place-items: center; }
@@ -273,7 +276,7 @@ svg { overflow: visible; }
 .nx-vs__side { border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .nx-vs__kk { background: var(--nx-paper); }
 .nx-vs__tr { background: var(--nx-black); color: #fff; }
-.nx-vs__side small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
+.nx-vs__side small { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
 .nx-vs__side b { font-size: clamp(18px, 2.2vw, 24px); font-weight: 600; overflow-wrap: anywhere; }
 .nx-vs__side em { font-style: normal; font-size: 13.5px; opacity: .78; }
 .nx-vs__tr .nx-suf--k { background: #3a3a37; }
@@ -308,7 +311,7 @@ svg { overflow: visible; }
 .nx-head::before { content: ''; position: absolute; top: 0; left: -6px; border: 7px solid transparent; border-top-color: var(--nx-coral); }
 .nx-clips { display: flex; flex-wrap: wrap; gap: 4px; min-height: 52px; align-items: stretch; }
 .nx-clip { display: flex; flex-direction: column; justify-content: center; border-radius: 12px; padding: 4px 12px; font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; background: #fff; color: var(--nx-black); }
-.nx-clip small { font-size: 11px; font-weight: 500; opacity: .7; }
+.nx-clip small { font-size: 12px; font-weight: 500; opacity: .7; }
 .nx-clip--g { background: var(--nx-green); }
 .nx-clip--y { background: var(--nx-yellow); }
 .nx-clip--k { background: #3a3a37; color: #fff; }
@@ -391,8 +394,10 @@ svg { overflow: visible; }
 .nx-static .nx-word__in > span { height: auto; }
 .nx-static .nx-wx__v { height: auto; }
 .nx-static .nx-stage { height: auto; min-height: 100svh; }
+@media (max-width: 899px) { .nx-static .nx-stage:not(.nx-stage--strip) > .nx-frame { height: clamp(345px, 96vw, 480px); } } /* без движения кадр не сплющен */
+.nx-static .nx-walker { display: none; } /* прохожий без движения закрывал меню */
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 
@@ -475,7 +480,7 @@ svg { overflow: visible; }
   </div>
   <p class="nx-kicker">A short film in six holes</p>
   <h1 class="nx-hero__title">Where are you from? Istanbul asks first</h1>
-  <p class="nx-hero__lead">Country, nationality, language. Two clubs, <b lang="tr">-lı</b> and <b lang="tr">-ca</b>, — enough for the whole world.</p>
+  <p class="nx-hero__lead">Country, nationality, language. Two clubs, <b lang="tr">-lı</b> and <b lang="tr">-ca</b>, – enough for the whole world.</p>
   <div class="nx-hero__cta">
     <button type="button" class="nx-btn nx-btn--go" data-goto="story">Watch the film</button>
     <button type="button" class="nx-btn" data-goto="cheat">Straight to the cheat sheet</button>
@@ -623,8 +628,8 @@ svg { overflow: visible; }
     <div class="nx-subs">
       <p class="nx-sub">Now the wind. The <b lang="tr">-lı</b> club comes in four kinds.</p>
       <p class="nx-sub">The word's last vowel decides. Only that one, the rest stay quiet. On the board, each pair of vowels has its own club.</p>
-      <p class="nx-sub"><b lang="tr" data-say="İstanbullu">İstanbul</b> ends in <b lang="tr">u</b>. So it's <b lang="tr" data-say="İstanbullu">İstanbullu</b>. Say <span lang="tr">İstanbullı</span> — and the ball's in the bushes.</p>
-      <p class="nx-sub nx-sub--opt">English has nothing like this. Good news: you look at one vowel only — the last one.</p>
+      <p class="nx-sub"><b lang="tr" data-say="İstanbullu">İstanbul</b> ends in <b lang="tr">u</b>. So it's <b lang="tr" data-say="İstanbullu">İstanbullu</b>. Say <span lang="tr">İstanbullı</span> – and the ball's in the bushes.</p>
+      <p class="nx-sub nx-sub--opt">English has nothing like this. Good news: you look at one vowel only – the last one.</p>
     </div>
     <div class="nx-act">
       <p class="nx-act__q">Pick the club: <b class="nx-hq" lang="tr">Tokyo</b></p>
@@ -663,9 +668,9 @@ svg { overflow: visible; }
     </div>
     <div class="nx-subs">
       <p class="nx-sub">Remember “I'm a teacher”? <a-say>Öğretmenim.</a-say> The “I, you, we” tail sticks to the end of the word.</p>
-      <p class="nx-sub">Same here. <b lang="tr">Nere + li + sin</b>. Literally “where-from-ish you?” Sounds funny, works great. No separate “am” or “are” — the tail does that job. For “he, she” there's no tail and no “is”: <b lang="tr" data-say="O İzmirli.">O İzmirli.</b></p>
+      <p class="nx-sub">Same here. <b lang="tr">Nere + li + sin</b>. Literally “where-from-ish you?” Sounds funny, works great. No separate “am” or “are” – the tail does that job. For “he, she” there's no tail and no “is”: <b lang="tr" data-say="O İzmirli.">O İzmirli.</b></p>
       <p class="nx-sub"><b lang="tr">-lı</b> always ends in a vowel. So a <b lang="tr">y</b> goes before <b lang="tr">-ım</b>: <a-say>Kazakistanlıyım.</a-say></p>
-      <p class="nx-sub">To a stranger — politely: <a-say>Nerelisiniz?</a-say> English has one “you.” Turkish has two: <b lang="tr">sen</b> for friends, <b lang="tr">siz</b> for strangers.</p>
+      <p class="nx-sub">To a stranger – politely: <a-say>Nerelisiniz?</a-say> English has one “you.” Turkish has two: <b lang="tr">sen</b> for friends, <b lang="tr">siz</b> for strangers.</p>
     </div>
     <div class="nx-act">
       <p class="nx-act__q">Answer the driver for yourself. Build the word:</p>
@@ -702,7 +707,7 @@ svg { overflow: visible; }
       <p class="nx-sub">Evening. A hostel in Beyoğlu. Everyone's getting to know each other.</p>
       <p class="nx-sub">Many peoples have their own word: <b lang="tr">Rus, Alman, Japon, Türk</b>. No suffixes at all.</p>
       <p class="nx-sub">It's like “Russian” by ethnicity vs. “from Russia.” <b lang="tr" data-say="Rus">Rus</b> is the nationality. <b lang="tr" data-say="Rusyalı">Rusyalı</b> means from Russia, by passport or address.</p>
-      <p class="nx-sub">No word of its own — take the country and <b lang="tr">-lı</b>: <b lang="tr" data-say="Amerikalı, Çinli">Amerikalı, Çinli</b>.</p>
+      <p class="nx-sub">No word of its own – take the country and <b lang="tr">-lı</b>: <b lang="tr" data-say="Amerikalı, Çinli">Amerikalı, Çinli</b>.</p>
     </div>
     <div class="nx-act">
       <p class="nx-act__q">Tap the cards: country or people?</p>
@@ -744,7 +749,7 @@ svg { overflow: visible; }
     </div>
     <div class="nx-subs">
       <p class="nx-sub nx-sub--d"><span>Morning. Kadıköy. Damir asks for a menu. The waiter checks:</span><a-say>İngilizce? Rusça?</a-say></p>
-      <p class="nx-sub nx-sub--d"><span class="nx-who nx-who--g" data-ui>Damir</span><a-say>Rusça, lütfen. Kazakça ve Rusça biliyorum.</a-say><span class="nx-gl">I speak Kazakh and Russian. <b lang="tr">biliyorum</b> means “I know” — take it whole.</span></p>
+      <p class="nx-sub nx-sub--d"><span class="nx-who nx-who--g" data-ui>Damir</span><a-say>Rusça, lütfen. Kazakça ve Rusça biliyorum.</a-say><span class="nx-gl">I speak Kazakh and Russian. <b lang="tr">biliyorum</b> means “I know” – take it whole.</span></p>
       <p class="nx-sub">Language = people + <b lang="tr">-ca</b>. Not from the country, from the people: <b lang="tr" data-say="Rusça">Rus → Rusça</b>. In English “Russian” is both the person and the language. In Turkish, two words.</p>
       <p class="nx-sub">Vowel: <b lang="tr">a, ı, o, u → -ca</b>. <b lang="tr">e, i, ö, ü → -ce</b>.</p>
       <p class="nx-sub">After voiceless consonants, <b lang="tr">c</b> devoices to <b lang="tr">ç</b>. The voiceless ones hide in the phrase <a-say>Fıstıkçı Şahap</a-say>.</p>
@@ -771,9 +776,9 @@ svg { overflow: visible; }
     <h2 class="nx-h2">Same game. Different course</h2>
     <p class="nx-lead">Some things you already know from English. The rest is in these five rows. Tap a row to hear the Turkish.</p>
     <div class="nx-same" data-ui>
-      <span><i aria-hidden="true">✓</i><span>Capital letters: Turkish — <b lang="tr">Türkçe</b></span></span>
-      <span><i aria-hidden="true">✓</i><span>Some peoples have their own word: Russian — <b lang="tr">Rus</b></span></span>
-      <span><i aria-hidden="true">✓</i><span>From the country name: American — <b lang="tr">Amerikalı</b></span></span>
+      <span><i aria-hidden="true">✓</i><span>Capital letters: Turkish – <b lang="tr">Türkçe</b></span></span>
+      <span><i aria-hidden="true">✓</i><span>Some peoples have their own word: Russian – <b lang="tr">Rus</b></span></span>
+      <span><i aria-hidden="true">✓</i><span>From the country name: American – <b lang="tr">Amerikalı</b></span></span>
     </div>
     <div class="nx-vs">
       <button type="button" class="nx-vs__row" data-say-line="Kazakistanlıyım.">
@@ -798,7 +803,7 @@ svg { overflow: visible; }
         <span class="nx-vs__h">4 · One “you” or two</span>
         <span class="nx-vs__side nx-vs__kk"><small>English</small><b>Where are <i class="nx-suf nx-suf--x">you</i> from?</b><em>the same for a friend and a stranger</em></span>
         <span class="nx-vs__mid" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20H32M24 12 32 20 24 28" fill="none" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="nx-vs__side nx-vs__tr" lang="tr"><small lang="en">Turkish</small><b>Nereli<i class="nx-suf nx-suf--k">sin</i>? · Nereli<i class="nx-suf nx-suf--k">siniz</i>?</b><em lang="en">sin — friend. siniz — stranger, or a group</em></span>
+        <span class="nx-vs__side nx-vs__tr" lang="tr"><small lang="en">Turkish</small><b>Nereli<i class="nx-suf nx-suf--k">sin</i>? · Nereli<i class="nx-suf nx-suf--k">siniz</i>?</b><em lang="en">sin – friend. siniz – stranger, or a group</em></span>
       </button>
       <button type="button" class="nx-vs__row" data-say-line="Almanca, Türkçe">
         <span class="nx-vs__h">5 · How c sounds</span>
@@ -820,7 +825,7 @@ svg { overflow: visible; }
   <div class="nx-wrap">
     <div class="nx-hud" data-ui><span class="nx-hole">Editing room</span><span class="nx-hud__t">Cut the shot yourself</span></div>
     <h2 class="nx-h2">Editing room</h2>
-    <p class="nx-lead">You're the director here. Pick a word and the shot builds itself. Below it — why it's that way. Three modes: where you're from, which language, and the whole chain from country to language.</p>
+    <p class="nx-lead">You're the director here. Pick a word and the shot builds itself. Below it – why it's that way. Three modes: where you're from, which language, and the whole chain from country to language.</p>
     <div class="nx-console">
       <div class="nx-tabs" role="tablist" aria-label="Mode" data-ui>
         <button type="button" role="tab" aria-selected="true" data-mode="from">Where from</button>
@@ -871,7 +876,7 @@ svg { overflow: visible; }
         <div class="nx-take__n" data-ui><span>Take 4</span><span>Menu</span></div>
         <span class="nx-bad" lang="tr">Türkce<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q50 2 100 5" fill="none" stroke="#FF6B3D" stroke-width="3"/></svg></span>
         <span class="nx-good" lang="tr">Türkçe</span>
-        <p><b lang="tr">k</b> is voiceless. Only <b lang="tr">ç</b> after it — “ch,” as in chair.</p>
+        <p><b lang="tr">k</b> is voiceless. Only <b lang="tr">ç</b> after it – “ch,” as in chair.</p>
         <button type="button" class="nx-btn nx-retake" data-say-line="Türkçe" data-ui>Retake</button>
       </article>
       <article class="nx-take">
@@ -898,7 +903,7 @@ svg { overflow: visible; }
     <div class="nx-hud" data-ui><span class="nx-hole">Behind the scenes</span></div>
     <div class="nx-vcard">
       <p class="nx-vnote"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2BE264"/><path d="M16 13 28 20 16 27Z" fill="#111"/></svg><span>The video is in Turkish: country names, said slowly. Pause after each one and add <b lang="tr">-lı</b> yourself.</span></p>
-      <a-video yt="Ye1KXxTAcTM" start="0" end="240" title="İzle, Eğlen, Öğren — Country names in Turkish" channel="Yunus Emre Enstitüsü"></a-video>
+      <a-video yt="Ye1KXxTAcTM" start="0" end="240" title="İzle, Eğlen, Öğren – Country names in Turkish" channel="Yunus Emre Enstitüsü"></a-video>
     </div>
   </div>
 </section>
@@ -955,9 +960,9 @@ svg { overflow: visible; }
       <h2 class="nx-poster__t">Where you're from. Who you are. What you speak.</h2>
       <div class="nx-tiles">
         <div class="nx-tile nx-tile--g"><b>Where from</b><p lang="tr">-lı · -li · -lu · -lü</p><small>the last vowel decides; no “from” needed</small><p lang="tr">İstanbullu, Kazakistanlı</p></div>
-        <div class="nx-tile nx-tile--k"><b>Answer</b><p lang="tr">Nerelisin? Nerelisiniz?</p><small>after <span lang="tr">-lı</span>, before “I” and “we” — <span lang="tr">y</span></small><p lang="tr">Kazakistanlıyım.</p></div>
-        <div class="nx-tile nx-tile--w"><b>Who</b><p lang="tr">Türk · Rus · Kazak · Alman</p><small>person ≠ language: <span lang="tr">Türk</span>, not <span lang="tr">Türkçe</span>; no word — country + <span lang="tr">-lı</span></small><p lang="tr">Amerikalı, Çinli</p></div>
-        <div class="nx-tile nx-tile--y"><b>Language</b><p lang="tr">-ca · -ce · -ça · -çe</p><small>from the people; c = j, ç = ch; after voiceless — <span lang="tr">ç</span></small><p lang="tr">Kazakça, Türkçe</p></div>
+        <div class="nx-tile nx-tile--k"><b>Answer</b><p lang="tr">Nerelisin? Nerelisiniz?</p><small>after <span lang="tr">-lı</span>, before “I” and “we” – <span lang="tr">y</span></small><p lang="tr">Kazakistanlıyım.</p></div>
+        <div class="nx-tile nx-tile--w"><b>Who</b><p lang="tr">Türk · Rus · Kazak · Alman</p><small>person ≠ language: <span lang="tr">Türk</span>, not <span lang="tr">Türkçe</span>; no word – country + <span lang="tr">-lı</span></small><p lang="tr">Amerikalı, Çinli</p></div>
+        <div class="nx-tile nx-tile--y"><b>Language</b><p lang="tr">-ca · -ce · -ça · -çe</p><small>from the people; c = j, ç = ch; after voiceless – <span lang="tr">ç</span></small><p lang="tr">Kazakça, Türkçe</p></div>
       </div>
     </div>
     <div class="nx-final">
@@ -989,9 +994,9 @@ svg { overflow: visible; }
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
   const G = window.gsap || null;
@@ -1066,7 +1071,7 @@ addEventListener('DOMContentLoaded', () => {
       const ok = b.dataset.ok === '1';
       b.classList.add(ok ? 'is-right' : 'is-wrong');
       say(b.textContent);
-      fb(out, ok, ok ? 'In the hole. Why — coming up, shot by shot.' : 'That\'s “I am Kazakhstan” again. The driver is crying with laughter.');
+      fb(out, ok, ok ? 'In the hole. Why – coming up, shot by shot.' : 'That\'s “I am Kazakhstan” again. The driver is crying with laughter.');
       if (ok) pop(b); else shake(b);
       if (ANIM) G.fromTo($('.nx-score b', s), { scale: .4 }, { scale: 1, duration: .6, ease: 'back.out(3)' });
       $('.nx-score b', s).textContent = ok ? 'in the hole' : 'in the water';
@@ -1074,7 +1079,7 @@ addEventListener('DOMContentLoaded', () => {
     }));
   }
 
-  /* ---------- scene 2: действие — свой удар ---------- */
+  /* ---------- scene 2: действие – свой удар ---------- */
   const RU_FROM = { Ankara: 'from Ankara', Moskova: 'from Moscow', Astana: 'from Astana', Almatı: 'from Almaty', İzmir: 'from Izmir', İstanbul: 'from Istanbul', Bakü: 'from Baku', Tokyo: 'from Tokyo', Bişkek: 'from Bishkek', Kazakistan: 'from Kazakhstan' };
   {
     const s = sec('origin'), out = $('.nx-act__fb', s), ball = $('#nx-ball2'), row = $$('.nx-stat__row', s)[1];
@@ -1084,7 +1089,7 @@ addEventListener('DOMContentLoaded', () => {
       row.firstElementChild.textContent = c;
       row.querySelector('em').textContent = RU_FROM[c];
       say(w);
-      fb(out, true, `${w} — ${RU_FROM[c]}. One word, same shot.`);
+      fb(out, true, `${w} – ${RU_FROM[c]}. One word, same shot.`);
       if (ANIM) {
         G.fromTo(ball, { motionPath: { path: '#nx-shot2', align: '#nx-shot2', alignOrigin: [.5, .5], start: 0, end: 0 } }, { motionPath: { path: '#nx-shot2', align: '#nx-shot2', alignOrigin: [.5, .5], start: 0, end: 1 }, duration: 1.1, ease: 'power1.inOut' });
         G.fromTo(row.querySelector('.nx-suf'), { x: -40, scale: .4, rotation: -20 }, { x: 0, scale: 1, rotation: 0, duration: .7, delay: .8, ease: 'back.out(2.5)' });
@@ -1093,7 +1098,7 @@ addEventListener('DOMContentLoaded', () => {
     }));
   }
 
-  /* ---------- scene 3: действие — подбери клюшку ---------- */
+  /* ---------- scene 3: действие – подбери клюшку ---------- */
   {
     const s = sec('harmony'), out = $('.nx-act__fb', s), q = $('.nx-hq', s);
     const words = ['Tokyo', 'Paris', 'Moskova', 'Bişkek', 'Bakü', 'Ankara', 'İstanbul', 'İzmir'];
@@ -1103,7 +1108,7 @@ addEventListener('DOMContentLoaded', () => {
       $$('.nx-pickclub [data-s]', s).forEach((x) => x.classList.remove('is-right', 'is-wrong'));
       b.classList.add(ok ? 'is-right' : 'is-wrong');
       if (ok) { say(w + right); pop(b); } else shake(b);
-      fb(out, ok, ok ? `${w}${right}. Last vowel “${lastV(w)}” — club -${right}.` : `Missed. Look at the last vowel: “${lastV(w)}.”`);
+      fb(out, ok, ok ? `${w}${right}. Last vowel “${lastV(w)}” – club -${right}.` : `Missed. Look at the last vowel: “${lastV(w)}.”`);
     }));
     $('.nx-hnext', s).addEventListener('click', () => {
       i = (i + 1) % words.length;
@@ -1114,7 +1119,7 @@ addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- scene 4: действие — собери ответ ---------- */
+  /* ---------- scene 4: действие – собери ответ ---------- */
   {
     const s = sec('nereli'), out = $('.nx-act__fb', s), pick = ['', '', ''];
     $$('.nx-bld [data-p]', s).forEach((b) => b.addEventListener('click', () => {
@@ -1135,7 +1140,7 @@ addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- scene 5: действие — карточки ---------- */
+  /* ---------- scene 5: действие – карточки ---------- */
   {
     const s = sec('milliyet'), out = $('.nx-act__fb', s);
     $$('.nx-pcard', s).forEach((c) => c.addEventListener('click', () => {
@@ -1151,7 +1156,7 @@ addEventListener('DOMContentLoaded', () => {
     }));
   }
 
-  /* ---------- scene 6: действие — собери язык ---------- */
+  /* ---------- scene 6: действие – собери язык ---------- */
   {
     const s = sec('dil'), out = $('.nx-act__fb', s), q = $('.nx-dq', s);
     const nations = ['Japon', 'Kazak', 'Fransız', 'Arap', 'Türk', 'İngiliz', 'Rus', 'Alman'];
@@ -1243,13 +1248,13 @@ addEventListener('DOMContentLoaded', () => {
     chain: { items: ['Türkiye', 'Rusya', 'Kazakistan', 'Almanya', 'Japonya', 'Çin', 'Amerika'] }
   };
   const CHAIN = {
-    Türkiye: { n: 'Türk', alt: 'Türkiyeli', l: 'Türkçe', en: 'a Turk · from Turkey · Turkish', w: 'The people — Türk. From Turkey by passport — Türkiyeli. The language comes from the people: Türk + çe. English says “Turkish” for both; Turkish never does.' },
-    Rusya: { n: 'Rus', alt: 'Rusyalı', l: 'Rusça', en: 'Russian · from Russia · Russian', w: 'The people — Rus, from Russia — Rusyalı. Language: Rus + ça, s is voiceless. One English word, two Turkish ones.' },
-    Kazakistan: { n: 'Kazak', alt: 'Kazakistanlı', l: 'Kazakça', en: 'Kazakh · Kazakhstani · Kazakh', w: 'The people — Kazak, from Kazakhstan — Kazakistanlı. Language: Kazak + ça, k is voiceless.' },
-    Almanya: { n: 'Alman', l: 'Almanca', en: 'German · German', w: 'The people — Alman. Language: Alman + ca, n is voiced.' },
-    Japonya: { n: 'Japon', l: 'Japonca', en: 'Japanese · Japanese', w: 'The people — Japon. Language: Japon + ca, vowel o → a.' },
-    Çin: { n: 'Çinli', l: 'Çince', en: 'Chinese · Chinese', w: 'No word of its own for the people — Çin + li. The language is Çince.' },
-    Amerika: { n: 'Amerikalı', l: 'İngilizce', en: 'American · English', w: 'The people — Amerikalı (country + lı). Americans speak English: İngilizce.' }
+    Türkiye: { n: 'Türk', alt: 'Türkiyeli', l: 'Türkçe', en: 'a Turk · from Turkey · Turkish', w: 'The people – Türk. From Turkey by passport – Türkiyeli. The language comes from the people: Türk + çe. English says “Turkish” for both; Turkish never does.' },
+    Rusya: { n: 'Rus', alt: 'Rusyalı', l: 'Rusça', en: 'Russian · from Russia · Russian', w: 'The people – Rus, from Russia – Rusyalı. Language: Rus + ça, s is voiceless. One English word, two Turkish ones.' },
+    Kazakistan: { n: 'Kazak', alt: 'Kazakistanlı', l: 'Kazakça', en: 'Kazakh · Kazakhstani · Kazakh', w: 'The people – Kazak, from Kazakhstan – Kazakistanlı. Language: Kazak + ça, k is voiceless.' },
+    Almanya: { n: 'Alman', l: 'Almanca', en: 'German · German', w: 'The people – Alman. Language: Alman + ca, n is voiced.' },
+    Japonya: { n: 'Japon', l: 'Japonca', en: 'Japanese · Japanese', w: 'The people – Japon. Language: Japon + ca, vowel o → a.' },
+    Çin: { n: 'Çinli', l: 'Çince', en: 'Chinese · Chinese', w: 'No word of its own for the people – Çin + li. The language is Çince.' },
+    Amerika: { n: 'Amerikalı', l: 'İngilizce', en: 'American · English', w: 'The people – Amerikalı (country + lı). Americans speak English: İngilizce.' }
   };
   const PERS = ['ben', 'sen', 'o', 'biz', 'siz'];
   const PERS_RU = { ben: 'I am', sen: 'you are', o: 'he/she is', biz: 'we are', siz: 'you are (polite)' };
@@ -1284,12 +1289,12 @@ addEventListener('DOMContentLoaded', () => {
       if (end) parts.push(clip(end, 'nx-clip--k', PERS_RU[st.p]));
       word = st.item + suf + buf + end;
       ru = `${EN_P[st.p]} ${RU_FROM[st.item] || ''}` + (st.p === 'siz' ? ' (polite or plural).' : '.');
-      w = `Last vowel “${lastV(st.item)}” → ${suf}.` + ({ o: ' No tail for he or she — and no word for “is.”', ben: ` ${suf} ends in a vowel, so y comes before the ending. No separate “am.”`, biz: ` ${suf} ends in a vowel, so y comes before the ending. No separate “are.”`, sen: ' The “you” tail starts with s.', siz: ` Polite or plural “you”: -s${v}n${v}z. English has one “you,” Turkish has two.` })[st.p];
+      w = `Last vowel “${lastV(st.item)}” → ${suf}.` + ({ o: ' No tail for he or she – and no word for “is.”', ben: ` ${suf} ends in a vowel, so y comes before the ending. No separate “am.”`, biz: ` ${suf} ends in a vowel, so y comes before the ending. No separate “are.”`, sen: ' The “you” tail starts with s.', siz: ` Polite or plural “you”: -s${v}n${v}z. English has one “you,” Turkish has two.` })[st.p];
     } else if (st.mode === 'lang') {
       const suf = CA(st.item), c = low(st.item).slice(-1);
       parts = [clip(st.item, 'nx-clip--w', 'people'), clip(suf, 'nx-clip--y', 'language')];
       word = st.item + suf; ru = LAB.lang.ru[st.item] + ' (the language)';
-      w = `Last letter “${c}” is ${VOICELESS.includes(c) ? 'voiceless, so ç — say “ch” as in chair' : 'voiced, so c — say “j” as in jam'}. Vowel “${lastV(st.item)}” → ${suf[1]}.`;
+      w = `Last letter “${c}” is ${VOICELESS.includes(c) ? 'voiceless, so ç – say “ch” as in chair' : 'voiced, so c – say “j” as in jam'}. Vowel “${lastV(st.item)}” → ${suf[1]}.`;
     } else {
       const d = CHAIN[st.item];
       parts = [clip(st.item, 'nx-clip--w', 'country'), arrow(), clip(d.n, 'nx-clip--g', 'people'), arrow(), clip(d.l, 'nx-clip--y', 'language')];
@@ -1338,7 +1343,7 @@ addEventListener('DOMContentLoaded', () => {
       { id: 'i2', face: 'nx-ayse', q: 'Flight from Izmir. “Nerelisin?”', o: ['İzmirliyim.', 'İzmirlıyım.', 'İzmirluyum.'], a: 0, why: 'İzmir: last vowel i → -li, then -yim.' },
       { id: 'i3', face: 'nx-hans', q: 'Flight from Baku. “Nerelisin?”', o: ['Bakülıyım.', 'Bakülüyüm.', 'Bakülüm.'], a: 1, why: 'Bakü: last vowel ü → -lü, then -yüm.' },
       { id: 'i4', face: 'nx-kenji', q: 'Flight from Tokyo. “Nerelisin?”', o: ['Tokyolüyüm.', 'Tokyolıyım.', 'Tokyoluyum.'], a: 2, why: 'Tokyo: last vowel o → -lu, then -yum.' },
-      { id: 'i5', face: 'nx-anna', q: 'Flight from Germany. A passenger asks for a menu. In which language?', o: ['Almanyaca', 'Almanca', 'Alman'], a: 1, why: 'The language comes from the people: Alman + ca. Alman alone is the person — not like English “German.”' },
+      { id: 'i5', face: 'nx-anna', q: 'Flight from Germany. A passenger asks for a menu. In which language?', o: ['Almanyaca', 'Almanca', 'Alman'], a: 1, why: 'The language comes from the people: Alman + ca. Alman alone is the person – not like English “German.”' },
       { id: 'i6', face: 'nx-mike', q: 'Domestic flight. The passenger is Turkish. What language does he speak?', o: ['Türk', 'Türkiyece', 'Türkçe'], a: 2, why: 'Türk + çe: k is voiceless, so ç. Türk alone is the person.' }
     ];
     const rows = $$('.nx-arr__board li', root), opts = $$('.nx-arr__opts .nx-btn', root), q = $('.nx-arr__q', root), out = $('.nx-arr__fb', root), n = $('.nx-arr__n', root), face = $('.nx-arr__face', root), end = $('.nx-arr__end', root), card = $('.nx-arr__card', root);

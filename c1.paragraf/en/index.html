@@ -9,7 +9,7 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>Paragraph meaning: topic and main idea · lesson 1</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
 @font-face { font-family: 'Inter Tight'; font-style: italic; font-weight: 500 800; font-display: swap; src: url(../media/intertight-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Inter Tight'; font-style: italic; font-weight: 500 800; font-display: swap; src: url(../media/intertight-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -31,7 +31,7 @@
   --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--scr:'Marck Script','Segoe Script',cursive;--osw:'Oswald','Arial Narrow',sans-serif;
   --ak-bg:#17181b;--ak-surface:#202227;--ak-ink:#f3f2ee;--ak-muted:#9a9ea7;--ak-line:rgba(255,255,255,.14);
   --ak-accent:#cdb984;--ak-accent-ink:#1c1709;--ak-accent-soft:rgba(205,185,132,.18);
-  --ak-good:#a7d6a2;--ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
+  --ak-good:#a7d6a2;--ak-answer-ink: #fff; --ak-good-soft:rgba(167,214,162,.14);--ak-bad:#e48b7c;--ak-bad-soft:rgba(228,139,124,.13);
   --ak-radius:14px;--ak-radius-sm:10px;--ak-font:var(--sans);--ak-font-display:var(--sans);
 }
 *{box-sizing:border-box}
@@ -278,9 +278,22 @@ main>section>*{position:relative;z-index:1}
 .pg-rain i{position:absolute;top:-20px;width:1.5px;height:16px;background:linear-gradient(transparent,#8fb2ee);animation:pgDrop 1s linear infinite;opacity:0}
 .pg-ust.rainy .pg-rain i{opacity:.9}
 @keyframes pgDrop{to{transform:translateY(290px)}}
-
+/* края: камни уходят за край внутри main, грани карточек растут под текст, подписи не мельче 12px */
+main{overflow-x:clip}
+.pg-flip{display:grid}
+.pg-flip__in{display:grid;min-width:0}
+.pg-flip__f,.pg-flip__b{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.pg-slot b,.pg-tag,.pg-sb__t,.pg-final small{font-size:12px}
+.pg-slot b{letter-spacing:.12em}
+.pg-algo .node text.s{font-size:13.6px}
+.pg-ghost{writing-mode:vertical-rl;font-size:12px;line-height:1.1}
+a.pg-btn{color:inherit;text-decoration:none}a.pg-btn.w{color:#0a0a0a}
+.pg-card>p+.pg-mini{margin-top:12px}
+#fourCards{margin-bottom:28px}
+html[lang=kk] .pg-scr{line-height:1.12} /* в казахской шрифт без росчерка, ниже строки хвосты қ и ң */
+@media (max-width:380px){.pg-algo{padding:14px 4px}.pg-algo .pg-ctrl{padding:0 10px}.pg-algo .node text,.pg-algo .node text.s{font-size:15.2px}.pg-scr{font-size:36px}.pg-hero .pg-scr,.pg-outro .pg-scr{font-size:48px}}
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -407,7 +420,7 @@ main>section>*{position:relative;z-index:1}
       <g class="node" data-n="2"><rect x="20" y="128" width="320" height="70" rx="12"/><text x="40" y="157">2. Where's the signpost or turn?</text><text class="s" x="40" y="179">oysa, ama, bu yüzden → the position follows</text></g>
       <g class="node" data-n="3"><rect x="20" y="252" width="320" height="70" rx="12"/><text x="40" y="281">3. Does it cover everything?</text><text class="s" x="40" y="303">umbrella test → not narrow, not broad</text></g>
       <g class="node" data-n="4"><rect x="98" y="368" width="164" height="56" rx="28" class="out"/><text class="o" x="180" y="401" text-anchor="middle">ANA DÜŞÜNCE</text></g>
-      <circle class="dot" id="algoDot" cx="180" cy="40" r="7"/>
+      <circle class="dot" id="algoDot" cx="180" cy="74" r="7"/>
     </svg>
     <div class="pg-ctrl" data-ui><button class="pg-st" type="button" data-a="1">1</button><button class="pg-st" type="button" data-a="2">2</button><button class="pg-st" type="button" data-a="3">3</button><span class="pg-sp"></span><button class="pg-mini" type="button" id="algoPlay">Run the dot</button></div>
   </div>
@@ -550,9 +563,9 @@ main>section>*{position:relative;z-index:1}
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
 /* общий код страницы: скроллбар-голосовое, заголовки, появления, переводы */
@@ -573,7 +586,7 @@ if (G) {
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
-/* заголовки: слова поднимаются, рукописное слово «пишется» */
+/* заголовки: слова поднимаются, рукописное слово “пишется” */
 function initHeadings() {
   if (!G) return;
   $$('main > section:not(.pg-hero) h2').forEach((h) => {
@@ -583,7 +596,7 @@ function initHeadings() {
   $$('main > section:not(.pg-hero) .pg-scr').forEach((s) => {
     gsap.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 -10% 0 0)', duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: s, start: 'top 90%' } });
   });
-  ScrollTrigger.batch('.pg-rv', { start: 'top 92%', once: true, onEnter: (b) => gsap.from(b, { y: 46, rotation: 1.5, duration: 0.85, ease: 'back.out(1.6)', stagger: 0.1 }) });
+  ScrollTrigger.batch('.pg-rv:not(#morph)' /* у #morph свой въезд, двойной оставлял его со сдвигом */, { start: 'top 92%', once: true, onEnter: (b) => gsap.from(b, { y: 46, rotation: 1.5, duration: 0.85, ease: 'back.out(1.6)', stagger: 0.1 }) });
   $$('.pg-no').forEach((n) => gsap.from(n, { rotation: -25, scale: 0.5, duration: 0.9, ease: 'elastic.out(1,.45)', scrollTrigger: { trigger: n, start: 'top 92%' } }));
   gsap.from('.pg-cheat .pg-card', { y: 40, rotation: -1.5, duration: 0.8, ease: 'back.out(1.8)', stagger: 0.08, scrollTrigger: { trigger: '.pg-cheat', start: 'top 85%' } });
   gsap.from('.pg-outro .pg-scr', { scale: 0.6, rotation: -12, duration: 1.1, ease: 'elastic.out(1,.45)', scrollTrigger: { trigger: '.pg-outro', start: 'top 80%' } });
@@ -612,7 +625,7 @@ function initFlips() {
   });
 }
 
-/* свой скроллбар: голосовое сообщение. Главная мысль — в конце, золотом */
+/* свой скроллбар: голосовое сообщение. Главная мысль – в конце, золотом */
 function initScrollbar() {
   const bar = $('[data-scrollbar]'); if (!bar) return;
   const track = $('.pg-sb__track', bar), barsBox = $('.pg-sb__bars', bar), tEl = $('.pg-sb__t', bar);
@@ -629,7 +642,7 @@ function initScrollbar() {
   const marks = secs.map((s) => {
     const m = document.createElement('button');
     m.type = 'button'; m.className = 'pg-sb__mark'; m.dataset.key = s.dataset.section;
-    m.setAttribute('aria-label', 'Go to section «' + (s.dataset.title || s.dataset.section) + '»');
+    m.setAttribute('aria-label', 'Go to section “' + (s.dataset.title || s.dataset.section) + '”');
     m.addEventListener('click', (e) => { e.stopPropagation(); s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
     track.append(m); return m;
   });
@@ -986,7 +999,7 @@ if (G) {
 
 /* ---------- алгоритм: точка бежит по трём вопросам ---------- */
 (() => {
-  const a = $('#algo'), dot = $('#algoDot'), nodes = $$('.node', a), Y = { 1: 40, 2: 164, 3: 288, 4: 396 };
+  const a = $('#algo'), dot = $('#algoDot'), nodes = $$('.node', a), Y = { 1: 74, 2: 198, 3: 322, 4: 366 } /* точка стоит на выходе из блока, а не на тексте */;
   const light = (n) => { nodes.forEach((g) => g.classList.toggle('on', +g.dataset.n <= n)); ['e1', 'e2', 'e3'].forEach((id, i) => $('#' + id).classList.toggle('on', n > i + 1)); $$('[data-a]', a).forEach((b) => b.classList.toggle('on', +b.dataset.a === n)); };
   function go(n) {
     light(n);

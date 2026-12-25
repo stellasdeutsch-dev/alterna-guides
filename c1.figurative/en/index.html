@@ -8,14 +8,14 @@
 <meta name="alterna:version" content="1">
 <meta name="alterna:lesson" content="1">
 <title>Figurative meaning and metonymy</title>
-<link rel="stylesheet" href="../../kit/v1/kit.css">
+<link rel="stylesheet" href="../../kit/en-v1/kit.css">
 <style>
 @font-face { font-family: 'Inter'; src: url(../media/inter-cyrillic.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'Inter'; src: url(../media/inter-latin-ext.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Inter'; src: url(../media/inter-latin.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  /* роли: белый — прямое значение, оранжевый — сходство (mecaz), мятный — соседство (ad aktarması), серый — термин */
+  /* роли: белый – прямое значение, оранжевый – сходство (mecaz), мятный – соседство (ad aktarması), серый – термин */
   --vt-deep: #091B20; --vt-teal: #0D2E37; --vt-teal-2: #133C47; --vt-line: #1F4A55;
   --vt-orange: #FB9826; --vt-orange-2: #FA8805; --vt-orange-soft: #FFEBD2;
   --vt-mint: #7FD9CE; --vt-mint-soft: #DDF5F1;
@@ -314,8 +314,39 @@ svg { overflow: visible; }
 .vt-static .vt-pan { position: relative; width: 100%; grid-template-columns: 1fr; }
 .vt-static .vt-panel { height: 240px; }
 .vt-static .vt-formula { position: relative; left: auto; bottom: auto; translate: none; display: block; width: fit-content; margin: 10px auto; white-space: normal; }
+/* края: подписи целиком и от 12px, реплики и вопрос не лежат друг на друге, лента рейсов на компьютере снова собрана по центру */
+.vt-hud__t { white-space: normal; overflow: visible; line-height: 1.2; }
+.vt-tag, .vt-who, .vt-person figcaption, .vt-person figcaption small, .vt-dest__b em, .vt-stats span, .vt-bar, .vt-news small, .vt-pass__top, .vt-from small, .vt-to small, .vt-booth__live { font-size: 12px; }
+.vt-tag, .vt-pass__top, .vt-booth__live { letter-spacing: .08em; }
+.vt-from small, .vt-to small, .vt-news small { letter-spacing: .04em; }
+.vt-person { width: clamp(98px, 27%, 160px); }
+.vt-person figcaption { left: 4px; right: 4px; padding: 3px 6px; }
+.vt-dest__b { min-width: 0; }
+.vt-tile__c .vt-chip, .vt-dest .vt-chip { white-space: normal; max-width: 100%; font-size: 12px; line-height: 1.25; padding: 3px 8px; }
+.vt-pass__top { gap: 10px; }
+.vt-stamp { right: -22px; bottom: auto; top: calc(50% - 15px); rotate: -80deg; } /* штамп на корешке, не на словах */
+.vt-stamp { background: var(--vt-teal); }
+.vt-pass__stub svg { opacity: .4; }
+.vt-lbl small { font-size: 12px; }
+.vt-lbl[style*="left:6%"] { bottom: calc(6% + 62px) !important; } /* подпись ручки выше формулы */
+.vt-static .vt-frame { min-height: 360px; }
+@media (min-width: 900px) {
+  .vt-stage--strip { align-content: center; grid-template-rows: auto auto auto; row-gap: 26px; }
+  .vt-stage--strip .vt-hud, .vt-stage--strip .vt-subs { grid-area: auto; }
+  .vt-anim .vt-stage--strip > .vt-subs { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .vt-stage--strip .vt-sub { font-size: 24px; max-width: 40ch; letter-spacing: -.01em; }
+  .vt-pass { width: 480px; }
+}
+@media (max-width: 899px) {
+  .vt-route { grid-template-columns: minmax(0, 1fr); }
+  .vt-route__stops button { padding: 0; font-size: 12px; }
+  .vt-bub { max-width: 41vw; font-size: 12px; }
+  .vt-side { padding-top: 40px; }
+  .vt-q { top: auto; bottom: 10px; }
+}
+@media (max-width: 359px) { .vt-kok { padding: 36px 8px 8px; gap: 6px; } .vt-dests { gap: 5px; } .vt-dest__b { padding: 6px; } }
 </style>
-<link rel="stylesheet" href="../../kit/v1/sans.css">
+<link rel="stylesheet" href="../../kit/en-v1/sans.css">
 </head>
 <body>
 
@@ -775,9 +806,9 @@ svg { overflow: visible; }
   </svg>
 </template>
 
-<script src="../../kit/v1/gsap.min.js"></script>
-<script type="module" src="../../kit/v1/kit.js"></script>
-<script src="../../kit/v1/tracker.js" defer></script>
+<script src="../../kit/en-v1/gsap.min.js"></script>
+<script type="module" src="../../kit/en-v1/kit.js"></script>
+<script src="../../kit/en-v1/tracker.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
   const G = window.gsap || null;
@@ -883,7 +914,7 @@ addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- общий цикл «кто/что на самом деле» ---------- */
+  /* ---------- общий цикл “кто/что на самом деле” ---------- */
   function cycle(s, host, qEl, data) {
     let i = 0;
     const out = $('.vt-act__fb', s);
